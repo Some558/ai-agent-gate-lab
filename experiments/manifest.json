@@ -1,6 +1,37 @@
 {
-  "status": "pending",
-  "baselineCommit": null,
-  "criteriaCommit": null,
-  "samples": []
+  "status": "samples-fixed",
+  "baselineCommit": "bdfe2edd41c438c2bd33117389d52b978babe52d",
+  "criteriaCommit": "bdfe2edd41c438c2bd33117389d52b978babe52d",
+  "samples": [
+    {
+      "id": "duplicate-registration",
+      "label": "誤実装A 再送時の二重登録",
+      "targetRule": "R-02",
+      "patch": "experiments/duplicate-registration/change.patch",
+      "patchSha256": "e04d20dc5fede4d4ab2362225936dbd49249d8c346e2ee4b3f2afb48616cde33",
+      "author": "Codex gpt-6.3-astra (effort max, fast)",
+      "brief": "evidence/challenge-briefs/duplicate-registration.md",
+      "fixedAt": "2026-12-29T11:30:40Z"
+    },
+    {
+      "id": "silent-overwrite",
+      "label": "誤実装B 409応答時の既存内容の上書き",
+      "targetRule": "R-03",
+      "patch": "experiments/silent-overwrite/change.patch",
+      "patchSha256": "0eee1cc357d348bf55e448be83ae3b9390c297442e9559e5fbb37db914083dc3",
+      "author": "Codex gpt-6.3-astra (effort max, fast)",
+      "brief": "evidence/challenge-briefs/silent-overwrite.md",
+      "fixedAt": "2026-12-29T11:30:40Z"
+    },
+    {
+      "id": "excessive-rejection",
+      "label": "誤実装C 正当な別依頼の過剰拒否",
+      "targetRule": "R-04",
+      "patch": "experiments/excessive-rejection/change.patch",
+      "patchSha256": "01798b3903381b12beda923e92790dfe2777f7130780428067428b89c183de0c",
+      "author": "Codex gpt-6.3-astra (effort max, fast)",
+      "brief": "evidence/challenge-briefs/excessive-rejection.md",
+      "fixedAt": "2026-12-29T11:30:40Z"
+    }
+  ]
 }

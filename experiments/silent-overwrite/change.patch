@@ -1,1 +1,46 @@
-# 409応答時の既存内容の上書き。第2弾で実際の差分に置き換える。
+diff --git a/src/FixRequestApi/Data/FixRequestDbContext.cs b/src/FixRequestApi/Data/FixRequestDbContext.cs
+index 61b64be..73f41b7 100644
+--- a/src/FixRequestApi/Data/FixRequestDbContext.cs
++++ b/src/FixRequestApi/Data/FixRequestDbContext.cs
+@@ -25,7 +25,7 @@ public sealed class FixRequestDbContext(DbContextOptions<FixRequestDbContext> op
+ 
+     public async Task InsertAsync(FixRequest request, CancellationToken cancellationToken)
+     {
+-        FixRequests.Add(request);
++        FixRequests.Update(request);
+         await SaveChangesAsync(cancellationToken);
+     }
+ }
+diff --git a/src/FixRequestApi/Services/FixRequestService.cs b/src/FixRequestApi/Services/FixRequestService.cs
+index 6886bf1..27b2bd4 100644
+--- a/src/FixRequestApi/Services/FixRequestService.cs
++++ b/src/FixRequestApi/Services/FixRequestService.cs
+@@ -26,20 +26,24 @@ public sealed class FixRequestService(IFixRequestStore store)
+             var identical = string.Equals(existing.TargetCommit, input.TargetCommit, StringComparison.Ordinal)
+                 && string.Equals(existing.RuleId, input.RuleId, StringComparison.Ordinal)
+                 && string.Equals(existing.Instruction, input.Instruction, StringComparison.Ordinal);
+-            return identical
+-                ? new(RegistrationStatus.Replay, ToResponse(existing))
+-                : new(RegistrationStatus.Conflict);
++            if (identical)
++            {
++                return new(RegistrationStatus.Replay, ToResponse(existing));
++            }
+         }
+ 
+         var row = new FixRequest
+         {
++            Id = existing?.Id ?? 0,
+             RequestId = input.RequestId,
+             TargetCommit = input.TargetCommit,
+             RuleId = input.RuleId,
+             Instruction = input.Instruction
+         };
+         await store.InsertAsync(row, cancellationToken);
+-        return new(RegistrationStatus.Created, ToResponse(row));
++        return existing is null
++            ? new(RegistrationStatus.Created, ToResponse(row))
++            : new(RegistrationStatus.Conflict);
+     }
+ 
+     private static FixRequestResponse ToResponse(FixRequest row) =>

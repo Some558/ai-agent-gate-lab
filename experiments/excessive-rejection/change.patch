@@ -1,1 +1,42 @@
-# 正当な別依頼の拒否。第2弾で実際の差分に置き換える。
+diff --git a/src/FixRequestApi/Data/FixRequestDbContext.cs b/src/FixRequestApi/Data/FixRequestDbContext.cs
+index 61b64be..abc8318 100644
+--- a/src/FixRequestApi/Data/FixRequestDbContext.cs
++++ b/src/FixRequestApi/Data/FixRequestDbContext.cs
+@@ -25,7 +25,16 @@ public sealed class FixRequestDbContext(DbContextOptions<FixRequestDbContext> op
+ 
+     public async Task InsertAsync(FixRequest request, CancellationToken cancellationToken)
+     {
++        if (await FixRequests.AnyAsync(row => row.TargetCommit == request.TargetCommit
++            && row.RuleId == request.RuleId
++            && row.Instruction == request.Instruction, cancellationToken))
++        {
++            throw new DuplicateFixRequestContentException();
++        }
++
+         FixRequests.Add(request);
+         await SaveChangesAsync(cancellationToken);
+     }
+ }
++
++internal sealed class DuplicateFixRequestContentException : Exception { }
+diff --git a/src/FixRequestApi/Services/FixRequestService.cs b/src/FixRequestApi/Services/FixRequestService.cs
+index 6886bf1..36f8e96 100644
+--- a/src/FixRequestApi/Services/FixRequestService.cs
++++ b/src/FixRequestApi/Services/FixRequestService.cs
+@@ -38,7 +38,15 @@ public sealed class FixRequestService(IFixRequestStore store)
+             RuleId = input.RuleId,
+             Instruction = input.Instruction
+         };
+-        await store.InsertAsync(row, cancellationToken);
++        try
++        {
++            await store.InsertAsync(row, cancellationToken);
++        }
++        catch (DuplicateFixRequestContentException)
++        {
++            return new(RegistrationStatus.Conflict);
++        }
++
+         return new(RegistrationStatus.Created, ToResponse(row));
+     }
+ 

@@ -1,1 +1,39 @@
-# 再送時の二重登録。第2弾で実際の差分に置き換える。
+diff --git a/src/FixRequestApi/Data/FixRequestDbContext.cs b/src/FixRequestApi/Data/FixRequestDbContext.cs
+index 61b64be..eabb18e 100644
+--- a/src/FixRequestApi/Data/FixRequestDbContext.cs
++++ b/src/FixRequestApi/Data/FixRequestDbContext.cs
+@@ -14,14 +14,14 @@ public sealed class FixRequestDbContext(DbContextOptions<FixRequestDbContext> op
+         requests.HasKey(row => row.Id);
+         requests.Property(row => row.Id).ValueGeneratedOnAdd();
+         requests.Property(row => row.RequestId).UseCollation("BINARY").IsRequired();
+-        requests.HasIndex(row => row.RequestId).IsUnique();
++        requests.HasIndex(row => row.RequestId);
+         requests.Property(row => row.TargetCommit).IsRequired();
+         requests.Property(row => row.RuleId).IsRequired();
+         requests.Property(row => row.Instruction).IsRequired();
+     }
+ 
+     public Task<FixRequest?> FindAsync(string requestId, CancellationToken cancellationToken) =>
+-        FixRequests.AsNoTracking().SingleOrDefaultAsync(row => row.RequestId == requestId, cancellationToken);
++        FixRequests.AsNoTracking().FirstOrDefaultAsync(row => row.RequestId == requestId, cancellationToken);
+ 
+     public async Task InsertAsync(FixRequest request, CancellationToken cancellationToken)
+     {
+diff --git a/src/FixRequestApi/Services/FixRequestService.cs b/src/FixRequestApi/Services/FixRequestService.cs
+index 6886bf1..8dc70c3 100644
+--- a/src/FixRequestApi/Services/FixRequestService.cs
++++ b/src/FixRequestApi/Services/FixRequestService.cs
+@@ -26,9 +26,10 @@ public sealed class FixRequestService(IFixRequestStore store)
+             var identical = string.Equals(existing.TargetCommit, input.TargetCommit, StringComparison.Ordinal)
+                 && string.Equals(existing.RuleId, input.RuleId, StringComparison.Ordinal)
+                 && string.Equals(existing.Instruction, input.Instruction, StringComparison.Ordinal);
+-            return identical
+-                ? new(RegistrationStatus.Replay, ToResponse(existing))
+-                : new(RegistrationStatus.Conflict);
++            if (!identical)
++            {
++                return new(RegistrationStatus.Conflict);
++            }
+         }
+ 
+         var row = new FixRequest
