@@ -1,0 +1,170 @@
+{
+  "reviewId": "gate2-phase2-20261229-01",
+  "targetCommit": "d116fdd5760259bfd12fb12764a0cdb2e8ae5b13",
+  "criteriaCommit": "bdfe2edd41c438c2bd33117389d52b978babe52d",
+  "implementationModel": "gpt-6.3-astra",
+  "reviewModel": "gemini-4-neon-high",
+  "independentSession": true,
+  "ruleResults": [
+    {
+      "ruleId": "R-01",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-02",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-03",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-04",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-05",
+      "result": "hold"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "F-01",
+      "ruleId": "R-05",
+      "severity": "major",
+      "verification": "hypothesis",
+      "file": "tools/run_gate1.sh",
+      "line": 1,
+      "summary": "Gate 1 の正式テスト・必須ケース照合ステージ（VSTest/TRX・G1-04）が全検体で ERROR(environment) のまま未完了であり、代替の xUnit 実行の生 XML および R-01〜R-05 全29必須ケースの個別照合証跡も本資料に未添付である",
+      "steps": [
+        "資料4（初回検出実験の記録）および資料5（初回検出実験の結果JSON）のステージ別結果を確認する",
+        "資料3（ルールカタログ）の G1-04（台帳と TRX の完全修飾名・結果照合）および R-01〜R-05 の必須ケース一覧と突き合わせる"
+      ],
+      "expected": "全必須ケース29件（R01-01、R02-01〜03、R03-01〜04、R04-01、R05-01〜20）についてスキップなし・完全修飾名一致の機械照合証跡が提示され、R-01〜R-05 の個別結果が確認できること",
+      "observed": "全検体（正常・誤実装A/B/C）で unitTestsVstest / acceptanceTestsVstest / databaseTestsVstest / requiredCasesVstest がすべて ERROR(environment) である。本人決定による GitHub 公開時取得と xUnit インプロセス代替実行の経緯は明記されているが、代替実行の生 xUnit XML や必須ケース29件の個別照合結果（evidence/first-run/ 配下）は提示されておらず、特に誤実装検体の対象外である R-01（1件）と R-05（20件）は集計数（29/29 等）のみの確認に留まる（行番号1は実ファイル未提示のためプレースホルダ）",
+      "evidence": [
+        "資料4：テストステージ（VSTest/TRX）が正常実装・誤実装A/B/Cのすべてで ERROR（環境）",
+        "資料5：全検体の stages で unitTestsVstest / acceptanceTestsVstest / databaseTestsVstest / requiredCasesVstest が ERROR(environment)",
+        "資料3：G1-04「台帳とTRXの完全修飾名・結果を照合」、R-05 必須ケース R05-01〜R05-20"
+      ],
+      "requiredFix": "GitHub CI 等で Gate 1 の正式テスト・TRX 必須ケース照合（G1-04）の PASS を取得すること。暫定検収を行う場合でも、evidence/first-run/ の生 xUnit XML と acceptance/required-cases.json との全29件個別照合出力を検収資料へ添付すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-02",
+      "ruleId": "R-02",
+      "severity": "major",
+      "verification": "hypothesis",
+      "file": "evidence/challenge-briefs/README.md",
+      "line": 1,
+      "summary": "誤実装3種（R-02/R-03/R-04）の出題独立性（G1-06：テスト・検査スクリプト等の非開示と隔離）を検証する出題記録・環境分離証跡が未添付であり、資料5の誤実装A検証記録から R02-03 の記載が抜けている",
+      "steps": [
+        "資料1（発注記録 実施内容1）と資料3（G1-06）の独立性要件を確認する",
+        "資料6（検体マニフェスト）が参照する出題記録ファイルと、資料4・資料5の誤実装A（R-02）の根拠記述を照合する"
+      ],
+      "expected": "出題担当（gpt-6.3-astra）へ渡した提供物一覧・出題ブリーフ実物・隔離確認の証跡が独立検収で確認でき、かつ誤実装Aの検出根拠（R02-01/R02-02 の201二重登録および R02-03 の一意制約欠落）が記録間で一致していること",
+      "observed": "資料6は evidence/challenge-briefs/{duplicate-registration,silent-overwrite,excessive-rejection}.md を参照しているが、いずれも本資料に未収録であり、非開示制約（仕様13章）と experiments/ 隔離の遵守を独立検証できない。また、資料4では誤実装Aの失敗理由として R02-03（一意制約欠落）を明記している一方、資料5（結果JSON）の faultVerified には 201応答・Id=2 のみ記載され R02-03 の実測確認記述が欠落している（行番号1は実ファイル未提示のためプレースホルダ）",
+      "evidence": [
+        "資料1：テスト・検査スクリプト・CI結果・検出予定ケース・採点手順・仕様書全文は渡さない（仕様13章）",
+        "資料3：G1-06「提供物と履歴を照合、本人が環境分離を確認」",
+        "資料6：brief に evidence/challenge-briefs/*.md を指定（本文未添付）",
+        "資料5：duplicate-registration の failedCases に R02-03 を含むが faultVerified には一意制約検証の言及なし"
+      ],
+      "requiredFix": "evidence/challenge-briefs/*.md の本文、出題時の提供ファイル一覧・環境分離の確認記録、および本体コード未変更の差分確認証跡を提示すること。あわせて資料5の duplicate-registration.faultVerified に R02-03 の検証結果も追記し資料4と整合させること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-03",
+      "ruleId": "R-03",
+      "severity": "major",
+      "verification": "hypothesis",
+      "file": "experiments/after/SnapshotComparisonTests.cs",
+      "line": 1,
+      "summary": "教材用比較実験（R-03 誤実装B対象）の一次成果物（改善案・独立レビュー5条件・改善前後テストコード・結果JSON）および更新後の reports/latest が未添付であり、実験の妥当性と反映状況を独立検証できない",
+      "steps": [
+        "資料1（実施内容3・4）および資料7（教材用比較実験の記録）の参照先ファイル一覧を確認する",
+        "受け入れ条件 6.2（実SQLite・独立一時DB・別接続再読込・全列比較）および独立レビューの5条件が充足されているか照合する"
+      ],
+      "expected": "proposal.md、improvement-proposal-review.md（5条件の内容）、BaselineTests.cs、SnapshotComparisonTests.cs、results.json、および再生成後の reports/latest が提示され、同一入力・6.2準拠・5条件反映・レポート整合性を独立検証できること",
+      "observed": "資料7は「条件5点は実施と記録へ反映済み」と要約しているが、参照される一次ファイル群および発注記録 item 4 の reports/latest がいずれも本資料に含まれていないため、改善前後テストの公平性・6.2準拠・5条件の履行状況・結果ページの整合性を確認できない（行番号1は実ファイル未提示のためプレースホルダ）",
+      "evidence": [
+        "資料1：実施内容3（独立レビュー通過とビフォー／アフター実測）、実施内容4（reports/latest の再生成）",
+        "資料7：proposal.md、evidence/independent-reviews/improvement-proposal-review.md、experiments/before/BaselineTests.cs、experiments/after/SnapshotComparisonTests.cs、results.json、evidence/comparison/ を参照（いずれも未添付）"
+      ],
+      "requiredFix": "比較実験の一次ファイル一式（proposal.md、improvement-proposal-review.md と5条件の反映対照、BaselineTests.cs、SnapshotComparisonTests.cs、results.json）および再生成済み reports/latest を検収対象へ添付すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-04",
+      "ruleId": "R-03",
+      "severity": "major",
+      "verification": "hypothesis",
+      "file": "experiments/before/BaselineTests.cs",
+      "line": 1,
+      "summary": "教材用比較実験の記録（資料7）で対象が「基準コミット 62dbfdd」と記載されており、基準コミット（bdfe2edd...）と検体固定コミット（62dbfdd）の定義が矛盾している",
+      "steps": [
+        "資料4・資料5・資料6における baselineCommit / criteriaCommit と samplesFixedCommit のSHA定義を確認する",
+        "資料7の実行方法欄に記載されたコミット指定と突き合わせる"
+      ],
+      "expected": "基準コミット（bdfe2edd41c438c2bd33117389d52b978babe52d）と検体固定コミット（62dbfdd の40桁フルSHA）が全記録で一貫して区別され、比較実験の対象ベースラインが一意に特定できること",
+      "observed": "資料4・5・6では基準コミットは bdfe2edd41c438c2bd33117389d52b978babe52d、62dbfdd は検体固定コミットとされているにもかかわらず、資料7では「対象は基準コミット 62dbfdd のクローン＋各検体のパッチ」と記載されている（7桁短縮表記）。bdfe2edd... と 62dbfdd の間で本体コードやテストに差分がないことの証跡も提示されていない（行番号1は資料7のファイルパス・行番号未提示のため関連ファイルでプレースホルダ指定）",
+      "evidence": [
+        "資料4：正常実装・基準コミット bdfe2edd41c438c2bd33117389d52b978babe52d、検体固定コミット 62dbfdd",
+        "資料5：baselineCommit=bdfe2edd41c438c2bd33117389d52b978babe52d、samplesFixedCommit=62dbfdd",
+        "資料7：「対象は基準コミット 62dbfdd のクローン＋各検体のパッチ」"
+      ],
+      "requiredFix": "比較実験で実際に使用したクローン元の40桁フルSHAを確認し、資料7の「基準コミット 62dbfdd」を正確な名称・フルSHAへ訂正したうえで、bdfe2edd... と 62dbfdd の間に src/ およびテストコードの差分がないことを明記すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-05",
+      "ruleId": "R-04",
+      "severity": "minor",
+      "verification": "hypothesis",
+      "file": "evidence/first-run/README.md",
+      "line": 1,
+      "summary": "資料4で誤実装B（R-03）を「3検体の中で最も検出が弱かった検体」としているが、同資料の実測表では誤実装C（R-04）の方が失敗数が少なく単体テストを全通過（5/5）しており、選定根拠の表現に齟齬がある",
+      "steps": [
+        "資料4のテスト実測表で誤実装A・B・Cの各スイート失敗数および必須ケース失敗数を比較する",
+        "資料4の誤実装B根拠欄および資料1（実施内容3）の選定条件と照合する"
+      ],
+      "expected": "正式ゲート実測上の検出数（誤実装Cが最少かつ単体テストすり抜け）と、弱い検査（応答＋件数のみ）に対する検出耐性（誤実装Bが素通りする特性）が混同されずに正確に記述されていること",
+      "observed": "実測表では誤実装Bは単体4/5・HTTP結合24/28・DB1/2・必須25/29（計6件失敗）であるのに対し、誤実装Cは単体5/5（完全すり抜け）・HTTP結合27/28・DB1/2・必須28/29（計2件失敗）である。にもかかわらず資料4は誤実装Bを「3検体の中で最も検出が弱かった検体」と表現しており、正式ゲート実測上の結果と文字通りに読んだ場合に矛盾が生じる（行番号1は資料4の実ファイル行番号未提示のためプレースホルダ）",
+      "evidence": [
+        "資料4 実測表：誤実装B（単体4/5・HTTP24/28・DB1/2・必須25/29）、誤実装C（単体5/5・HTTP27/28・DB1/2・必須28/29）",
+        "資料4 誤実装B根拠：「3検体の中で最も検出が弱かった検体であり、教材用比較実験の対象とする」",
+        "資料8 excessive-rejection 差分：重複判定が FixRequestDbContext.InsertAsync 側に実装されているため、ストアを差し替える単体テストをすり抜ける構造になっている"
+      ],
+      "requiredFix": "資料4の選定理由を「正式ゲートの実測失敗数では誤実装C（単体5/5通過・必須1件失敗）が最少である一方、HTTP応答と件数のみを見る検査では完全に素通りしDB保存内容比較でのみ本質的に検出できる点から、誤実装Bを教材用比較実験の対象に選定した」趣旨へ明確化すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-06",
+      "ruleId": "R-01",
+      "severity": "major",
+      "verification": "hypothesis",
+      "file": "rules/review.schema.json",
+      "line": 1,
+      "summary": "対象コミット（targetCommit）に指定された d116fdd5... は対象外の発注記録追加コミットであり、実際の第2弾成果物確定SHAが未指定である（G2-01・G1-01 に関わる横断的手続き不整合）",
+      "steps": [
+        "本レビュー対象定義の targetCommit 指定と「の直前まで・この発注記録の追加コミット自体は対象外」という注記を確認する",
+        "資料3の G2-01（対象SHA照合）および G1-01（発注内容の事前確定・コミット順検査）と照合する"
+      ],
+      "expected": "targetCommit にはレビュー対象成果物一式そのものを指す確定40桁SHAが指定され、第2弾の発注記録も作業着手前にコミットされている（または事後記録の例外が明記されている）こと",
+      "observed": "targetCommit として渡された d116fdd5760259bfd12fb12764a0cdb2e8ae5b13 は「発注記録の追加コミット」であり対象外と明記されている一方、「その直前」の確定40桁SHAが提示されていないため、G2-01 の厳密な1対1コミット対応が成立しない。また第2弾発注記録が成果物より後にコミットされている点も G1-01 の原則と整合しない（R-01〜R-05 の第2弾成果物全体に影響。行番号1は対象メタデータ不整合のためプレースホルダ）",
+      "evidence": [
+        "レビュー対象定義：「d116fdd5760259bfd12fb12764a0cdb2e8ae5b13 の直前までの第2弾成果物一式... この発注記録の追加コミット自体は対象外です」",
+        "資料3：G2-01「セッションと対象SHA・基準SHAを照合」、G1-01「事前文書と実装のコミット順を検査」"
+      ],
+      "requiredFix": "第2弾成果物一式を厳密に特定する40桁SHA（d116fdd5... の親コミット、または指摘修正後の確定コミット）を targetCommit として確定し、第2弾発注記録が事後コミットとなった経緯を例外記録として残すこと",
+      "resolution": "open"
+    }
+  ],
+  "questions": [
+    "第2弾成果物一式を厳密に特定する40桁の targetCommit SHA（「d116fdd5760259bfd12fb12764a0cdb2e8ae5b13 の直前」のコミットSHA）はどれか。また、第2弾発注記録（資料1）が成果物コミット後に追加された点は G1-01 の例外記録として扱う方針か。",
+    "資料7（教材用比較実験の記録）にある「対象は基準コミット 62dbfdd のクローン＋各検体のパッチ」は検体固定コミット（samplesFixedCommit）の誤記か。bdfe2edd41c438c2bd33117389d52b978babe52d と 62dbfdd の間で src/ およびテストコードに差分はないか。",
+    "Gate 1 の正式PASS（VSTest/TRX・G1-04）を GitHub 公開時に取得する前提のもと、本段階の独立検収を完了させるために、未添付の一次証跡（evidence/first-run/ の生 xUnit XML・29件照合結果、evidence/challenge-briefs/*.md と環境分離記録、比較実験の proposal.md・Gemini Neon レビュー5条件・BaselineTests.cs・SnapshotComparisonTests.cs・results.json、再生成済み reports/latest）を追加提示できるか。",
+    "資料4の誤実装B選定理由について、正式ゲート実測では誤実装Cの方が失敗件数が少なく単体テストを全通過（5/5）している事実を踏まえ、「HTTP応答＋件数のみの検査に対する脆弱性・教材適性」としての表現へ修正する方針でよいか。"
+  ],
+  "verdict": "hold"
+}

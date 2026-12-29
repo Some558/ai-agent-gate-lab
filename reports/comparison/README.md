@@ -6,7 +6,7 @@
 - 独立レビュー：[evidence/independent-reviews/improvement-proposal-review.md](../../evidence/independent-reviews/improvement-proposal-review.md)（Gemini Neon、判定「条件つきで妥当」。条件5点は実施と記録へ反映済み）
 - 改善前テスト：[experiments/before/BaselineTests.cs](../../experiments/before/BaselineTests.cs)（ステータス＋件数のみ）
 - 改善後テスト：[experiments/after/SnapshotComparisonTests.cs](../../experiments/after/SnapshotComparisonTests.cs)（前後に、初回登録の保存内容照合＋操作前後の全行・全列比較＋別依頼の集合検証を追加）
-- 実行方法：改善前後とも同一の xUnit コンソールランナー方式（このVMでは VSTest が動作しないため）。対象は基準コミット 62dbfdd のクローン＋各検体のパッチ
+- 実行方法：改善前後とも同一の xUnit コンソールランナー方式（このVMでは VSTest が動作しないため）。対象は検体固定コミット 62dbfdd のクローン＋各検体のパッチ（62dbfdd は基準コミット bdfe2ed に出題記録だけを追加したもので、src/ とテストコードに差分はない）
 - 実施日：2026-12-29
 
 ## ビフォー／アフター
