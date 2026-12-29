@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:37:01">
+  <assembly name="AcceptanceTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:36:50" total="28" passed="26" failed="2" skipped="0" time="10.871" errors="0">
+    <errors />
+    <collection total="20" passed="20" failed="0" skipped="0" name="Test collection for Acceptance.ValidationTests" time="8.041">
+      <test name="Acceptance.ValidationTests.R05_06_TargetCommit_Missing" type="Acceptance.ValidationTests" method="R05_06_TargetCommit_Missing" time="2.9319142" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-06" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_02_RequestId_Null" type="Acceptance.ValidationTests" method="R05_02_RequestId_Null" time="0.4491088" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-02" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_08_TargetCommit_Empty" type="Acceptance.ValidationTests" method="R05_08_TargetCommit_Empty" time="0.2581732" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-08" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_11_RuleId_Missing" type="Acceptance.ValidationTests" method="R05_11_RuleId_Missing" time="0.1634235" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-11" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_17_Instruction_Null" type="Acceptance.ValidationTests" method="R05_17_Instruction_Null" time="0.2098821" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-17" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_20_Instruction_NonString" type="Acceptance.ValidationTests" method="R05_20_Instruction_NonString" time="0.1764729" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-20" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_16_Instruction_Missing" type="Acceptance.ValidationTests" method="R05_16_Instruction_Missing" time="0.1567156" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-16" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_18_Instruction_Empty" type="Acceptance.ValidationTests" method="R05_18_Instruction_Empty" time="0.1864674" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-18" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_19_Instruction_Whitespace" type="Acceptance.ValidationTests" method="R05_19_Instruction_Whitespace" time="0.2586856" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-19" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_13_RuleId_Empty" type="Acceptance.ValidationTests" method="R05_13_RuleId_Empty" time="0.29687" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-13" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_03_RequestId_Empty" type="Acceptance.ValidationTests" method="R05_03_RequestId_Empty" time="0.2887704" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-03" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_01_RequestId_Missing" type="Acceptance.ValidationTests" method="R05_01_RequestId_Missing" time="0.2994146" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-01" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_14_RuleId_Whitespace" type="Acceptance.ValidationTests" method="R05_14_RuleId_Whitespace" time="0.2575169" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-14" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_12_RuleId_Null" type="Acceptance.ValidationTests" method="R05_12_RuleId_Null" time="0.3477945" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-12" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_09_TargetCommit_Whitespace" type="Acceptance.ValidationTests" method="R05_09_TargetCommit_Whitespace" time="0.262719" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-09" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_04_RequestId_Whitespace" type="Acceptance.ValidationTests" method="R05_04_RequestId_Whitespace" time="0.2936528" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-04" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_05_RequestId_NonString" type="Acceptance.ValidationTests" method="R05_05_RequestId_NonString" time="0.3376717" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-05" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_07_TargetCommit_Null" type="Acceptance.ValidationTests" method="R05_07_TargetCommit_Null" time="0.2637402" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-07" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_15_RuleId_NonString" type="Acceptance.ValidationTests" method="R05_15_RuleId_NonString" time="0.3543537" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-15" />
+        </traits>
+      </test>
+      <test name="Acceptance.ValidationTests.R05_10_TargetCommit_NonString" type="Acceptance.ValidationTests" method="R05_10_TargetCommit_NonString" time="0.2473187" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-05" />
+          <trait name="Case" value="R05-10" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Acceptance.SeparateRequestTests" time="0.336">
+      <test name="Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow" type="Acceptance.SeparateRequestTests" method="R04_01_DifferentRequestIdCreatesSecondRow" time="0.3362784" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-04" />
+          <trait name="Case" value="R04-01" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="4" passed="4" failed="0" skipped="0" name="Test collection for Acceptance.ConflictTests" time="1.174">
+      <test name="Acceptance.ConflictTests.R03_02_ChangedRuleId" type="Acceptance.ConflictTests" method="R03_02_ChangedRuleId" time="0.3213774" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="R03-02" />
+        </traits>
+      </test>
+      <test name="Acceptance.ConflictTests.R03_01_ChangedTargetCommit" type="Acceptance.ConflictTests" method="R03_01_ChangedTargetCommit" time="0.2654784" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="R03-01" />
+        </traits>
+      </test>
+      <test name="Acceptance.ConflictTests.R03_03_ChangedInstruction" type="Acceptance.ConflictTests" method="R03_03_ChangedInstruction" time="0.2854082" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="R03-03" />
+        </traits>
+      </test>
+      <test name="Acceptance.ConflictTests.R03_04_ChangedAllContent" type="Acceptance.ConflictTests" method="R03_04_ChangedAllContent" time="0.3012678" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="R03-04" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Acceptance.RegistrationTests" time="0.349">
+      <test name="Acceptance.RegistrationTests.R01_01_CreateAndPersistAllFields" type="Acceptance.RegistrationTests" method="R01_01_CreateAndPersistAllFields" time="0.348706" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-01" />
+          <trait name="Case" value="R01-01" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="2" passed="0" failed="2" skipped="0" name="Test collection for Acceptance.ReplayTests" time="0.719">
+      <test name="Acceptance.ReplayTests.R02_01_SameRequestReturnsExistingRow" type="Acceptance.ReplayTests" method="R02_01_SameRequestReturnsExistingRow" time="0.3390301" result="Fail">
+        <traits>
+          <trait name="Rule" value="R-02" />
+          <trait name="Case" value="R02-01" />
+        </traits>
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   Created]]></message>
+          <stack-trace><![CDATA[   at Acceptance.ReplayTests.VerifyReplayAsync(Object replay) in /tmp/gate-lab-exp/duplicate-registration/acceptance/AcceptanceTests/ReplayTests.cs:line 32
+   at Acceptance.ReplayTests.VerifyReplayAsync(Object replay) in /tmp/gate-lab-exp/duplicate-registration/acceptance/AcceptanceTests/ReplayTests.cs:line 34
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+      <test name="Acceptance.ReplayTests.R02_02_ReorderedPropertiesReturnExistingRow" type="Acceptance.ReplayTests" method="R02_02_ReorderedPropertiesReturnExistingRow" time="0.3801392" result="Fail">
+        <traits>
+          <trait name="Rule" value="R-02" />
+          <trait name="Case" value="R02-02" />
+        </traits>
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   Created]]></message>
+          <stack-trace><![CDATA[   at Acceptance.ReplayTests.VerifyReplayAsync(Object replay) in /tmp/gate-lab-exp/duplicate-registration/acceptance/AcceptanceTests/ReplayTests.cs:line 32
+   at Acceptance.ReplayTests.VerifyReplayAsync(Object replay) in /tmp/gate-lab-exp/duplicate-registration/acceptance/AcceptanceTests/ReplayTests.cs:line 34
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+  </assembly>
+</assemblies>

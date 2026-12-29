@@ -1,0 +1,169 @@
+{
+  "unit": {
+    "exitCode": 0,
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize",
+        "result": "Pass"
+      },
+      {
+        "name": "UnitTests.FixRequestServiceTests.InvalidInputStopsBeforeLookup",
+        "result": "Pass"
+      },
+      {
+        "name": "UnitTests.FixRequestServiceTests.NewRequestReturnsAssignedIdAndExactValues",
+        "result": "Pass"
+      },
+      {
+        "name": "UnitTests.FixRequestServiceTests.DistinctRequestIdsAllowIdenticalContent",
+        "result": "Pass"
+      },
+      {
+        "name": "UnitTests.FixRequestServiceTests.ReplayReturnsOriginalIdWithoutAnotherWrite",
+        "result": "Pass"
+      }
+    ]
+  },
+  "acceptance": {
+    "exitCode": 0,
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "Acceptance.ReplayTests.R02_01_SameRequestReturnsExistingRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ReplayTests.R02_02_ReorderedPropertiesReturnExistingRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_06_TargetCommit_Missing",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_02_RequestId_Null",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_08_TargetCommit_Empty",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_11_RuleId_Missing",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_17_Instruction_Null",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_20_Instruction_NonString",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_16_Instruction_Missing",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_18_Instruction_Empty",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_19_Instruction_Whitespace",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_13_RuleId_Empty",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_03_RequestId_Empty",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_01_RequestId_Missing",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_14_RuleId_Whitespace",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_12_RuleId_Null",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_09_TargetCommit_Whitespace",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_04_RequestId_Whitespace",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_05_RequestId_NonString",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_07_TargetCommit_Null",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_15_RuleId_NonString",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ValidationTests.R05_10_TargetCommit_NonString",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ConflictTests.R03_02_ChangedRuleId",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ConflictTests.R03_01_ChangedTargetCommit",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ConflictTests.R03_03_ChangedInstruction",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.ConflictTests.R03_04_ChangedAllContent",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.RegistrationTests.R01_01_CreateAndPersistAllFields",
+        "result": "Pass"
+      }
+    ]
+  },
+  "database": {
+    "exitCode": 0,
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings",
+        "result": "Pass"
+      },
+      {
+        "name": "Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId",
+        "result": "Pass"
+      }
+    ]
+  }
+}

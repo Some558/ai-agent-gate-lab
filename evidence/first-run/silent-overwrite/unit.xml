@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:39:31">
+  <assembly name="UnitTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:39:31" total="5" passed="4" failed="1" skipped="0" time="0.322" errors="0">
+    <errors />
+    <collection total="5" passed="4" failed="1" skipped="0" name="Test collection for UnitTests.FixRequestServiceTests" time="0.086">
+      <test name="UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" type="UnitTests.FixRequestServiceTests" method="ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" time="0.0592326" result="Fail">
+        <failure exception-type="System.InvalidOperationException">
+          <message><![CDATA[System.InvalidOperationException : Sequence contains more than one matching element]]></message>
+          <stack-trace><![CDATA[   at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.SingleOrDefault[TSource](IEnumerable`1 source, Func`2 predicate)
+   at UnitTests.FixRequestServiceTests.RecordingStore.FindAsync(String requestId, CancellationToken cancellationToken) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 100
+   at FixRequestApi.Services.FixRequestService.RegisterAsync(CreateFixRequest input, CancellationToken cancellationToken) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/src/FixRequestApi/Services/FixRequestService.cs:line 23
+   at UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize() in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 70
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+      <test name="UnitTests.FixRequestServiceTests.InvalidInputStopsBeforeLookup" type="UnitTests.FixRequestServiceTests" method="InvalidInputStopsBeforeLookup" time="0.006798" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.NewRequestReturnsAssignedIdAndExactValues" type="UnitTests.FixRequestServiceTests" method="NewRequestReturnsAssignedIdAndExactValues" time="0.0084256" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.DistinctRequestIdsAllowIdenticalContent" type="UnitTests.FixRequestServiceTests" method="DistinctRequestIdsAllowIdenticalContent" time="0.0101332" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.ReplayReturnsOriginalIdWithoutAnotherWrite" type="UnitTests.FixRequestServiceTests" method="ReplayReturnsOriginalIdWithoutAnotherWrite" time="0.0012931" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:37:06">
+  <assembly name="DatabaseStateTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:37:02" total="2" passed="1" failed="1" skipped="0" time="3.807" errors="0">
+    <errors />
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Acceptance.PersistenceTests" time="3.159">
+      <test name="Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings" type="Acceptance.PersistenceTests" method="DB_01_ConflictPreservesOtherRowsAndExactStrings" time="3.1587702" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="DB-01" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="1" passed="0" failed="1" skipped="0" name="Test collection for Acceptance.UniqueConstraintTests" time="0.520">
+      <test name="Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId" type="Acceptance.UniqueConstraintTests" method="R02_03_SqliteRejectsDuplicateRequestId" time="0.5196705" result="Fail">
+        <traits>
+          <trait name="Rule" value="R-02" />
+          <trait name="Case" value="R02-03" />
+        </traits>
+        <failure exception-type="Xunit.Sdk.ThrowsException">
+          <message><![CDATA[Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.Sqlite.SqliteException)]]></message>
+          <stack-trace><![CDATA[   at Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId() in /tmp/gate-lab-exp/duplicate-registration/acceptance/DatabaseStateTests/UniqueConstraintTests.cs:line 26
+   at Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId() in /tmp/gate-lab-exp/duplicate-registration/acceptance/DatabaseStateTests/UniqueConstraintTests.cs:line 29
+   at Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId() in /tmp/gate-lab-exp/duplicate-registration/acceptance/DatabaseStateTests/UniqueConstraintTests.cs:line 29
+   at Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId() in /tmp/gate-lab-exp/duplicate-registration/acceptance/DatabaseStateTests/UniqueConstraintTests.cs:line 29
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+  </assembly>
+</assemblies>

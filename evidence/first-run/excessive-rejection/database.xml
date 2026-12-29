@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:41:31">
+  <assembly name="DatabaseStateTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:41:28" total="2" passed="1" failed="1" skipped="0" time="2.802" errors="0">
+    <errors />
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Acceptance.UniqueConstraintTests" time="2.174">
+      <test name="Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId" type="Acceptance.UniqueConstraintTests" method="R02_03_SqliteRejectsDuplicateRequestId" time="2.1742417" result="Pass">
+        <traits>
+          <trait name="Rule" value="R-02" />
+          <trait name="Case" value="R02-03" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="1" passed="0" failed="1" skipped="0" name="Test collection for Acceptance.PersistenceTests" time="0.528">
+      <test name="Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings" type="Acceptance.PersistenceTests" method="DB_01_ConflictPreservesOtherRowsAndExactStrings" time="0.5283349" result="Fail">
+        <traits>
+          <trait name="Rule" value="R-03" />
+          <trait name="Case" value="DB-01" />
+        </traits>
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict]]></message>
+          <stack-trace><![CDATA[   at Acceptance.FixRequestApiFactory.RegisterAsync(HttpClient client, Request input) in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/FixRequestApiFactory.cs:line 34
+   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 17
+   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 21
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+  </assembly>
+</assemblies>

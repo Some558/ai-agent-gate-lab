@@ -1,0 +1,30 @@
+{
+  "stages": {
+    "restore": true,
+    "build": true,
+    "format": true,
+    "catalog": true
+  },
+  "suites": {
+    "unit": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "acceptance": {
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "database": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "casesPassed": 29,
+  "casesTotal": 29
+}

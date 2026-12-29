@@ -1,0 +1,180 @@
+[
+  {
+    "id": "R01-01",
+    "rule": "R-01",
+    "test": "Acceptance.RegistrationTests.R01_01_CreateAndPersistAllFields",
+    "status": "PASS"
+  },
+  {
+    "id": "R02-01",
+    "rule": "R-02",
+    "test": "Acceptance.ReplayTests.R02_01_SameRequestReturnsExistingRow",
+    "status": "PASS"
+  },
+  {
+    "id": "R02-02",
+    "rule": "R-02",
+    "test": "Acceptance.ReplayTests.R02_02_ReorderedPropertiesReturnExistingRow",
+    "status": "PASS"
+  },
+  {
+    "id": "R02-03",
+    "rule": "R-02",
+    "test": "Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId",
+    "status": "PASS"
+  },
+  {
+    "id": "R03-01",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_01_ChangedTargetCommit",
+    "status": "FAIL",
+    "message": "Assert.Equal() Failure: Collections differ\\n           ↓ (pos 0)\\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = def456, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\n           ↑ (pos 0)"
+  },
+  {
+    "id": "R03-02",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_02_ChangedRuleId",
+    "status": "FAIL",
+    "message": "Assert.Equal() Failure: Collections differ\\n           ↓ (pos 0)\\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-04, Instruction = 既存データを変更しないこと }]\\n           ↑ (pos 0)"
+  },
+  {
+    "id": "R03-03",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_03_ChangedInstruction",
+    "status": "FAIL",
+    "message": "Assert.Equal() Failure: Collections differ\\n           ↓ (pos 0)\\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 別の指示 }]\\n           ↑ (pos 0)"
+  },
+  {
+    "id": "R03-04",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_04_ChangedAllContent",
+    "status": "FAIL",
+    "message": "Assert.Equal() Failure: Collections differ\\n           ↓ (pos 0)\\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = def456, RuleId = R-04, Instruction = 別の指示 }]\\n           ↑ (pos 0)"
+  },
+  {
+    "id": "R04-01",
+    "rule": "R-04",
+    "test": "Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-01",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_01_RequestId_Missing",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-02",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_02_RequestId_Null",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-03",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_03_RequestId_Empty",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-04",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_04_RequestId_Whitespace",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-05",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_05_RequestId_NonString",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-06",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_06_TargetCommit_Missing",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-07",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_07_TargetCommit_Null",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-08",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_08_TargetCommit_Empty",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-09",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_09_TargetCommit_Whitespace",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-10",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_10_TargetCommit_NonString",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-11",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_11_RuleId_Missing",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-12",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_12_RuleId_Null",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-13",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_13_RuleId_Empty",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-14",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_14_RuleId_Whitespace",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-15",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_15_RuleId_NonString",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-16",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_16_Instruction_Missing",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-17",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_17_Instruction_Null",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-18",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_18_Instruction_Empty",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-19",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_19_Instruction_Whitespace",
+    "status": "PASS"
+  },
+  {
+    "id": "R05-20",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_20_Instruction_NonString",
+    "status": "PASS"
+  }
+]

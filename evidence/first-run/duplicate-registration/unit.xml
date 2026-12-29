@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:36:50">
+  <assembly name="UnitTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:36:50" total="5" passed="3" failed="2" skipped="0" time="0.271" errors="0">
+    <errors />
+    <collection total="5" passed="3" failed="2" skipped="0" name="Test collection for UnitTests.FixRequestServiceTests" time="0.035">
+      <test name="UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" type="UnitTests.FixRequestServiceTests" method="ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" time="0.0235422" result="Fail">
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: FixRequestResponse { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction =  é  }\nActual:   FixRequestResponse { Id = 2, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction =  é  }]]></message>
+          <stack-trace><![CDATA[   at UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize() in /tmp/gate-lab-exp/duplicate-registration/tests/UnitTests/FixRequestServiceTests.cs:line 76
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+      <test name="UnitTests.FixRequestServiceTests.InvalidInputStopsBeforeLookup" type="UnitTests.FixRequestServiceTests" method="InvalidInputStopsBeforeLookup" time="0.0052544" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.NewRequestReturnsAssignedIdAndExactValues" type="UnitTests.FixRequestServiceTests" method="NewRequestReturnsAssignedIdAndExactValues" time="0.0008225" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.DistinctRequestIdsAllowIdenticalContent" type="UnitTests.FixRequestServiceTests" method="DistinctRequestIdsAllowIdenticalContent" time="0.0045218" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.ReplayReturnsOriginalIdWithoutAnotherWrite" type="UnitTests.FixRequestServiceTests" method="ReplayReturnsOriginalIdWithoutAnotherWrite" time="0.0011381" result="Fail">
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: Replay\nActual:   Created]]></message>
+          <stack-trace><![CDATA[   at UnitTests.FixRequestServiceTests.ReplayReturnsOriginalIdWithoutAnotherWrite() in /tmp/gate-lab-exp/duplicate-registration/tests/UnitTests/FixRequestServiceTests.cs:line 50
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+  </assembly>
+</assemblies>

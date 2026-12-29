@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:41:17">
+  <assembly name="UnitTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:41:17" total="5" passed="5" failed="0" skipped="0" time="0.177" errors="0">
+    <errors />
+    <collection total="5" passed="5" failed="0" skipped="0" name="Test collection for UnitTests.FixRequestServiceTests" time="0.069">
+      <test name="UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" type="UnitTests.FixRequestServiceTests" method="ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize" time="0.0583687" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.InvalidInputStopsBeforeLookup" type="UnitTests.FixRequestServiceTests" method="InvalidInputStopsBeforeLookup" time="0.0047933" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.NewRequestReturnsAssignedIdAndExactValues" type="UnitTests.FixRequestServiceTests" method="NewRequestReturnsAssignedIdAndExactValues" time="0.0008648" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.DistinctRequestIdsAllowIdenticalContent" type="UnitTests.FixRequestServiceTests" method="DistinctRequestIdsAllowIdenticalContent" time="0.0037013" result="Pass" />
+      <test name="UnitTests.FixRequestServiceTests.ReplayReturnsOriginalIdWithoutAnotherWrite" type="UnitTests.FixRequestServiceTests" method="ReplayReturnsOriginalIdWithoutAnotherWrite" time="0.0009333" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>
