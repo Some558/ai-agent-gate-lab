@@ -1,10 +1,10 @@
 {
-  "targetCommit": "87c6f4ad02c0ee75ed5d20c12f0395464edc02ac",
-  "criteriaCommit": "a583be18486d120886efc07a4e5818bf8f08fe69",
+  "targetCommit": "ca749f440d0a05de81998c68c4607e6118ecdf9a",
+  "criteriaCommit": "ca749f440d0a05de81998c68c4607e6118ecdf9a",
   "sampleId": "actual-development",
-  "dirty": true,
+  "dirty": false,
   "sdk": "10.0.405",
   "platform": "Linux / x86_64",
-  "executedAt": "2026-12-29T11:51:15+00:00",
+  "executedAt": "2026-12-29T12:14:00+00:00",
   "runId": null
 }
