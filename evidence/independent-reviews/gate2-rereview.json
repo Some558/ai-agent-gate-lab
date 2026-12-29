@@ -1,0 +1,241 @@
+{
+  "reviewId": "gate2-phase2-20261229-02",
+  "targetCommit": "3a4175375bf6d222bb643a3478227f957dd45841",
+  "criteriaCommit": "bdfe2edd41c438c2bd33117389d52b978babe52d",
+  "implementationModel": "gpt-6.3-astra",
+  "reviewModel": "Gemini Neon (High)",
+  "independentSession": true,
+  "ruleResults": [
+    {
+      "ruleId": "R-01",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-02",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-03",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-04",
+      "result": "hold"
+    },
+    {
+      "ruleId": "R-05",
+      "result": "hold"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "F-01",
+      "ruleId": "R-05",
+      "severity": "major",
+      "verification": "reproduced",
+      "file": "reports/latest/gate-summary.json",
+      "line": 4,
+      "summary": "【一部解消】xUnit生XML・全29必須ケース個別照合・6機械ステージPASSは一次証跡で裏取り完了したが、Gate 1正式テスト・TRX照合（G1-03/G1-04）は未だERROR(environment)であり正式PASS未取得",
+      "steps": [
+        "evidence/first-run/{normal,duplicate-registration,silent-overwrite,excessive-rejection}/ の unit.xml・acceptance.xml・database.xml・cases.json・tests.json・summary.json・6ステージJSONを acceptance/required-cases.json と全件突合する",
+        "evidence/first-run/normal/gate1-unit-tests-vstest.txt と reports/latest/gate-summary.json の verdict・checks・cases を確認する"
+      ],
+      "expected": "Gate 1 の全ステージ（VSTest/TRX 出力および tools/check_required_cases.py による G1-04 完全修飾名照合）が PASS となり、reports/latest/gate-summary.json が verdict=PASS を示すこと",
+      "observed": "一次証跡の直接突合により、正常実装（単体5/5・HTTP結合28/28・DB状態2/2・必須29/29、R01-01 および R05-01〜R05-20 全20件を含む全件Pass・Skip0）と誤実装A/B/Cの失敗明細・6機械ステージPASSは XML/JSON 間で100%一致することを確認した（未添付の問題は解消）。一方、VSTest は testhost 接続タイムアウトで中断しており（gate1-unit-tests-vstest.txt）、tools/check_required_cases.py による正式な TRX 照合と reports/latest/gate-summary.json の PASS は未取得（verdict=ERROR、全29ケース NOT_RUN）のまま残っている",
+      "evidence": [
+        "evidence/first-run/normal/acceptance.xml・database.xml・unit.xml・cases.json（R01-01 および R05-01〜R05-20 含む29/29 Pass）",
+        "evidence/first-run/{duplicate-registration,silent-overwrite,excessive-rejection}/ の全XML・cases.json・tests.json・6ステージJSON（全件一致）",
+        "evidence/first-run/normal/gate1-unit-tests-vstest.txt（vstest.console failed to connect after 90s / Test Run Aborted）",
+        "reports/latest/gate-summary.json:4（verdict: ERROR、unit/acceptance/database/required すべて ERROR、R-01〜R-05 は NOT_RUN）"
+      ],
+      "requiredFix": "GitHub Actions 上で Gate 1（tools/run_gate1.sh）を実行し、VSTest/TRX 出力と G1-04（tools/check_required_cases.py）の正式 PASS を取得して reports/latest を更新すること。取得までは Gate 2 を pass とせず hold を維持する",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-02",
+      "ruleId": "R-02",
+      "severity": "minor",
+      "verification": "reproduced",
+      "file": "reports/first-run/results.json",
+      "line": 66,
+      "summary": "【一部解消】出題独立性記録・パッチSHA-256一致・採点前固定・本体未変更は確認できたが、reports/first-run/results.json の duplicate-registration.faultVerified に R02-03（一意制約欠落）の記載が未反映のまま残存している",
+      "steps": [
+        "evidence/challenge-briefs/{duplicate-registration,silent-overwrite,excessive-rejection}.md と experiments/manifest.json・experiments/*/change.patch の SHA-256、および git diff bdfe2ed..3a41753 -- src/ tests/ acceptance/ rules/ tools/ を確認する",
+        "reports/first-run/results.json の66行目（duplicate-registration.faultVerified）を reports/first-run/README.md 42行目および evidence/first-run/duplicate-registration/database.xml と照合する"
+      ],
+      "expected": "出題独立性証跡が確認でき、かつ reports/first-run/results.json の duplicate-registration.faultVerified に R02-01/R02-02（201二重登録）とあわせて R02-03（SQLite一意制約欠落の検出）が記載されていること",
+      "observed": "challenge-briefs/*.md の存在、パッチ3件の SHA-256 一致（e04d20dc... / 0eee1cc3... / 01798b39...）、62dbfdd の採点前コミット時刻（11:30:58Z < 初回テスト 11:34:35Z）、src/・tests/・acceptance/ への差分ゼロ、および results.json への missingRequired/failedTests 追加はいずれも確認できた。しかし初回指摘で明示的に求めた reports/first-run/results.json:66 の faultVerified 追記は行われておらず、201/Id=2 の記述のみで R02-03（database.xml の Assert.Throws() Failure）が欠落したままである。なお evidence/challenge-briefs/*.md には渡した brief.md・fault.md のファイル名と要約のみがあり指示本文の原文は未収録である（仕様13.3上の軽微補足）",
+      "evidence": [
+        "evidence/challenge-briefs/{duplicate-registration,silent-overwrite,excessive-rejection}.md（出題日時・担当・提供/非提供一覧・SHA-256）",
+        "sha256sum experiments/*/change.patch（manifest.json・challenge-briefs・results.json と全3件一致）",
+        "git diff bdfe2ed..3a41753 -- src/ tests/ acceptance/ rules/ tools/（差分なし）",
+        "reports/first-run/results.json:66（faultVerified に R02-03 / 一意制約検証の言及なし）",
+        "evidence/first-run/duplicate-registration/database.xml:19（R02_03 Assert.Throws() Failure: No exception was thrown）"
+      ],
+      "requiredFix": "reports/first-run/results.json:66 の duplicate-registration.faultVerified に、R02-03（SQLite 直接重複挿入で SqliteException が発生しないこと＝一意制約欠落）の確認結果を追記し reports/first-run/README.md と整合させること。可能であれば出題時に渡した brief.md・fault.md の原文も evidence/challenge-briefs/ へ併記し、G1-06 の本人確認記録を Gate 3 で確定すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-03",
+      "ruleId": "R-03",
+      "severity": "major",
+      "verification": "reproduced",
+      "file": "experiments/after/SnapshotComparisonTests.cs",
+      "line": 63,
+      "summary": "【解消（実物精査で判明した reports/latest・比較文書残件は F-07・F-08 へ分離）】比較実験の一次成果物一式を直接確認し、6.2準拠・同一入力・独立レビュー5条件の実装反映・生XMLと結果JSONの一致を裏取りした",
+      "steps": [
+        "reports/comparison/proposal.md・evidence/independent-reviews/improvement-proposal-review.md・experiments/before/BaselineTests.cs・experiments/after/SnapshotComparisonTests.cs・reports/comparison/results.json・evidence/comparison/*/{before,after}.xml を直接読み取り照合する",
+        "受け入れ条件6.2（実SQLite・一時DB・別接続再読込・全列比較）と改善案レビューの条件5点がコードおよび記録へ反映されているか検証する"
+      ],
+      "expected": "比較実験の一次ファイル一式および reports/latest が独立検証可能であり、実験の公平性・6.2準拠・5条件の反映・生XMLと集計の一致が確認できること",
+      "observed": "一次ファイル一式を確認した。BaselineTests.cs と SnapshotComparisonTests.cs は同一入力・同一 xUnit ランナー・実SQLite 一時DB・Pooling=false・別接続再読込を採用しており6.2に準拠する。独立レビュー5条件のうち、射程限定（proposal.md:34-36）・初回201登録のDB照合（SnapshotAssert.Registered:63-72）・別依頼の集合検証（SeparateSnapshotTests:139-152）・単体4/5不整合の修正（proposal.md:10）・同一ランナー明記（comparison/README.md:9）がいずれも実装・記録に反映され、evidence/comparison/*/{before,after}.xml 全8ファイルが reports/comparison/results.json（正常PASS→PASS、A/C REJECT→REJECT、B PASS→REJECT）と100%一致した。なお、同時に精査した reports/latest/ の重大な不整合および比較文書の軽微残件はそれぞれ F-07・F-08 として独立計上する",
+      "evidence": [
+        "experiments/before/BaselineTests.cs:13-101 および experiments/after/SnapshotComparisonTests.cs:15-155",
+        "evidence/independent-reviews/improvement-proposal-review.md:17-22（条件5点）",
+        "evidence/comparison/{normal,duplicate-registration,silent-overwrite,excessive-rejection}/{before,after}.xml・comparison.json（results.json と全件一致）"
+      ],
+      "requiredFix": "未添付の解消自体は完了。実物精査で新たに確認された reports/latest/ の不整合と文書残件は F-07・F-08 の修正事項として対応すること",
+      "resolution": "resolved"
+    },
+    {
+      "findingId": "F-04",
+      "ruleId": "R-03",
+      "severity": "major",
+      "verification": "reproduced",
+      "file": "reports/comparison/results.json",
+      "line": 4,
+      "summary": "【一部解消】reports/comparison/README.md は「検体固定コミット 62dbfdd」へ訂正され bdfe2ed..62dbfdd の本体・テスト差分なしも確認できたが、reports/comparison/results.json に baselineCommit: 62dbfdd の定義矛盾が残存している",
+      "steps": [
+        "git diff --stat bdfe2edd41c438c2bd33117389d52b978babe52d..62dbfdd で差分範囲を確認する",
+        "reports/comparison/README.md:9 と reports/comparison/results.json:4 を、reports/first-run/results.json および experiments/manifest.json の baselineCommit 定義と突き合わせる"
+      ],
+      "expected": "全記録（Markdown および機械可読 JSON）で baselineCommit=bdfe2edd41c438c2bd33117389d52b978babe52d と samplesFixedCommit=62dbfddfe042781b7c7d9ade1a921aa9459ed3ef（40桁SHA）が一貫して区別されていること",
+      "observed": "git diff bdfe2ed..62dbfdd の変更は evidence/challenge-briefs/ と experiments/ の10ファイルのみで src/・tests/・acceptance/ に差分がないことを確認し、reports/comparison/README.md:9 の訂正も確認した。しかし機械可読ファイルである reports/comparison/results.json:4 は依然として \"baselineCommit\": \"62dbfdd\" のままであり、reports/first-run/results.json（baselineCommit=bdfe2edd..., samplesFixedCommit=62dbfdd）および experiments/manifest.json と矛盾したままである。また 62dbfdd の40桁フルSHA（62dbfddfe042781b7c7d9ade1a921aa9459ed3ef）も未記載である",
+      "evidence": [
+        "git diff --stat bdfe2edd41c438c2bd33117389d52b978babe52d..62dbfdd（10 files changed: challenge-briefs と experiments のみ）",
+        "reports/comparison/README.md:9（検体固定コミット 62dbfdd へ訂正済み）",
+        "reports/comparison/results.json:4（\"baselineCommit\": \"62dbfdd\" が残存）",
+        "reports/first-run/results.json:2,233（baselineCommit=bdfe2edd..., samplesFixedCommit=62dbfdd）"
+      ],
+      "requiredFix": "reports/comparison/results.json:4 を \"baselineCommit\": \"bdfe2edd41c438c2bd33117389d52b978babe52d\" と \"samplesFixedCommit\": \"62dbfddfe042781b7c7d9ade1a921aa9459ed3ef\" に分離・訂正し、あわせて reports/first-run/results.json:233 および各 README の 62dbfdd も可能な限り40桁SHAで統一すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-05",
+      "ruleId": "R-04",
+      "severity": "minor",
+      "verification": "reproduced",
+      "file": "reports/comparison/README.md",
+      "line": 3,
+      "summary": "【一部解消】reports/first-run/README.md の誤実装B選定理由は適切に訂正されたが、reports/comparison/README.md 3行目に「検出が最も弱かった誤実装B」の旧表現が残存している",
+      "steps": [
+        "reports/first-run/README.md:43 の是正後テキストを確認する",
+        "reports/comparison/README.md:3 の導入文を確認する"
+      ],
+      "expected": "初回検出記録と比較実験記録の双方で、正式ゲート実測上の失敗数最少（誤実装C・単体5/5通過）と「応答＋件数のみの検査に対する脆弱性（誤実装B）」が混同されない表現に統一されていること",
+      "observed": "reports/first-run/README.md:43 は「応答＋件数だけの検査に対する脆弱性」および誤実装Cとの対比を明記する形へ適切に修正された。一方、reports/comparison/README.md:3 は依然として「本記録は、検出が最も弱かった誤実装B（既存内容の上書き）を題材に」と旧表現のまま残っている",
+      "evidence": [
+        "reports/first-run/README.md:43（是正済み）",
+        "reports/comparison/README.md:3（旧表現「検出が最も弱かった誤実装B」が残存）"
+      ],
+      "requiredFix": "reports/comparison/README.md:3 の「検出が最も弱かった誤実装B」を、reports/first-run/README.md:43 と整合する「応答＋件数だけの検査に対して最も脆弱な誤実装B（保存内容の比較でのみ検出）」等の表現へ統一すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-06",
+      "ruleId": "R-01",
+      "severity": "major",
+      "verification": "reproduced",
+      "file": "evidence/independent-reviews/gate2-review-response.md",
+      "line": 25,
+      "summary": "【解消】targetCommit が第2弾成果物一式の確定40桁SHA（3a417537...）で一意に定義し直され、第2弾発注記録（phase2.md）の事後コミットも G1-01 手続き上の不備として明記された",
+      "steps": [
+        "git log --format='%H %ai %s' bdfe2ed^..3a41753 でコミット順序と確定SHAを確認する",
+        "evidence/independent-reviews/gate2-review-response.md の F-06 回答および質問回答1を確認する"
+      ],
+      "expected": "targetCommit が対象成果物一式を指す確定40桁SHAで矛盾なく定義され、phase2.md 事後コミットの経緯が例外・手続き不備として記録されていること",
+      "observed": "targetCommit は HEAD である 3a4175375bf6d222bb643a3478227f957dd45841 に確定され、criteriaCommit（bdfe2edd41c438c2bd33117389d52b978babe52d）との範囲定義の自己矛盾は解消された。また ebf510cb...（11:51:41Z）で phase2.md が d116fdd5...（11:51:20Z）の後に追加された事実について、gate2-review-response.md:31 に「G1-01 の観点では『発注記録の追加が遅れた手続き上の不備』として本回答に明記する」と記録された",
+      "evidence": [
+        "git rev-parse 3a41753 -> 3a4175375bf6d222bb643a3478227f957dd45841",
+        "evidence/independent-reviews/gate2-review-response.md:25-31"
+      ],
+      "requiredFix": "対応済み（再修正不要）",
+      "resolution": "resolved"
+    },
+    {
+      "findingId": "F-07",
+      "ruleId": "R-03",
+      "severity": "major",
+      "verification": "reproduced",
+      "file": "reports/latest/gate-summary.md",
+      "line": 11,
+      "summary": "【新規指摘】更新済みとされる reports/latest/ が未コミット変更あり（dirty=true）の古い中間コミット 87c6f4ad で生成されており、gate-summary.md には「比較実験は計測待ち。」と HTML・実測と矛盾する記述が残っている",
+      "steps": [
+        "reports/latest/gate-summary.json・environment.json・gate-summary.md・index.html を読み取り、記載されたコミットSHA・dirtyフラグ・比較実験状態・ルール状態を照合する",
+        "tools/generate_report.py:182 および git show d116fdd -- site/template.html を確認する"
+      ],
+      "expected": "reports/latest/ 一式（JSON・Markdown・HTML・environment.json）がクリーンな確定コミットに対応し、比較実験および第2弾実施状況についてファイル間で矛盾がないこと",
+      "observed": "1) reports/latest/gate-summary.json:6,9 および environment.json:2,5 は targetCommit=87c6f4ad02c0ee75ed5d20c12f0395464edc02ac、dirty=true（作業ツリーに変更あり）となっており、d116fdd・3a41753 のクリーンな状態に対応していない。2) reports/latest/gate-summary.md:11 は「Gate 2・3 は未実施。比較実験は計測待ち。」と記載しており（tools/generate_report.py:182 の固定文字列が未更新）、同ディレクトリの index.html（site/template.html を手編集して比較実験結果と 3/3 検出を表示）および実際の完了状況と真っ向から矛盾している。3) gate-summary.json・index.html 上で G1-05・G1-06 が依然 NOT_RUN（未実施）表示のままであり、index.html 本文の「第2弾で誤実装3種によるゲート自身の試験と教材用比較実験を実施しました」とも食い違っている",
+      "evidence": [
+        "reports/latest/gate-summary.md:7,11（対象 87c6f4ad...（作業ツリーに変更あり）／比較実験は計測待ち。）",
+        "reports/latest/gate-summary.json:6,9,327-338（targetCommit=87c6f4ad...、dirty=true、G1-05/G1-06=NOT_RUN）",
+        "reports/latest/index.html:271-283（比較実験の数値表と 3/3 検出を表示）",
+        "tools/generate_report.py:182（\"Gate 2・3 は未実施。比較実験は計測待ち。\" をハードコード）"
+      ],
+      "requiredFix": "tools/generate_report.py:182 の固定文言を実態（または構造化データ参照）に合わせて更新し、G1-05/G1-06 の表示整合を整理したうえで、クリーンな作業ツリー（dirty=false）から reports/latest/ を再生成すること（最終的には GitHub Actions での Gate 1 PASS 実行時に最新確定SHAで再生成されることが望ましい）",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-08",
+      "ruleId": "R-03",
+      "severity": "minor",
+      "verification": "reproduced",
+      "file": "reports/comparison/proposal.md",
+      "line": 3,
+      "summary": "【新規指摘】比較実験文書に独立レビュー後の更新漏れ（proposal.md のステータス矛盾、docs/improvements.md の単体テスト失敗言及漏れ）がある",
+      "steps": [
+        "reports/comparison/proposal.md の3行目・10行目・34行目を確認する",
+        "docs/improvements.md の8行目を evidence/independent-reviews/improvement-proposal-review.md の条件4および evidence/first-run/silent-overwrite/unit.xml と照合する"
+      ],
+      "expected": "独立レビュー（improvement-proposal-review.md）の条件反映が関連ドキュメント全体で矛盾なく記述されていること",
+      "observed": "1) reports/comparison/proposal.md:3 は「状態：独立レビュー待ち（本書はレビュー前の提案）」と記載したまま、同ファイル10行目・34〜36行目には独立レビューの条件反映（「独立レビューの条件により明記」等）が追記されており文書内で状態が矛盾している。2) docs/improvements.md:8 は誤実装Bについて「保存内容をDBから読み直す検査でのみ検出できた（正式ゲートの初回検出でも同型）」と記載しており、条件4で是正した「正式ゲートでは単体テストも1件失敗（4/5、ストア二重行による副次例外）」という実測との整合が欠けている",
+      "evidence": [
+        "reports/comparison/proposal.md:3,10,34-36",
+        "docs/improvements.md:8",
+        "evidence/independent-reviews/improvement-proposal-review.md:21（条件4）,69-74",
+        "evidence/first-run/silent-overwrite/unit.xml:6-18（4/5、1件失敗）"
+      ],
+      "requiredFix": "reports/comparison/proposal.md:3 の状態表記を「独立レビュー反映済み（条件5点適用）」等へ改め、docs/improvements.md:8 に正式ゲートでは単体テストも副次的に1件失敗（4/5）し、保存内容の上書きそのものを捉えたのがDB読み直し検査である旨を追記すること",
+      "resolution": "open"
+    },
+    {
+      "findingId": "F-09",
+      "ruleId": "R-01",
+      "severity": "minor",
+      "verification": "reproduced",
+      "file": "evidence/task-briefs/phase2.md",
+      "line": 5,
+      "summary": "【新規指摘・公開前衛生】公開リポジトリとして追跡される証跡ファイルにローカル環境のユーザー名付き絶対パスやリポジトリ外ファイル参照が含まれている",
+      "steps": [
+        "evidence/task-briefs/phase2.md:5、evidence/first-run/normal/gate1-unit-tests-vstest.txt、evidence/first-run/*/unit.xml・acceptance.xml・database.xml、evidence/comparison/*/*.xml のパス記載を確認する",
+        "docs/gate-design.md の公開物ポリシー（端末依存パスを含めない方針）と照合する"
+      ],
+      "expected": "GitHub 公開対象ファイルから不要な端末固有ユーザーパスやリポジトリ外ローカルパス参照が除去または相対化されていること",
+      "observed": "evidence/task-briefs/phase2.md:5 にリポジトリ外のローカルパス（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）が記載され、evidence/first-run/normal/gate1-unit-tests-vstest.txt・evidence/first-run/{silent-overwrite,excessive-rejection}/*.xml・evidence/comparison/*/*.xml のスタックトレースや出力に /home/hatch/workspace/gate-lab-work/... のローカル絶対パスが含まれている（reports/latest/ には含まれていない）",
+      "evidence": [
+        "evidence/task-briefs/phase2.md:5（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）",
+        "evidence/first-run/normal/gate1-unit-tests-vstest.txt:3-18（/home/hatch/workspace/gate-lab-work/...）",
+        "evidence/first-run/silent-overwrite/unit.xml:12・acceptance.xml:174・database.xml:14（/home/hatch/workspace/gate-lab-work/...）",
+        "evidence/comparison/silent-overwrite/after.xml:11（/home/hatch/workspace/gate-lab-work/...）"
+      ],
+      "requiredFix": "GitHub 公開前に、ローカルユーザー名・ローカルディレクトリ絶対パスを公開証跡に残してよいか本人が確認し、必要であればマスキングまたは相対パス化（および phase2.md のリポジトリ外参照の扱い整理）を行うこと",
+      "resolution": "open"
+    }
+  ],
+  "questions": [
+    "GitHub 公開時の GitHub Actions で Gate 1（VSTest/TRX・G1-04）の正式 PASS を取得するにあたり、公開リポジトリへのプッシュ自体は「Gate 2 は hold のまま、本人の Gate 3 判断として記録是正完了＋CI取得を条件に公開実行を承認する」運用で進めるか（CI 正式 PASS 取得後に Gate 2 を再確認して pass 確定とする流れ）。",
+    "evidence/ 配下の生XML・VSTestログに含まれるローカル絶対パス（/home/hatch/workspace/gate-lab-work/...）および evidence/task-briefs/phase2.md のリポジトリ外仕様書パス（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）を公開前にマスキング・整理するか、一次ログの非改変性を優先してそのまま公開するか。",
+    "出題独立性（G1-06・仕様13.3）について、evidence/challenge-briefs/*.md に出題担当へ渡した brief.md・fault.md の原文を追記するか、現状の要約＋ファイル一覧で本人確認（Gate 3）を行うか。"
+  ],
+  "verdict": "hold"
+}

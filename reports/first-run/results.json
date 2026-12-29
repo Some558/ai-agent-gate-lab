@@ -63,7 +63,7 @@
         "R02-02",
         "R02-03"
       ],
-      "faultVerified": "再送で2件目のレコードが採番され（Id=2）、応答が200ではなく201になったことをテスト失敗メッセージで確認",
+      "faultVerified": "再送で2件目のレコードが採番され（Id=2）、応答が200ではなく201になったことをテスト失敗メッセージで確認。また R02-03 は、DB状態検査（R02_03_SqliteRejectsDuplicateRequestId）で同一 RequestId の直接挿入が SqliteException にならず成功したこと（Assert.Throws() Failure: No exception was thrown）を失敗メッセージで確認（一意制約の欠落）",
       "id": "duplicate-registration",
       "label": "誤実装A 再送時の二重登録",
       "patchSha256": "e04d20dc5fede4d4ab2362225936dbd49249d8c346e2ee4b3f2afb48616cde33",

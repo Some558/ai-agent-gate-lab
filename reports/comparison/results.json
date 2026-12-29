@@ -1,7 +1,7 @@
 {
   "experiment": "教材用比較実験（改善前＝応答＋件数／改善後＝＋保存内容スナップショット比較）",
   "runner": "xUnit console runner (in-process)。改善前後で同一方式",
-  "baselineCommit": "62dbfdd",
+  "baselineCommit": "62dbfddfe042781b7c7d9ade1a921aa9459ed3ef",
   "measuredAt": "2026-12-29",
   "targets": {
     "normal": {

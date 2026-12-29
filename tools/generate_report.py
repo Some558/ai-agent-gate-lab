@@ -113,6 +113,9 @@ def build_summary(directory, base, rules):
             steps = [checks[s] for s, (_, owner) in CHECKS.items() if owner == key]
             status = combine([step["status"] for step in steps])
             detail = "、".join(step["name"] for step in steps if step["status"] == status and status != "NOT_RUN")
+            if not steps:
+                # No pipeline stage owns this rule; its records live outside this run.
+                detail = "本実行の対象外（記録は evidence/ を参照）"
         rules_report.append(record(key, r["name"], status, detail))
 
     verdict = combine([item["status"] for item in checks.values()])
@@ -179,7 +182,9 @@ def markdown(data):
              "　／　".join(f"{label} **{metric}**" for metric, label in metrics(data)), "",
              f"- 対象　`{env['targetCommit']}`" + ("（作業ツリーに変更あり）" if env["dirty"] else ""),
              f"- 基準　`{env['criteriaCommit']}`", f"- 実行　{env['executedAt']}　{env['platform']}　"
-             f".NET SDK {env['sdk'] or '未取得'}", "", "Gate 2・3 は未実施。比較実験は計測待ち。", "",
+             f".NET SDK {env['sdk'] or '未取得'}", "",
+             "Gate 2・Gate 3 の記録は evidence/independent-reviews/ と evidence/decisions/、"
+             "初回検出実験は reports/first-run/、比較実験は reports/comparison/ を参照。", "",
              "| 検査 | 判定 | 詳細 |", "|---|---|---|"]
     for item in data["checks"]:
         lines.append(f"| {item['name']} | {LABEL[item['status']]} | {item['detail']} |")
