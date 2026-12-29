@@ -1,0 +1,147 @@
+[
+  {
+    "id": "R01-01",
+    "rule": "R-01",
+    "test": "Acceptance.RegistrationTests.R01_01_CreateAndPersistAllFields"
+  },
+  {
+    "id": "R02-01",
+    "rule": "R-02",
+    "test": "Acceptance.ReplayTests.R02_01_SameRequestReturnsExistingRow"
+  },
+  {
+    "id": "R02-02",
+    "rule": "R-02",
+    "test": "Acceptance.ReplayTests.R02_02_ReorderedPropertiesReturnExistingRow"
+  },
+  {
+    "id": "R02-03",
+    "rule": "R-02",
+    "test": "Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId"
+  },
+  {
+    "id": "R03-01",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_01_ChangedTargetCommit"
+  },
+  {
+    "id": "R03-02",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_02_ChangedRuleId"
+  },
+  {
+    "id": "R03-03",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_03_ChangedInstruction"
+  },
+  {
+    "id": "R03-04",
+    "rule": "R-03",
+    "test": "Acceptance.ConflictTests.R03_04_ChangedAllContent"
+  },
+  {
+    "id": "R04-01",
+    "rule": "R-04",
+    "test": "Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow"
+  },
+  {
+    "id": "R05-01",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_01_RequestId_Missing"
+  },
+  {
+    "id": "R05-02",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_02_RequestId_Null"
+  },
+  {
+    "id": "R05-03",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_03_RequestId_Empty"
+  },
+  {
+    "id": "R05-04",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_04_RequestId_Whitespace"
+  },
+  {
+    "id": "R05-05",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_05_RequestId_NonString"
+  },
+  {
+    "id": "R05-06",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_06_TargetCommit_Missing"
+  },
+  {
+    "id": "R05-07",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_07_TargetCommit_Null"
+  },
+  {
+    "id": "R05-08",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_08_TargetCommit_Empty"
+  },
+  {
+    "id": "R05-09",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_09_TargetCommit_Whitespace"
+  },
+  {
+    "id": "R05-10",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_10_TargetCommit_NonString"
+  },
+  {
+    "id": "R05-11",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_11_RuleId_Missing"
+  },
+  {
+    "id": "R05-12",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_12_RuleId_Null"
+  },
+  {
+    "id": "R05-13",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_13_RuleId_Empty"
+  },
+  {
+    "id": "R05-14",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_14_RuleId_Whitespace"
+  },
+  {
+    "id": "R05-15",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_15_RuleId_NonString"
+  },
+  {
+    "id": "R05-16",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_16_Instruction_Missing"
+  },
+  {
+    "id": "R05-17",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_17_Instruction_Null"
+  },
+  {
+    "id": "R05-18",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_18_Instruction_Empty"
+  },
+  {
+    "id": "R05-19",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_19_Instruction_Whitespace"
+  },
+  {
+    "id": "R05-20",
+    "rule": "R-05",
+    "test": "Acceptance.ValidationTests.R05_20_Instruction_NonString"
+  }
+]
