@@ -3,13 +3,13 @@
   "implementation": "FixRequestApi",
   "verdict": "ERROR",
   "environment": {
-    "targetCommit": "c1811ee7c01c0f15fc7f03fb5b9261307269ef2b",
+    "targetCommit": "87c6f4ad02c0ee75ed5d20c12f0395464edc02ac",
     "criteriaCommit": "a583be18486d120886efc07a4e5818bf8f08fe69",
     "sampleId": "actual-development",
-    "dirty": false,
+    "dirty": true,
     "sdk": "10.0.405",
     "platform": "Linux / x86_64",
-    "executedAt": "2026-12-29T10:41:19+00:00",
+    "executedAt": "2026-12-29T11:51:15+00:00",
     "runId": null
   },
   "checks": [
@@ -34,50 +34,50 @@
     {
       "id": "restore",
       "name": "NuGet 依存関係の復元",
-      "status": "ERROR",
-      "detail": "NU1301"
+      "status": "PASS",
+      "detail": "確認済み"
     },
     {
       "id": "build",
       "name": "Release ビルド・静的解析",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "PASS",
+      "detail": "確認済み"
     },
     {
       "id": "format",
       "name": "フォーマット",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "PASS",
+      "detail": "確認済み"
     },
     {
       "id": "unit",
       "name": "単体テスト",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "ERROR",
+      "detail": "実行結果が0件です unit.trx"
     },
     {
       "id": "acceptance",
       "name": "HTTP 結合テスト",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "ERROR",
+      "detail": "実行結果が0件です acceptance.trx"
     },
     {
       "id": "database",
       "name": "DB 状態検査",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "ERROR",
+      "detail": "実行結果が0件です database.trx"
     },
     {
       "id": "required",
       "name": "必須ケース照合",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "ERROR",
+      "detail": "実行エラー"
     }
   ],
   "suites": [
     {
       "id": "unit",
-      "status": "NOT_RUN",
+      "status": "ERROR",
       "total": null,
       "passed": null,
       "failed": null,
@@ -85,7 +85,7 @@
     },
     {
       "id": "acceptance",
-      "status": "NOT_RUN",
+      "status": "ERROR",
       "total": null,
       "passed": null,
       "failed": null,
@@ -93,7 +93,7 @@
     },
     {
       "id": "database",
-      "status": "NOT_RUN",
+      "status": "ERROR",
       "total": null,
       "passed": null,
       "failed": null,
@@ -323,13 +323,13 @@
       "id": "G1-03",
       "name": "基本品質の確認",
       "status": "ERROR",
-      "detail": "NuGet 依存関係の復元"
+      "detail": "単体テスト"
     },
     {
       "id": "G1-04",
       "name": "必須テストの完全性",
-      "status": "NOT_RUN",
-      "detail": "実行記録なし"
+      "status": "ERROR",
+      "detail": "HTTP 結合テスト、DB 状態検査、必須ケース照合"
     },
     {
       "id": "G1-05",

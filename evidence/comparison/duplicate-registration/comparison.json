@@ -1,0 +1,42 @@
+{
+  "before": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "tests": [
+      {
+        "name": "Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow",
+        "result": "Fail",
+        "message": "Assert.Equal() Failure: Values differ\\nExpected: OK\\nActual:   Created"
+      },
+      {
+        "name": "Experiments.Before.ConflictBaselineTests.Conflict_Returns409AndKeepsSingleRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Experiments.Before.SeparateBaselineTests.Separate_Returns201AndCreatesSecondRow",
+        "result": "Pass"
+      }
+    ]
+  },
+  "after": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "tests": [
+      {
+        "name": "Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged",
+        "result": "Fail",
+        "message": "Assert.Equal() Failure: Values differ\\nExpected: OK\\nActual:   Created"
+      },
+      {
+        "name": "Experiments.After.ConflictSnapshotTests.Conflict_Returns409AndLeavesSnapshotUnchanged",
+        "result": "Pass"
+      },
+      {
+        "name": "Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow",
+        "result": "Pass"
+      }
+    ]
+  }
+}

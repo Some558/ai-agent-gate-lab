@@ -84,22 +84,22 @@
           <table class="compare" aria-label="教材用の比較実験">
             <thead><tr><th>検体</th><th>改善前</th><th>改善後</th></tr></thead>
             <tbody>
-              <tr><th>正常実装</th><td>計測待ち</td><td>計測待ち</td></tr>
-              <tr><th><a href="../../experiments/duplicate-registration/README.md">二重登録</a></th><td>計測待ち</td><td>計測待ち</td></tr>
-              <tr class="focus"><th><a href="../../experiments/silent-overwrite/README.md">既存内容の上書き</a></th><td>計測待ち</td><td>計測待ち</td></tr>
-              <tr><th><a href="../../experiments/excessive-rejection/README.md">別依頼の過剰拒否</a></th><td>計測待ち</td><td>計測待ち</td></tr>
+              <tr><th>正常実装</th><td>PASS（3/3）</td><td>PASS（3/3）</td></tr>
+              <tr><th><a href="../../experiments/duplicate-registration/README.md">二重登録</a></th><td>REJECT（2/3）</td><td>REJECT（2/3）</td></tr>
+              <tr class="focus"><th><a href="../../experiments/silent-overwrite/README.md">既存内容の上書き</a></th><td>PASS（3/3・素通り）</td><td>REJECT（2/3）</td></tr>
+              <tr><th><a href="../../experiments/excessive-rejection/README.md">別依頼の過剰拒否</a></th><td>REJECT（2/3）</td><td>REJECT（2/3）</td></tr>
             </tbody>
           </table>
           <p class="note">第2弾の教材用比較です。<a href="../../docs/experiment-protocol.md">実験手順 ↗</a></p>
         </div>
-        <aside><strong>正式ゲートの初回成績</strong><span>計測待ち</span><p>検出・見逃し・誤拒否を記録し、改善後も初回の値を残します。</p></aside>
+        <aside><strong>正式ゲートの初回成績</strong><span>3/3 検出</span><p>誤実装3種すべてを検出し、見逃しは0件でした。内訳は <a href="../../reports/first-run/README.md">初回検出実験の記録</a> に残し、改善後も初回の値を上書きしません。</p></aside>
       </section>
 
       <section>
         <header class="section-head">
           <div><small>04　/　REVIEW</small><h2>検収と判断の記録</h2></div>
         </header>
-        <p>全ルールの採用は本人の確認待ちです。ゲート自身の試験は第2弾で実施します。</p>
+        <p>全ルールの採用は本人の確認待ちです。第2弾で誤実装3種によるゲート自身の試験と教材用比較実験を実施しました。</p>
         <h3 class="divider">Gate 1　検査の運用</h3>
         <div class="cards">$operations</div>
         <h3 class="divider" id="gate-2">Gate 2　独立AI検収</h3>

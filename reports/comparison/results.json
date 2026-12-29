@@ -1,0 +1,82 @@
+{
+  "experiment": "教材用比較実験（改善前＝応答＋件数／改善後＝＋保存内容スナップショット比較）",
+  "runner": "xUnit console runner (in-process)。改善前後で同一方式",
+  "baselineCommit": "62dbfdd",
+  "measuredAt": "2026-12-29",
+  "targets": {
+    "normal": {
+      "before": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "verdict": "PASS",
+        "failedTests": []
+      },
+      "after": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "verdict": "PASS",
+        "failedTests": []
+      }
+    },
+    "duplicate-registration": {
+      "before": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "verdict": "REJECT",
+        "failedTests": [
+          "Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow"
+        ]
+      },
+      "after": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "verdict": "REJECT",
+        "failedTests": [
+          "Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged"
+        ]
+      }
+    },
+    "silent-overwrite": {
+      "before": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "verdict": "PASS",
+        "failedTests": []
+      },
+      "after": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "verdict": "REJECT",
+        "failedTests": [
+          "Experiments.After.ConflictSnapshotTests.Conflict_Returns409AndLeavesSnapshotUnchanged"
+        ]
+      }
+    },
+    "excessive-rejection": {
+      "before": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "verdict": "REJECT",
+        "failedTests": [
+          "Experiments.Before.SeparateBaselineTests.Separate_Returns201AndCreatesSecondRow"
+        ]
+      },
+      "after": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "verdict": "REJECT",
+        "failedTests": [
+          "Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow"
+        ]
+      }
+    }
+  }
+}

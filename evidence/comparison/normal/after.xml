@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:48:32">
+  <assembly name="ComparisonTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:48:27" total="3" passed="3" failed="0" skipped="0" time="4.551" errors="0">
+    <errors />
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.After.ConflictSnapshotTests" time="2.687">
+      <test name="Experiments.After.ConflictSnapshotTests.Conflict_Returns409AndLeavesSnapshotUnchanged" type="Experiments.After.ConflictSnapshotTests" method="Conflict_Returns409AndLeavesSnapshotUnchanged" time="2.6872311" result="Pass" />
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.After.SeparateSnapshotTests" time="1.273">
+      <test name="Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow" type="Experiments.After.SeparateSnapshotTests" method="Separate_Returns201AndAppendsExactRow" time="1.2730677" result="Pass" />
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.After.ReplaySnapshotTests" time="0.519">
+      <test name="Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged" type="Experiments.After.ReplaySnapshotTests" method="Replay_Returns200AndLeavesSnapshotUnchanged" time="0.5191811" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>

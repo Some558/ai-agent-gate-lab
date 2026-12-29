@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:48:27">
+  <assembly name="ComparisonTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:48:23" total="3" passed="3" failed="0" skipped="0" time="3.436" errors="0">
+    <errors />
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.Before.ConflictBaselineTests" time="2.425">
+      <test name="Experiments.Before.ConflictBaselineTests.Conflict_Returns409AndKeepsSingleRow" type="Experiments.Before.ConflictBaselineTests" method="Conflict_Returns409AndKeepsSingleRow" time="2.4248667" result="Pass" />
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.Before.ReplayBaselineTests" time="0.442">
+      <test name="Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow" type="Experiments.Before.ReplayBaselineTests" method="Replay_Returns200AndKeepsSingleRow" time="0.4415188" result="Pass" />
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.Before.SeparateBaselineTests" time="0.502">
+      <test name="Experiments.Before.SeparateBaselineTests.Separate_Returns201AndCreatesSecondRow" type="Experiments.Before.SeparateBaselineTests" method="Separate_Returns201AndCreatesSecondRow" time="0.5020844" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>

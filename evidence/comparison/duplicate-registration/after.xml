@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/29/2026 11:48:49">
+  <assembly name="ComparisonTests.dll" environment="64-bit .NET .NET 10.0 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-29" run-time="11:48:44" total="3" passed="2" failed="1" skipped="0" time="5.008" errors="0">
+    <errors />
+    <collection total="1" passed="0" failed="1" skipped="0" name="Test collection for Experiments.After.ReplaySnapshotTests" time="3.990">
+      <test name="Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged" type="Experiments.After.ReplaySnapshotTests" method="Replay_Returns200AndLeavesSnapshotUnchanged" time="3.9902003" result="Fail">
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   Created]]></message>
+          <stack-trace><![CDATA[   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 113
+   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 117
+--- End of stack trace from previous location ---]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.After.ConflictSnapshotTests" time="0.454">
+      <test name="Experiments.After.ConflictSnapshotTests.Conflict_Returns409AndLeavesSnapshotUnchanged" type="Experiments.After.ConflictSnapshotTests" method="Conflict_Returns409AndLeavesSnapshotUnchanged" time="0.4542166" result="Pass" />
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Experiments.After.SeparateSnapshotTests" time="0.402">
+      <test name="Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow" type="Experiments.After.SeparateSnapshotTests" method="Separate_Returns201AndAppendsExactRow" time="0.4024816" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>

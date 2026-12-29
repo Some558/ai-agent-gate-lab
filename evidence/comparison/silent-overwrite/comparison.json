@@ -1,0 +1,41 @@
+{
+  "before": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "Experiments.Before.ConflictBaselineTests.Conflict_Returns409AndKeepsSingleRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow",
+        "result": "Pass"
+      },
+      {
+        "name": "Experiments.Before.SeparateBaselineTests.Separate_Returns201AndCreatesSecondRow",
+        "result": "Pass"
+      }
+    ]
+  },
+  "after": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "tests": [
+      {
+        "name": "Experiments.After.ConflictSnapshotTests.Conflict_Returns409AndLeavesSnapshotUnchanged",
+        "result": "Fail",
+        "message": "Assert.Equal() Failure: Collections differ\\n           ↓ (pos 0)\\nExpected: [StoredRow { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\nActual:   [StoredRow { Id = 1, RequestId = FIX-001, TargetCommit = def456, RuleId = R-03, Instruction = 既存データを変更しないこと }]\\n           ↑ (pos 0)"
+      },
+      {
+        "name": "Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged",
+        "result": "Pass"
+      },
+      {
+        "name": "Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow",
+        "result": "Pass"
+      }
+    ]
+  }
+}
