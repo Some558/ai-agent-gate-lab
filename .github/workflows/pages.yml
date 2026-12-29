@@ -1,0 +1,13 @@
+name: pages (第2弾)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pending:
+    runs-on: ubuntu-24.04
+    steps:
+      # 第2弾で実装する。未実施を成功扱いにしない。
+      - name: 第2弾で実装予定
+        run: |
+          echo "::error::第2弾で実装予定です。未実施です。"
+          exit 2

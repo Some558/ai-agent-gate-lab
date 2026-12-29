@@ -1,0 +1,6 @@
+services:
+  replay:
+    build: .
+    volumes:
+      - .:/source:ro
+      - ./test-results:/output

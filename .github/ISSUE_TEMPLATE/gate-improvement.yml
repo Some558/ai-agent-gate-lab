@@ -1,0 +1,39 @@
+name: 検収ゲートの改善
+description: 検収ゲートの改善の範囲・検証方法と判断を記録する
+body:
+- type: textarea
+  id: field-0
+  attributes:
+    label: 対象ルールと基準SHA
+  validations:
+    required: true
+- type: textarea
+  id: field-1
+  attributes:
+    label: 見逃し・誤拒否の再現手順
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: 期待値と実測値
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: 改善案と理由
+  validations:
+    required: true
+- type: textarea
+  id: field-4
+  attributes:
+    label: 再検収条件
+  validations:
+    required: true
+- type: textarea
+  id: field-5
+  attributes:
+    label: 本人の判断
+  validations:
+    required: false

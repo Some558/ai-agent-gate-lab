@@ -1,0 +1,137 @@
+name: Gate 1
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "検収する実装の完全なコミットSHA（基準ブランチから手動実行）"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  GATE_BASE: ${{ github.event.pull_request.base.sha || (inputs.target && github.sha) || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || '' }}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    outputs:
+      target: ${{ steps.target.outputs.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || inputs.target || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: target
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 基準側の検査器で変更範囲を先に確認
+        if: env.GATE_BASE != ''
+        run: |
+          git show "$GATE_BASE:tools/check_scope.py" > "$RUNNER_TEMP/check_scope.py"
+          if ! python3 "$RUNNER_TEMP/check_scope.py" --base "$GATE_BASE"; then
+            mkdir -p test-results
+            echo '{"status":"REJECT"}' > test-results/scope.json
+            exit 1
+          fi
+      - name: 発注・変更範囲・台帳
+        run: bash tools/run_gate1.sh --stage preflight ${GATE_BASE:+--base "$GATE_BASE"}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: checks-preflight
+          path: test-results/
+          if-no-files-found: error
+
+  build-and-analyze:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ needs.preflight.outputs.target }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@baa11fbfe1d6520db94683bd5c7a3818018e4309 # v5.1.0
+        with:
+          global-json-file: global.json
+      - run: bash tools/run_gate1.sh --stage build-and-analyze
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: checks-build
+          path: test-results/
+          if-no-files-found: error
+
+  unit-tests:
+    runs-on: ubuntu-24.04
+    needs: [preflight, build-and-analyze]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ needs.preflight.outputs.target }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@baa11fbfe1d6520db94683bd5c7a3818018e4309
+        with:
+          global-json-file: global.json
+      - run: bash tools/run_gate1.sh --stage unit-tests
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: checks-unit
+          path: test-results/
+          if-no-files-found: error
+
+  acceptance-tests:
+    runs-on: ubuntu-24.04
+    needs: [preflight, build-and-analyze]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ needs.preflight.outputs.target }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@baa11fbfe1d6520db94683bd5c7a3818018e4309
+        with:
+          global-json-file: global.json
+      - run: bash tools/run_gate1.sh --stage acceptance-tests
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: checks-acceptance
+          path: test-results/
+          if-no-files-found: error
+
+  gate-summary:
+    if: always()
+    runs-on: ubuntu-24.04
+    needs: [preflight, build-and-analyze, unit-tests, acceptance-tests]
+    env:
+      GATE_TARGET: ${{ needs.preflight.outputs.target }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.GATE_BASE || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: checks-*
+          merge-multiple: true
+          path: test-results/
+      - name: Gate 1 の集計と最終判定
+        run: bash tools/run_gate1.sh --stage gate-summary ${GATE_BASE:+--base "$GATE_BASE"}
+      - if: always()
+        run: cat test-results/gate-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: error

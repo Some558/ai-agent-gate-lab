@@ -1,0 +1,51 @@
+name: 実装依頼
+description: 実装依頼の範囲・検証方法と判断を記録する
+body:
+- type: textarea
+  id: field-0
+  attributes:
+    label: 背景
+  validations:
+    required: true
+- type: textarea
+  id: field-1
+  attributes:
+    label: 解決したい問題
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: API仕様
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: 受け入れ条件 R-01〜R-05
+  validations:
+    required: true
+- type: textarea
+  id: field-4
+  attributes:
+    label: 変更可能範囲
+  validations:
+    required: true
+- type: textarea
+  id: field-5
+  attributes:
+    label: 変更禁止範囲
+  validations:
+    required: true
+- type: textarea
+  id: field-6
+  attributes:
+    label: 完了条件
+  validations:
+    required: true
+- type: textarea
+  id: field-7
+  attributes:
+    label: 本人の承認記録
+  validations:
+    required: false
