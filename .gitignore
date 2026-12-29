@@ -1,0 +1,28 @@
+# Local Git fallback and export for read-only Cloud checkouts
+/.phase1-git/
+/phase1.bundle
+# .NET and editor output
+[Bb]in/
+[Oo]bj/
+.artifacts/
+artifacts/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.nupkg
+*.binlog
+[Tt]est[Rr]esults/
+/test-results/
+*.trx
+*.coverage*
+*.log
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store

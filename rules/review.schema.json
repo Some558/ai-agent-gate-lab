@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviewId",
+    "targetCommit",
+    "criteriaCommit",
+    "implementationModel",
+    "reviewModel",
+    "independentSession",
+    "ruleResults",
+    "findings",
+    "questions",
+    "verdict"
+  ],
+  "properties": {
+    "reviewId": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "targetCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "criteriaCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "implementationModel": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reviewModel": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "independentSession": {
+      "const": true
+    },
+    "ruleResults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ruleId",
+          "result"
+        ],
+        "properties": {
+          "ruleId": {
+            "enum": [
+              "R-01",
+              "R-02",
+              "R-03",
+              "R-04",
+              "R-05"
+            ]
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "hold"
+            ]
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "ruleId": {
+                "const": "R-01"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "ruleId": {
+                "const": "R-02"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "ruleId": {
+                "const": "R-03"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "ruleId": {
+                "const": "R-04"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "ruleId": {
+                "const": "R-05"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "findingId",
+          "ruleId",
+          "severity",
+          "verification",
+          "file",
+          "line",
+          "summary",
+          "steps",
+          "expected",
+          "observed",
+          "evidence",
+          "requiredFix",
+          "resolution"
+        ],
+        "properties": {
+          "findingId": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ruleId": {
+            "enum": [
+              "R-01",
+              "R-02",
+              "R-03",
+              "R-04",
+              "R-05"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "question"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "hypothesis",
+              "reproduced",
+              "not-reproduced",
+              "false-positive",
+              "specification-question",
+              "out-of-scope",
+              "unresolved"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "summary": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "expected": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "observed": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "requiredFix": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resolution": {
+            "enum": [
+              "open",
+              "fixed",
+              "dismissed",
+              "accepted",
+              "resolved"
+            ]
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "reject",
+        "hold"
+      ]
+    }
+  }
+}

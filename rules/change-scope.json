@@ -1,0 +1,31 @@
+{
+  "mode": "implementation",
+  "default": "deny",
+  "allow": [
+    "src/FixRequestApi/**/*.cs",
+    "tests/UnitTests/**/*.cs"
+  ],
+  "deny": [
+    "acceptance/**",
+    "rules/**",
+    "agents/**",
+    "experiments/**",
+    "tools/**",
+    "evidence/**",
+    "reports/**",
+    ".github/**",
+    "docs/**",
+    "site/**",
+    "**/*.csproj",
+    "**/*.slnx",
+    "**/*.props",
+    "**/*.targets",
+    "**/packages.lock.json",
+    "**/obj/**",
+    "**/bin/**",
+    "global.json",
+    "Dockerfile",
+    "compose.yaml",
+    "replay.sh"
+  ]
+}

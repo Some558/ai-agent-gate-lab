@@ -1,0 +1,281 @@
+[
+  {
+    "id": "R-01",
+    "name": "新規登録",
+    "gate": 1,
+    "requirement": "201を返し、指定内容が1件保存される",
+    "why": "正常な修正依頼を確実に登録するため",
+    "verification": [
+      "201・採番IDと4項目を応答で確認",
+      "空のDBに1件保存された全列を照合"
+    ],
+    "requiredCases": [
+      "R01-01"
+    ],
+    "evidence": [
+      "acceptance/AcceptanceTests/RegistrationTests.cs"
+    ],
+    "decision": "evidence/decisions/registration.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "R-02",
+    "name": "同一依頼の再送",
+    "gate": 1,
+    "requirement": "200を返し、既存のIDと内容を維持し、件数が増えない",
+    "why": "通信失敗後の再送で作業が二重登録されるのを防ぐため",
+    "verification": [
+      "201の後の200と既存IDを確認",
+      "JSONの順序を変えて再送",
+      "SQLiteに重複挿入し一意制約を確認"
+    ],
+    "requiredCases": [
+      "R02-01",
+      "R02-02",
+      "R02-03"
+    ],
+    "evidence": [
+      "acceptance/AcceptanceTests/ReplayTests.cs",
+      "acceptance/DatabaseStateTests/UniqueConstraintTests.cs"
+    ],
+    "decision": "evidence/decisions/replay-policy.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "R-03",
+    "name": "競合時の既存データ保護",
+    "gate": 1,
+    "requirement": "409を返し、既存の全保存項目が変化しない",
+    "why": "過去の修正依頼が別の内容に書き換わるのを防ぐため",
+    "verification": [
+      "変更項目別に409とエラーコードを確認",
+      "別接続で全行・全列を前後比較"
+    ],
+    "requiredCases": [
+      "R03-01",
+      "R03-02",
+      "R03-03",
+      "R03-04"
+    ],
+    "evidence": [
+      "acceptance/AcceptanceTests/ConflictTests.cs",
+      "acceptance/DatabaseStateTests/PersistenceTests.cs"
+    ],
+    "decision": "evidence/decisions/conflict-policy.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "R-04",
+    "name": "正当な別依頼",
+    "gate": 1,
+    "requirement": "201を返し、別のIDで2件目が保存される",
+    "why": "正当な別依頼まで重複扱いするのを防ぐため",
+    "verification": [
+      "依頼番号だけ変更して201を2回確認",
+      "異なるIDと保存内容2件を照合"
+    ],
+    "requiredCases": [
+      "R04-01"
+    ],
+    "evidence": [
+      "acceptance/AcceptanceTests/SeparateRequestTests.cs"
+    ],
+    "decision": "evidence/decisions/separate-request.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "R-05",
+    "name": "入力不備",
+    "gate": 1,
+    "requirement": "400を返し、既存データも登録件数も変化しない",
+    "why": "実行できない不完全な修正依頼の登録を防ぐため",
+    "verification": [
+      "4項目に欠落・null・空・空白・不正型を送信",
+      "400とエラーコード、DB不変を確認"
+    ],
+    "requiredCases": [
+      "R05-01",
+      "R05-02",
+      "R05-03",
+      "R05-04",
+      "R05-05",
+      "R05-06",
+      "R05-07",
+      "R05-08",
+      "R05-09",
+      "R05-10",
+      "R05-11",
+      "R05-12",
+      "R05-13",
+      "R05-14",
+      "R05-15",
+      "R05-16",
+      "R05-17",
+      "R05-18",
+      "R05-19",
+      "R05-20"
+    ],
+    "evidence": [
+      "acceptance/AcceptanceTests/ValidationTests.cs"
+    ],
+    "decision": "evidence/decisions/input-validation.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-01",
+    "name": "発注内容の事前確定",
+    "gate": 1,
+    "requirement": "実装前に発注書・受け入れ条件・台帳を記録する",
+    "why": "完成した実装に合わせて合格条件を作ることを防ぐため",
+    "verification": [
+      "事前文書と実装のコミット順を検査"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "evidence/task-briefs/phase1.md",
+      "rules/acceptance-criteria.md"
+    ],
+    "decision": "evidence/decisions/brief.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-02",
+    "name": "変更範囲の制限",
+    "gate": 1,
+    "requirement": "通常の実装では許可されたC#ファイルだけを変更する",
+    "why": "自分で採点基準を書き換えて合格することを防ぐため",
+    "verification": [
+      "基準との差分の追加・変更・改名・削除を検査"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "rules/change-scope.json",
+      "tools/check_scope.py"
+    ],
+    "decision": "evidence/decisions/change-scope.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-03",
+    "name": "基本品質の確認",
+    "gate": 1,
+    "requirement": "固定依存の復元・ビルド・静的解析・整形・単体テストが成功する",
+    "why": "実行できないコードや基本的な不具合を早い段階で止めるため",
+    "verification": [
+      "Releaseで警告をエラー化",
+      "整形を照合し単体テストを実行"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "Directory.Build.props",
+      "tools/run_gate1.sh",
+      "tests/UnitTests/FixRequestServiceTests.cs"
+    ],
+    "decision": "evidence/decisions/build-policy.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-04",
+    "name": "必須テストの完全性",
+    "gate": 1,
+    "requirement": "全必須ケースが実行され、スキップも失敗もない",
+    "why": "テストを減らして合格することを防ぐため",
+    "verification": [
+      "台帳とTRXの完全修飾名・結果を照合"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "acceptance/required-cases.json",
+      "tools/check_required_cases.py"
+    ],
+    "decision": "evidence/decisions/required-cases.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-05",
+    "name": "ゲート自身の有効性確認",
+    "gate": 1,
+    "requirement": "正常実装が通り、既知の誤実装を意図した理由で検出する",
+    "why": "検査が実際に不具合を止められるか確認するため",
+    "verification": [
+      "第2弾で検体の成立と検出理由を照合"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "docs/experiment-protocol.md",
+      "experiments/README.md"
+    ],
+    "decision": "evidence/decisions/effectiveness.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G1-06",
+    "name": "比較実験の独立性と記録",
+    "gate": 1,
+    "requirement": "テストを開示せずに出題し、検体の由来と初回結果を保存する",
+    "why": "都合のよい実験結果だけを見せることを防ぐため",
+    "verification": [
+      "提供物と履歴を照合",
+      "本人が環境分離を確認"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "agents/challenge-author.md",
+      "evidence/challenge-briefs/README.md",
+      "evidence/first-run/README.md"
+    ],
+    "decision": "evidence/decisions/challenge-independence.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G2-01",
+    "name": "独立した検収",
+    "gate": 2,
+    "requirement": "実装担当と履歴を共有しない独立検収が対象コミットに対応する",
+    "why": "実装担当の思い込みや古い検収結果の流用を防ぐため",
+    "verification": [
+      "セッションと対象SHA・基準SHAを照合"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "agents/independent-reviewer.md",
+      "rules/review.schema.json"
+    ],
+    "decision": "evidence/decisions/independent-review.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G2-02",
+    "name": "指摘の根拠と解決",
+    "gate": 2,
+    "requirement": "全指摘に根拠があり、重大指摘と受け入れを左右する質問が解決している",
+    "why": "AIの主張を検証せずに合否判断へ使うことを防ぐため",
+    "verification": [
+      "再現結果、重大度、解決記録を確認"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "agents/reproduction-checker.md",
+      "evidence/reproductions/README.md"
+    ],
+    "decision": "evidence/decisions/findings.md",
+    "status": "pending-review"
+  },
+  {
+    "id": "G3-01",
+    "name": "本人の最終承認",
+    "gate": 3,
+    "requirement": "対象コミットと検収結果を特定した本人の承認がある",
+    "why": "技術判断と受け入れ責任の所在を明確にするため",
+    "verification": [
+      "本人の判断と対象SHA・基準SHA・検収結果を照合"
+    ],
+    "requiredCases": [],
+    "evidence": [
+      "evidence/decisions/README.md",
+      "docs/gate-design.md"
+    ],
+    "decision": "evidence/decisions/final-approval.md",
+    "status": "pending-review"
+  }
+]
