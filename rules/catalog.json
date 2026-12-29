@@ -16,7 +16,9 @@
       "acceptance/AcceptanceTests/RegistrationTests.cs"
     ],
     "decision": "evidence/decisions/registration.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "R-02",
@@ -39,7 +41,9 @@
       "acceptance/DatabaseStateTests/UniqueConstraintTests.cs"
     ],
     "decision": "evidence/decisions/replay-policy.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "R-03",
@@ -62,7 +66,9 @@
       "acceptance/DatabaseStateTests/PersistenceTests.cs"
     ],
     "decision": "evidence/decisions/conflict-policy.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "R-04",
@@ -81,7 +87,9 @@
       "acceptance/AcceptanceTests/SeparateRequestTests.cs"
     ],
     "decision": "evidence/decisions/separate-request.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "R-05",
@@ -119,7 +127,9 @@
       "acceptance/AcceptanceTests/ValidationTests.cs"
     ],
     "decision": "evidence/decisions/input-validation.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-01",
@@ -136,7 +146,9 @@
       "rules/acceptance-criteria.md"
     ],
     "decision": "evidence/decisions/brief.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-02",
@@ -153,7 +165,9 @@
       "tools/check_scope.py"
     ],
     "decision": "evidence/decisions/change-scope.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-03",
@@ -172,7 +186,9 @@
       "tests/UnitTests/FixRequestServiceTests.cs"
     ],
     "decision": "evidence/decisions/build-policy.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-04",
@@ -189,7 +205,9 @@
       "tools/check_required_cases.py"
     ],
     "decision": "evidence/decisions/required-cases.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-05",
@@ -206,7 +224,9 @@
       "experiments/README.md"
     ],
     "decision": "evidence/decisions/effectiveness.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G1-06",
@@ -225,7 +245,9 @@
       "evidence/first-run/README.md"
     ],
     "decision": "evidence/decisions/challenge-independence.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G2-01",
@@ -242,7 +264,9 @@
       "rules/review.schema.json"
     ],
     "decision": "evidence/decisions/independent-review.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G2-02",
@@ -259,7 +283,9 @@
       "evidence/reproductions/README.md"
     ],
     "decision": "evidence/decisions/findings.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人"
   },
   {
     "id": "G3-01",
@@ -276,6 +302,9 @@
       "docs/gate-design.md"
     ],
     "decision": "evidence/decisions/final-approval.md",
-    "status": "pending-review"
+    "status": "approved",
+    "approvedDate": "2026-12-29",
+    "approvedBy": "本人",
+    "approvedNote": "ルール自体の承認。Gate 3 の最終承認（対象コミットと検収結果を特定した承認）は公開時に別途行う"
   }
 ]

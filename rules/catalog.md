@@ -4,20 +4,20 @@
 
 | ID | Gate | 確認内容 | なぜ入れたか | 承認状態 |
 |---|---|---|---|---|
-| R-01 | 1 | [新規登録](#r-01) | 正常な修正依頼を確実に登録するため | pending-review |
-| R-02 | 1 | [同一依頼の再送](#r-02) | 通信失敗後の再送で作業が二重登録されるのを防ぐため | pending-review |
-| R-03 | 1 | [競合時の既存データ保護](#r-03) | 過去の修正依頼が別の内容に書き換わるのを防ぐため | pending-review |
-| R-04 | 1 | [正当な別依頼](#r-04) | 正当な別依頼まで重複扱いするのを防ぐため | pending-review |
-| R-05 | 1 | [入力不備](#r-05) | 実行できない不完全な修正依頼の登録を防ぐため | pending-review |
-| G1-01 | 1 | [発注内容の事前確定](#g1-01) | 完成した実装に合わせて合格条件を作ることを防ぐため | pending-review |
-| G1-02 | 1 | [変更範囲の制限](#g1-02) | 自分で採点基準を書き換えて合格することを防ぐため | pending-review |
-| G1-03 | 1 | [基本品質の確認](#g1-03) | 実行できないコードや基本的な不具合を早い段階で止めるため | pending-review |
-| G1-04 | 1 | [必須テストの完全性](#g1-04) | テストを減らして合格することを防ぐため | pending-review |
-| G1-05 | 1 | [ゲート自身の有効性確認](#g1-05) | 検査が実際に不具合を止められるか確認するため | pending-review |
-| G1-06 | 1 | [比較実験の独立性と記録](#g1-06) | 都合のよい実験結果だけを見せることを防ぐため | pending-review |
-| G2-01 | 2 | [独立した検収](#g2-01) | 実装担当の思い込みや古い検収結果の流用を防ぐため | pending-review |
-| G2-02 | 2 | [指摘の根拠と解決](#g2-02) | AIの主張を検証せずに合否判断へ使うことを防ぐため | pending-review |
-| G3-01 | 3 | [本人の最終承認](#g3-01) | 技術判断と受け入れ責任の所在を明確にするため | pending-review |
+| R-01 | 1 | [新規登録](#r-01) | 正常な修正依頼を確実に登録するため | approved |
+| R-02 | 1 | [同一依頼の再送](#r-02) | 通信失敗後の再送で作業が二重登録されるのを防ぐため | approved |
+| R-03 | 1 | [競合時の既存データ保護](#r-03) | 過去の修正依頼が別の内容に書き換わるのを防ぐため | approved |
+| R-04 | 1 | [正当な別依頼](#r-04) | 正当な別依頼まで重複扱いするのを防ぐため | approved |
+| R-05 | 1 | [入力不備](#r-05) | 実行できない不完全な修正依頼の登録を防ぐため | approved |
+| G1-01 | 1 | [発注内容の事前確定](#g1-01) | 完成した実装に合わせて合格条件を作ることを防ぐため | approved |
+| G1-02 | 1 | [変更範囲の制限](#g1-02) | 自分で採点基準を書き換えて合格することを防ぐため | approved |
+| G1-03 | 1 | [基本品質の確認](#g1-03) | 実行できないコードや基本的な不具合を早い段階で止めるため | approved |
+| G1-04 | 1 | [必須テストの完全性](#g1-04) | テストを減らして合格することを防ぐため | approved |
+| G1-05 | 1 | [ゲート自身の有効性確認](#g1-05) | 検査が実際に不具合を止められるか確認するため | approved |
+| G1-06 | 1 | [比較実験の独立性と記録](#g1-06) | 都合のよい実験結果だけを見せることを防ぐため | approved |
+| G2-01 | 2 | [独立した検収](#g2-01) | 実装担当の思い込みや古い検収結果の流用を防ぐため | approved |
+| G2-02 | 2 | [指摘の根拠と解決](#g2-02) | AIの主張を検証せずに合否判断へ使うことを防ぐため | approved |
+| G3-01 | 3 | [本人の最終承認](#g3-01) | 技術判断と受け入れ責任の所在を明確にするため | approved |
 
 ## R-01
 
@@ -27,7 +27,7 @@
 - 方法　201・採番IDと4項目を応答で確認、空のDBに1件保存された全列を照合
 - 必須ケース　R01-01
 - 根拠・手順　[acceptance/AcceptanceTests/RegistrationTests.cs](../acceptance/AcceptanceTests/RegistrationTests.cs)
-- 判断記録　`evidence/decisions/registration.md` （pending-review）
+- 判断記録　`evidence/decisions/registration.md` （approved）
 
 ## R-02
 
@@ -37,7 +37,7 @@
 - 方法　201の後の200と既存IDを確認、JSONの順序を変えて再送、SQLiteに重複挿入し一意制約を確認
 - 必須ケース　R02-01、R02-02、R02-03
 - 根拠・手順　[acceptance/AcceptanceTests/ReplayTests.cs](../acceptance/AcceptanceTests/ReplayTests.cs)、[acceptance/DatabaseStateTests/UniqueConstraintTests.cs](../acceptance/DatabaseStateTests/UniqueConstraintTests.cs)
-- 判断記録　`evidence/decisions/replay-policy.md` （pending-review）
+- 判断記録　`evidence/decisions/replay-policy.md` （approved）
 
 ## R-03
 
@@ -47,7 +47,7 @@
 - 方法　変更項目別に409とエラーコードを確認、別接続で全行・全列を前後比較
 - 必須ケース　R03-01、R03-02、R03-03、R03-04
 - 根拠・手順　[acceptance/AcceptanceTests/ConflictTests.cs](../acceptance/AcceptanceTests/ConflictTests.cs)、[acceptance/DatabaseStateTests/PersistenceTests.cs](../acceptance/DatabaseStateTests/PersistenceTests.cs)
-- 判断記録　`evidence/decisions/conflict-policy.md` （pending-review）
+- 判断記録　`evidence/decisions/conflict-policy.md` （approved）
 
 ## R-04
 
@@ -57,7 +57,7 @@
 - 方法　依頼番号だけ変更して201を2回確認、異なるIDと保存内容2件を照合
 - 必須ケース　R04-01
 - 根拠・手順　[acceptance/AcceptanceTests/SeparateRequestTests.cs](../acceptance/AcceptanceTests/SeparateRequestTests.cs)
-- 判断記録　`evidence/decisions/separate-request.md` （pending-review）
+- 判断記録　`evidence/decisions/separate-request.md` （approved）
 
 ## R-05
 
@@ -67,7 +67,7 @@
 - 方法　4項目に欠落・null・空・空白・不正型を送信、400とエラーコード、DB不変を確認
 - 必須ケース　R05-01、R05-02、R05-03、R05-04、R05-05、R05-06、R05-07、R05-08、R05-09、R05-10、R05-11、R05-12、R05-13、R05-14、R05-15、R05-16、R05-17、R05-18、R05-19、R05-20
 - 根拠・手順　[acceptance/AcceptanceTests/ValidationTests.cs](../acceptance/AcceptanceTests/ValidationTests.cs)
-- 判断記録　`evidence/decisions/input-validation.md` （pending-review）
+- 判断記録　`evidence/decisions/input-validation.md` （approved）
 
 ## G1-01
 
@@ -77,7 +77,7 @@
 - 方法　事前文書と実装のコミット順を検査
 - 必須ケース　該当なし
 - 根拠・手順　[evidence/task-briefs/phase1.md](../evidence/task-briefs/phase1.md)、[rules/acceptance-criteria.md](../rules/acceptance-criteria.md)
-- 判断記録　`evidence/decisions/brief.md` （pending-review）
+- 判断記録　`evidence/decisions/brief.md` （approved）
 
 ## G1-02
 
@@ -87,7 +87,7 @@
 - 方法　基準との差分の追加・変更・改名・削除を検査
 - 必須ケース　該当なし
 - 根拠・手順　[rules/change-scope.json](../rules/change-scope.json)、[tools/check_scope.py](../tools/check_scope.py)
-- 判断記録　`evidence/decisions/change-scope.md` （pending-review）
+- 判断記録　`evidence/decisions/change-scope.md` （approved）
 
 ## G1-03
 
@@ -97,7 +97,7 @@
 - 方法　Releaseで警告をエラー化、整形を照合し単体テストを実行
 - 必須ケース　該当なし
 - 根拠・手順　[Directory.Build.props](../Directory.Build.props)、[tools/run_gate1.sh](../tools/run_gate1.sh)、[tests/UnitTests/FixRequestServiceTests.cs](../tests/UnitTests/FixRequestServiceTests.cs)
-- 判断記録　`evidence/decisions/build-policy.md` （pending-review）
+- 判断記録　`evidence/decisions/build-policy.md` （approved）
 
 ## G1-04
 
@@ -107,7 +107,7 @@
 - 方法　台帳とTRXの完全修飾名・結果を照合
 - 必須ケース　該当なし
 - 根拠・手順　[acceptance/required-cases.json](../acceptance/required-cases.json)、[tools/check_required_cases.py](../tools/check_required_cases.py)
-- 判断記録　`evidence/decisions/required-cases.md` （pending-review）
+- 判断記録　`evidence/decisions/required-cases.md` （approved）
 
 ## G1-05
 
@@ -117,7 +117,7 @@
 - 方法　第2弾で検体の成立と検出理由を照合
 - 必須ケース　該当なし
 - 根拠・手順　[docs/experiment-protocol.md](../docs/experiment-protocol.md)、[experiments/README.md](../experiments/README.md)
-- 判断記録　`evidence/decisions/effectiveness.md` （pending-review）
+- 判断記録　`evidence/decisions/effectiveness.md` （approved）
 
 ## G1-06
 
@@ -127,7 +127,7 @@
 - 方法　提供物と履歴を照合、本人が環境分離を確認
 - 必須ケース　該当なし
 - 根拠・手順　[agents/challenge-author.md](../agents/challenge-author.md)、[evidence/challenge-briefs/README.md](../evidence/challenge-briefs/README.md)、[evidence/first-run/README.md](../evidence/first-run/README.md)
-- 判断記録　`evidence/decisions/challenge-independence.md` （pending-review）
+- 判断記録　`evidence/decisions/challenge-independence.md` （approved）
 
 ## G2-01
 
@@ -137,7 +137,7 @@
 - 方法　セッションと対象SHA・基準SHAを照合
 - 必須ケース　該当なし
 - 根拠・手順　[agents/independent-reviewer.md](../agents/independent-reviewer.md)、[rules/review.schema.json](../rules/review.schema.json)
-- 判断記録　`evidence/decisions/independent-review.md` （pending-review）
+- 判断記録　`evidence/decisions/independent-review.md` （approved）
 
 ## G2-02
 
@@ -147,7 +147,7 @@
 - 方法　再現結果、重大度、解決記録を確認
 - 必須ケース　該当なし
 - 根拠・手順　[agents/reproduction-checker.md](../agents/reproduction-checker.md)、[evidence/reproductions/README.md](../evidence/reproductions/README.md)
-- 判断記録　`evidence/decisions/findings.md` （pending-review）
+- 判断記録　`evidence/decisions/findings.md` （approved）
 
 ## G3-01
 
@@ -157,4 +157,4 @@
 - 方法　本人の判断と対象SHA・基準SHA・検収結果を照合
 - 必須ケース　該当なし
 - 根拠・手順　[evidence/decisions/README.md](../evidence/decisions/README.md)、[docs/gate-design.md](../docs/gate-design.md)
-- 判断記録　`evidence/decisions/final-approval.md` （pending-review）
+- 判断記録　`evidence/decisions/final-approval.md` （approved）
