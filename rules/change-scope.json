@@ -27,5 +27,20 @@
     "Dockerfile",
     "compose.yaml",
     "replay.sh"
-  ]
+  ],
+  "recordsLane": {
+    "paths": [
+      "evidence/**",
+      "reports/**",
+      "docs/**",
+      "rules/**",
+      "README.md",
+      "PHASE1_REPORT.md"
+    ],
+    "requiresAnyOf": [
+      "evidence/decisions/**",
+      "evidence/independent-reviews/**",
+      "evidence/*.md"
+    ]
+  }
 }

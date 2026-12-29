@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from check_catalog import load_ledger, RULES, validate
 from check_required_cases import match_cases, read_trx, TrxError
-from check_scope import matches
+from check_scope import matches, records_lane
 from generate_report import build_summary, CHECKS, markdown, metrics, page
 
 
@@ -69,6 +69,46 @@ class GateTests(unittest.TestCase):
             self.assertTrue(matches("src/FixRequestApi/" + filename, "src/FixRequestApi/**/*.cs"))
         for filename in ("X.csproj", "Data/X.cs.txt", "Data/X.CS"):
             self.assertFalse(matches("src/FixRequestApi/" + filename, "src/FixRequestApi/**/*.cs"))
+
+    def scope_policy(self):
+        return json.loads((RULES / "change-scope.json").read_text())
+
+    def test_records_lane_final_approval(self):
+        changes = {"evidence/decisions/final-approval.md"}
+        self.assertTrue(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_masking_and_review(self):
+        changes = {"evidence/first-run/normal/unit.xml", "evidence/masking-record-20261229.md",
+                   "evidence/independent-reviews/gate2-rereview.md"}
+        self.assertTrue(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_report_with_decision(self):
+        changes = {"reports/latest/index.html", "evidence/decisions/change-scope.md"}
+        self.assertTrue(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_rejects_implementation(self):
+        changes = {"evidence/decisions/x.md", "src/FixRequestApi/Program.cs"}
+        self.assertFalse(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_rejects_report_alone(self):
+        changes = {"reports/latest/index.html"}
+        self.assertFalse(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_rejects_tool(self):
+        changes = {"tools/check_scope.py", "evidence/decisions/x.md"}
+        self.assertFalse(records_lane(self.scope_policy(), changes)[0])
+
+    def test_records_lane_undefined(self):
+        policy = self.scope_policy()
+        del policy["recordsLane"]
+        self.assertFalse(records_lane(policy, {"evidence/decisions/final-approval.md"})[0])
+
+    def test_records_lane_rejects_symlink(self):
+        changes = {"evidence/decisions/x.md"}
+        self.assertFalse(records_lane(self.scope_policy(), changes, linked=changes)[0])
+
+    def test_records_lane_rejects_empty_changes(self):
+        self.assertFalse(records_lane(self.scope_policy(), set())[0])
 
     def summarize(self):
         with patch("generate_report.git", return_value=""), patch("generate_report.resolve", return_value="1" * 40):

@@ -60,6 +60,26 @@ def matches(path, pattern):
         "**/" in pattern and matches(path, pattern.replace("**/", "", 1)))
 
 
+def records_lane(policy, changes, linked=frozenset()):
+    lane = policy.get("recordsLane")
+    if not isinstance(lane, dict) or not all(
+            isinstance(lane.get(key), list) and all(isinstance(p, str) for p in lane[key])
+            for key in ("paths", "requiresAnyOf")):
+        return False, "記録系レーンが未定義または設定が不正です"
+    if not changes:
+        return False, "変更がありません"
+    if changes & linked:
+        return False, "シンボリックリンクが含まれています"
+    for path in changes:
+        if not any(matches(path, pattern) for pattern in lane["paths"]):
+            return False, "記録系パス以外の変更が含まれています"
+    # fnmatch lets * cross directory boundaries. Only ** may do so for required records.
+    if not any(matches(path, pattern) for path in changes for pattern in lane["requiresAnyOf"]
+               if "**" in pattern or path.count("/") == pattern.count("/")):
+        return False, "判断・承認・レビューの記録がありません"
+    return True, "記録系パスだけの変更で、判断・承認・レビューのいずれかの記録を伴います"
+
+
 def paths(*args):
     return set(git(*args).split("\0")) - {""}
 
@@ -118,13 +138,18 @@ def check(base, previous_output=False):
     changes |= local
     if os.environ.get("CI") and base != start:
         changes |= diff(git("merge-base", base, "HEAD").strip(), "HEAD")
+    linked = {path for path in changes if (ROOT / path).is_symlink()}
     forbidden = []
     for path in sorted(changes):
         if (not any(matches(path, pattern) for pattern in policy["allow"])
                 or any(matches(path, pattern) for pattern in policy["deny"])
-                or (ROOT / path).is_symlink()):
+                or path in linked):
             forbidden.append(path)
     if forbidden:
+        allowed, reason = records_lane(policy, changes, linked)
+        if allowed:
+            print(f"記録系レーン適用 / {reason} / {len(changes)} ファイル")
+            return
         raise ValueError("許可外の変更 " + ", ".join(forbidden))
     print(f"基準 {base[:10]} / 比較起点 {anchor[:10]} / 許可範囲内 {len(changes)} ファイル")
 
