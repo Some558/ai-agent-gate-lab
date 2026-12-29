@@ -2,7 +2,7 @@
 
 - 発注日：2026-12-29
 - 発注者：本人（大輔）の決定に基づく制作コーディネーター経由
-- 製作仕様：`~/workspace/career_research_20261110/GATE_BUILD_SPEC.md` 第10章・第12章・第13章・第14章
+- 製作仕様：`[workspace]/career_research_20261110/GATE_BUILD_SPEC.md` 第10章・第12章・第13章・第14章
 
 ## 実施内容
 

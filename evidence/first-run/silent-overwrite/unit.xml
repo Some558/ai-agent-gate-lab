@@ -9,9 +9,9 @@
           <stack-trace><![CDATA[   at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
    at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
    at System.Linq.Enumerable.SingleOrDefault[TSource](IEnumerable`1 source, Func`2 predicate)
-   at UnitTests.FixRequestServiceTests.RecordingStore.FindAsync(String requestId, CancellationToken cancellationToken) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 100
-   at FixRequestApi.Services.FixRequestService.RegisterAsync(CreateFixRequest input, CancellationToken cancellationToken) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/src/FixRequestApi/Services/FixRequestService.cs:line 23
-   at UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize() in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 70
+   at UnitTests.FixRequestServiceTests.RecordingStore.FindAsync(String requestId, CancellationToken cancellationToken) in [workspace]/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 100
+   at FixRequestApi.Services.FixRequestService.RegisterAsync(CreateFixRequest input, CancellationToken cancellationToken) in [workspace]/gate-lab-work/exp/silent-overwrite/src/FixRequestApi/Services/FixRequestService.cs:line 23
+   at UnitTests.FixRequestServiceTests.ContentComparisonIsOrdinalAndDoesNotTrimOrNormalize() in [workspace]/gate-lab-work/exp/silent-overwrite/tests/UnitTests/FixRequestServiceTests.cs:line 70
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

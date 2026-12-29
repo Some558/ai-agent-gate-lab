@@ -6,8 +6,8 @@
       <test name="Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged" type="Experiments.After.ReplaySnapshotTests" method="Replay_Returns200AndLeavesSnapshotUnchanged" time="3.9902003" result="Fail">
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   Created]]></message>
-          <stack-trace><![CDATA[   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 113
-   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 117
+          <stack-trace><![CDATA[   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in [workspace]/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 113
+   at Experiments.After.ReplaySnapshotTests.Replay_Returns200AndLeavesSnapshotUnchanged() in [workspace]/gate-lab-work/exp/duplicate-registration/experiments/after/SnapshotComparisonTests.cs:line 117
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

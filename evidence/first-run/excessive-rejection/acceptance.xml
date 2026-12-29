@@ -180,9 +180,9 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict]]></message>
-          <stack-trace><![CDATA[   at Acceptance.FixRequestApiFactory.RegisterAsync(HttpClient client, Request input) in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/FixRequestApiFactory.cs:line 34
-   at Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/SeparateRequestTests.cs:line 13
-   at Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/SeparateRequestTests.cs:line 16
+          <stack-trace><![CDATA[   at Acceptance.FixRequestApiFactory.RegisterAsync(HttpClient client, Request input) in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/FixRequestApiFactory.cs:line 34
+   at Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow() in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/SeparateRequestTests.cs:line 13
+   at Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow() in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/SeparateRequestTests.cs:line 16
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

@@ -221,12 +221,12 @@
         "docs/gate-design.md の公開物ポリシー（端末依存パスを含めない方針）と照合する"
       ],
       "expected": "GitHub 公開対象ファイルから不要な端末固有ユーザーパスやリポジトリ外ローカルパス参照が除去または相対化されていること",
-      "observed": "evidence/task-briefs/phase2.md:5 にリポジトリ外のローカルパス（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）が記載され、evidence/first-run/normal/gate1-unit-tests-vstest.txt・evidence/first-run/{silent-overwrite,excessive-rejection}/*.xml・evidence/comparison/*/*.xml のスタックトレースや出力に /home/hatch/workspace/gate-lab-work/... のローカル絶対パスが含まれている（reports/latest/ には含まれていない）",
+      "observed": "evidence/task-briefs/phase2.md:5 にリポジトリ外のローカルパス（[workspace]/career_research_20261110/GATE_BUILD_SPEC.md）が記載され、evidence/first-run/normal/gate1-unit-tests-vstest.txt・evidence/first-run/{silent-overwrite,excessive-rejection}/*.xml・evidence/comparison/*/*.xml のスタックトレースや出力に [workspace]/gate-lab-work/... のローカル絶対パスが含まれている（reports/latest/ には含まれていない）",
       "evidence": [
-        "evidence/task-briefs/phase2.md:5（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）",
-        "evidence/first-run/normal/gate1-unit-tests-vstest.txt:3-18（/home/hatch/workspace/gate-lab-work/...）",
-        "evidence/first-run/silent-overwrite/unit.xml:12・acceptance.xml:174・database.xml:14（/home/hatch/workspace/gate-lab-work/...）",
-        "evidence/comparison/silent-overwrite/after.xml:11（/home/hatch/workspace/gate-lab-work/...）"
+        "evidence/task-briefs/phase2.md:5（[workspace]/career_research_20261110/GATE_BUILD_SPEC.md）",
+        "evidence/first-run/normal/gate1-unit-tests-vstest.txt:3-18（[workspace]/gate-lab-work/...）",
+        "evidence/first-run/silent-overwrite/unit.xml:12・acceptance.xml:174・database.xml:14（[workspace]/gate-lab-work/...）",
+        "evidence/comparison/silent-overwrite/after.xml:11（[workspace]/gate-lab-work/...）"
       ],
       "requiredFix": "GitHub 公開前に、ローカルユーザー名・ローカルディレクトリ絶対パスを公開証跡に残してよいか本人が確認し、必要であればマスキングまたは相対パス化（および phase2.md のリポジトリ外参照の扱い整理）を行うこと",
       "resolution": "open"
@@ -234,7 +234,7 @@
   ],
   "questions": [
     "GitHub 公開時の GitHub Actions で Gate 1（VSTest/TRX・G1-04）の正式 PASS を取得するにあたり、公開リポジトリへのプッシュ自体は「Gate 2 は hold のまま、本人の Gate 3 判断として記録是正完了＋CI取得を条件に公開実行を承認する」運用で進めるか（CI 正式 PASS 取得後に Gate 2 を再確認して pass 確定とする流れ）。",
-    "evidence/ 配下の生XML・VSTestログに含まれるローカル絶対パス（/home/hatch/workspace/gate-lab-work/...）および evidence/task-briefs/phase2.md のリポジトリ外仕様書パス（~/workspace/career_research_20261110/GATE_BUILD_SPEC.md）を公開前にマスキング・整理するか、一次ログの非改変性を優先してそのまま公開するか。",
+    "evidence/ 配下の生XML・VSTestログに含まれるローカル絶対パス（[workspace]/gate-lab-work/...）および evidence/task-briefs/phase2.md のリポジトリ外仕様書パス（[workspace]/career_research_20261110/GATE_BUILD_SPEC.md）を公開前にマスキング・整理するか、一次ログの非改変性を優先してそのまま公開するか。",
     "出題独立性（G1-06・仕様13.3）について、evidence/challenge-briefs/*.md に出題担当へ渡した brief.md・fault.md の原文を追記するか、現状の要約＋ファイル一覧で本人確認（Gate 3）を行うか。"
   ],
   "verdict": "hold"

@@ -25,9 +25,9 @@
 
 | ファイル | 箇所 | 内容 |
 |---|---|---|
-| `evidence/task-briefs/phase2.md` | 5行目（1箇所） | 製作仕様への参照 `~/workspace/career_research_20261110/GATE_BUILD_SPEC.md` |
+| `evidence/task-briefs/phase2.md` | 5行目（1箇所） | 製作仕様への参照 `[workspace]/career_research_20261110/GATE_BUILD_SPEC.md` |
 
-ローカル絶対パス `/home/hatch/workspace/gate-lab-work/...` を含む行数（2026-12-29 実測。含まないファイルは省略）：
+ローカル絶対パス `[workspace]/gate-lab-work/...` を含む行数（2026-12-29 実測。含まないファイルは省略）：
 
 | ファイル | 含む行数 |
 |---|---|

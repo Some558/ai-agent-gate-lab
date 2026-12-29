@@ -162,8 +162,8 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Collections differ\n           ↓ (pos 0)\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-04, Instruction = 既存データを変更しないこと }]\n           ↑ (pos 0)]]></message>
-          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
-   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>
@@ -174,8 +174,8 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Collections differ\n           ↓ (pos 0)\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = def456, RuleId = R-03, Instruction = 既存データを変更しないこと }]\n           ↑ (pos 0)]]></message>
-          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
-   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>
@@ -186,8 +186,8 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Collections differ\n           ↓ (pos 0)\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 別の指示 }]\n           ↑ (pos 0)]]></message>
-          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
-   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>
@@ -198,8 +198,8 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Collections differ\n           ↓ (pos 0)\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction = 既存データを変更しないこと }]\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = def456, RuleId = R-04, Instruction = 別の指示 }]\n           ↑ (pos 0)]]></message>
-          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
-   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+          <stack-trace><![CDATA[   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
+   at Acceptance.ConflictTests.VerifyConflictAsync(Request conflict) in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/AcceptanceTests/ConflictTests.cs:line 40
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

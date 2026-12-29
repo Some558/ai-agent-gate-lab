@@ -12,8 +12,8 @@
       <test name="Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow" type="Experiments.After.SeparateSnapshotTests" method="Separate_Returns201AndAppendsExactRow" time="0.2733131" result="Fail">
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict]]></message>
-          <stack-trace><![CDATA[   at Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/experiments/after/SnapshotComparisonTests.cs:line 136
-   at Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/experiments/after/SnapshotComparisonTests.cs:line 153
+          <stack-trace><![CDATA[   at Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow() in [workspace]/gate-lab-work/exp/excessive-rejection/experiments/after/SnapshotComparisonTests.cs:line 136
+   at Experiments.After.SeparateSnapshotTests.Separate_Returns201AndAppendsExactRow() in [workspace]/gate-lab-work/exp/excessive-rejection/experiments/after/SnapshotComparisonTests.cs:line 153
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

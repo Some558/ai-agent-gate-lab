@@ -6,8 +6,8 @@
       <test name="Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow" type="Experiments.Before.ReplayBaselineTests" method="Replay_Returns200AndKeepsSingleRow" time="2.3426389" result="Fail">
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   Created]]></message>
-          <stack-trace><![CDATA[   at Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/before/BaselineTests.cs:line 79
-   at Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow() in /home/hatch/workspace/gate-lab-work/exp/duplicate-registration/experiments/before/BaselineTests.cs:line 80
+          <stack-trace><![CDATA[   at Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow() in [workspace]/gate-lab-work/exp/duplicate-registration/experiments/before/BaselineTests.cs:line 79
+   at Experiments.Before.ReplayBaselineTests.Replay_Returns200AndKeepsSingleRow() in [workspace]/gate-lab-work/exp/duplicate-registration/experiments/before/BaselineTests.cs:line 80
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

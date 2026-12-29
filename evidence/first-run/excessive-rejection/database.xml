@@ -18,9 +18,9 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict]]></message>
-          <stack-trace><![CDATA[   at Acceptance.FixRequestApiFactory.RegisterAsync(HttpClient client, Request input) in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/FixRequestApiFactory.cs:line 34
-   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 17
-   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 21
+          <stack-trace><![CDATA[   at Acceptance.FixRequestApiFactory.RegisterAsync(HttpClient client, Request input) in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/AcceptanceTests/FixRequestApiFactory.cs:line 34
+   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 17
+   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in [workspace]/gate-lab-work/exp/excessive-rejection/acceptance/DatabaseStateTests/PersistenceTests.cs:line 21
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>

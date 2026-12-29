@@ -10,8 +10,8 @@
         </traits>
         <failure exception-type="Xunit.Sdk.EqualException">
           <message><![CDATA[Assert.Equal() Failure: Collections differ\n           ↓ (pos 0)\nExpected: [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = abc123, RuleId = R-03, Instruction =  Café  }, DatabaseSnapshot { Id = 2, RequestId = fix-001, TargetCommit = abc123, RuleId = R-03, Instruction =  Café  }]\nActual:   [DatabaseSnapshot { Id = 1, RequestId = FIX-001, TargetCommit = ABC123, RuleId = R-03, Instruction =  Café  }, DatabaseSnapshot { Id = 2, RequestId = fix-001, TargetCommit = abc123, RuleId = R-03, Instruction =  Café  }]\n           ↑ (pos 0)]]></message>
-          <stack-trace><![CDATA[   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/DatabaseStateTests/PersistenceTests.cs:line 31
-   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in /home/hatch/workspace/gate-lab-work/exp/silent-overwrite/acceptance/DatabaseStateTests/PersistenceTests.cs:line 21
+          <stack-trace><![CDATA[   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/DatabaseStateTests/PersistenceTests.cs:line 31
+   at Acceptance.PersistenceTests.DB_01_ConflictPreservesOtherRowsAndExactStrings() in [workspace]/gate-lab-work/exp/silent-overwrite/acceptance/DatabaseStateTests/PersistenceTests.cs:line 21
 --- End of stack trace from previous location ---]]></stack-trace>
         </failure>
       </test>
