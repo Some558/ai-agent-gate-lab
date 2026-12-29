@@ -1,0 +1,25 @@
++ dotnet restore --locked-mode
+  Determining projects to restore...
+  Restored /home/hatch/workspace/gate-lab-work/exp/normal/src/FixRequestApi/FixRequestApi.csproj (in 487 ms).
+  Restored /home/hatch/workspace/gate-lab-work/exp/normal/acceptance/DatabaseStateTests/DatabaseStateTests.csproj (in 537 ms).
+  Restored /home/hatch/workspace/gate-lab-work/exp/normal/acceptance/AcceptanceTests/AcceptanceTests.csproj (in 538 ms).
+  Restored /home/hatch/workspace/gate-lab-work/exp/normal/tests/UnitTests/UnitTests.csproj (in 535 ms).
++ dotnet build -c Release --no-restore -warnaserror
+  FixRequestApi -> /home/hatch/workspace/gate-lab-work/exp/normal/src/FixRequestApi/bin/Release/net10.0/FixRequestApi.dll
+  UnitTests -> /home/hatch/workspace/gate-lab-work/exp/normal/tests/UnitTests/bin/Release/net10.0/UnitTests.dll
+  DatabaseStateTests -> /home/hatch/workspace/gate-lab-work/exp/normal/acceptance/DatabaseStateTests/bin/Release/net10.0/DatabaseStateTests.dll
+  AcceptanceTests -> /home/hatch/workspace/gate-lab-work/exp/normal/acceptance/AcceptanceTests/bin/Release/net10.0/AcceptanceTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.95
++ dotnet test tests/UnitTests -c Release --no-build --logger trx;LogFileName=unit.trx --results-directory /home/hatch/workspace/gate-lab-work/exp/normal/test-results/unit
+Test run for /home/hatch/workspace/gate-lab-work/exp/normal/tests/UnitTests/bin/Release/net10.0/UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+vstest.console process failed to connect to testhost process after 90 seconds. This may occur due to machine slowness, please set environment variable VSTEST_CONNECTION_TIMEOUT to increase timeout. The process with id 590654 was still running when this message was reported.
+Results File: /home/hatch/workspace/gate-lab-work/exp/normal/test-results/unit/unit.trx
+
+Test Run Aborted.
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
