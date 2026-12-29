@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "implementation": "FixRequestApi",
+  "verdict": "ERROR",
+  "environment": {
+    "targetCommit": "c1811ee7c01c0f15fc7f03fb5b9261307269ef2b",
+    "criteriaCommit": "a583be18486d120886efc07a4e5818bf8f08fe69",
+    "sampleId": "actual-development",
+    "dirty": false,
+    "sdk": "10.0.405",
+    "platform": "Linux / x86_64",
+    "executedAt": "2026-12-29T10:41:19+00:00",
+    "runId": null
+  },
+  "checks": [
+    {
+      "id": "preflight",
+      "name": "発注と基準の事前記録",
+      "status": "PASS",
+      "detail": "確認済み"
+    },
+    {
+      "id": "scope",
+      "name": "変更範囲",
+      "status": "PASS",
+      "detail": "確認済み"
+    },
+    {
+      "id": "catalog",
+      "name": "ルールカタログ",
+      "status": "PASS",
+      "detail": "確認済み"
+    },
+    {
+      "id": "restore",
+      "name": "NuGet 依存関係の復元",
+      "status": "ERROR",
+      "detail": "NU1301"
+    },
+    {
+      "id": "build",
+      "name": "Release ビルド・静的解析",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "format",
+      "name": "フォーマット",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "unit",
+      "name": "単体テスト",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "acceptance",
+      "name": "HTTP 結合テスト",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "database",
+      "name": "DB 状態検査",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "required",
+      "name": "必須ケース照合",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    }
+  ],
+  "suites": [
+    {
+      "id": "unit",
+      "status": "NOT_RUN",
+      "total": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null
+    },
+    {
+      "id": "acceptance",
+      "status": "NOT_RUN",
+      "total": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null
+    },
+    {
+      "id": "database",
+      "status": "NOT_RUN",
+      "total": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "R01-01",
+      "rule": "R-01",
+      "test": "Acceptance.RegistrationTests.R01_01_CreateAndPersistAllFields",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02-01",
+      "rule": "R-02",
+      "test": "Acceptance.ReplayTests.R02_01_SameRequestReturnsExistingRow",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02-02",
+      "rule": "R-02",
+      "test": "Acceptance.ReplayTests.R02_02_ReorderedPropertiesReturnExistingRow",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02-03",
+      "rule": "R-02",
+      "test": "Acceptance.UniqueConstraintTests.R02_03_SqliteRejectsDuplicateRequestId",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03-01",
+      "rule": "R-03",
+      "test": "Acceptance.ConflictTests.R03_01_ChangedTargetCommit",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03-02",
+      "rule": "R-03",
+      "test": "Acceptance.ConflictTests.R03_02_ChangedRuleId",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03-03",
+      "rule": "R-03",
+      "test": "Acceptance.ConflictTests.R03_03_ChangedInstruction",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03-04",
+      "rule": "R-03",
+      "test": "Acceptance.ConflictTests.R03_04_ChangedAllContent",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R04-01",
+      "rule": "R-04",
+      "test": "Acceptance.SeparateRequestTests.R04_01_DifferentRequestIdCreatesSecondRow",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-01",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_01_RequestId_Missing",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-02",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_02_RequestId_Null",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-03",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_03_RequestId_Empty",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-04",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_04_RequestId_Whitespace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-05",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_05_RequestId_NonString",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-06",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_06_TargetCommit_Missing",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-07",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_07_TargetCommit_Null",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-08",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_08_TargetCommit_Empty",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-09",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_09_TargetCommit_Whitespace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-10",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_10_TargetCommit_NonString",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-11",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_11_RuleId_Missing",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-12",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_12_RuleId_Null",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-13",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_13_RuleId_Empty",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-14",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_14_RuleId_Whitespace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-15",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_15_RuleId_NonString",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-16",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_16_Instruction_Missing",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-17",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_17_Instruction_Null",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-18",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_18_Instruction_Empty",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-19",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_19_Instruction_Whitespace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05-20",
+      "rule": "R-05",
+      "test": "Acceptance.ValidationTests.R05_20_Instruction_NonString",
+      "status": "NOT_RUN"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-01",
+      "name": "新規登録",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "R-02",
+      "name": "同一依頼の再送",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "R-03",
+      "name": "競合時の既存データ保護",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "R-04",
+      "name": "正当な別依頼",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "R-05",
+      "name": "入力不備",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G1-01",
+      "name": "発注内容の事前確定",
+      "status": "PASS",
+      "detail": "発注と基準の事前記録"
+    },
+    {
+      "id": "G1-02",
+      "name": "変更範囲の制限",
+      "status": "PASS",
+      "detail": "変更範囲"
+    },
+    {
+      "id": "G1-03",
+      "name": "基本品質の確認",
+      "status": "ERROR",
+      "detail": "NuGet 依存関係の復元"
+    },
+    {
+      "id": "G1-04",
+      "name": "必須テストの完全性",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G1-05",
+      "name": "ゲート自身の有効性確認",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G1-06",
+      "name": "比較実験の独立性と記録",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G2-01",
+      "name": "独立した検収",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G2-02",
+      "name": "指摘の根拠と解決",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "G3-01",
+      "name": "本人の最終承認",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    }
+  ],
+  "gates": [
+    {
+      "id": "1",
+      "name": "機械チェック",
+      "status": "ERROR",
+      "detail": "実行エラー"
+    },
+    {
+      "id": "2",
+      "name": "独立AI検収",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    },
+    {
+      "id": "3",
+      "name": "本人の判断",
+      "status": "NOT_RUN",
+      "detail": "実行記録なし"
+    }
+  ]
+}

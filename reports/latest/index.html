@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ERROR ｜ FixRequestApi 検収結果 · AI Agent Gate Lab</title>
+  <style>:root {
+  --ink: #17292e;
+  --muted: #51666b;
+  --edge: #d8e0df;
+  --paper: #f2f5f3;
+  --link: #075955;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, pre { margin: 0; }
+body { overflow-wrap: anywhere; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--link); text-underline-offset: .24em; }
+a:hover, summary:hover { text-decoration-thickness: 2px; color: #08736c; }
+:focus-visible { outline: 3px solid #1973e5; outline-offset: 4px; }
+:target { scroll-margin-top: 1rem; }
+code, small { font-family: var(--mono); }
+small { display: block; font-weight: 700; letter-spacing: .07em; color: var(--muted); font-size: .78rem; }
+.skip { position: fixed; top: -5rem; padding: 12px; background: white; z-index: 2; }
+.skip:focus { top: 0; }
+.wrap { width: min(100% - 28px, 1080px); margin-inline: auto; }
+.mast, .brand, .context, .rule header, .section-head, footer, aside, .steps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mast { padding: 17px 0; }
+.brand { font: 750 1.04rem/1.2 Arial, sans-serif; letter-spacing: -.035em; }
+.jump, footer, .links, .source { font-size: .85rem; font-weight: 650; }
+.jump, .source { text-decoration: none; }
+.PASS { --signal: #b0f992; --fg: #116044; --bg: #d9f6e5; }
+.REJECT { --signal: #ff9289; --fg: #90201f; --bg: #ffe1de; }
+.ERROR { --signal: #ffca6b; --fg: #7f4200; --bg: #ffedc7; }
+.NOT_RUN, .SKIP, .MISSING { --signal: #d1dcde; --fg: #52636b; --bg: #edf1f3; }
+.ticket {
+  color: #fff;
+  background-color: #14282e;
+  background-image: radial-gradient(#ffffff13 .85px, transparent .85px);
+  background-size: 12px 12px;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 14px #182d3310;
+}
+.context { flex-wrap: wrap; border-bottom: 1px solid #ffffff30; padding-bottom: 12px; }
+.context code { font-size: .74rem; color: #c4d6da; }
+h1 { font-size: 1.09rem; letter-spacing: .01em; }
+.result { display: grid; align-items: center; gap: 18px; padding-block: 20px; }
+.kicker { font-size: .75rem; font-weight: 700; letter-spacing: .055em; color: #c4d6da; }
+.verdict {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .22em;
+  font: 900 clamp(2.85rem, 13.5vw, 5.6rem)/1.08 Arial, sans-serif;
+  letter-spacing: -.045em;
+  color: var(--signal);
+  margin: 5px 0 10px;
+}
+.verdict span {
+  width: 1.35em;
+  height: 1.35em;
+  display: grid;
+  place-items: center;
+  background: var(--signal);
+  color: var(--ink);
+  border-radius: 50%;
+  font: 800 .55em/1 Arial, sans-serif;
+  letter-spacing: 0;
+}
+body.ERROR .verdict span { border-radius: 26%; }
+.reason { color: var(--signal); font-size: .93rem; }
+.result p { font-size: .92rem; line-height: 1.55; margin-top: 3px; text-wrap: pretty; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); }
+.metrics div { text-align: center; border-left: 1px solid #ffffff35; }
+.metrics div:first-child { border: 0; }
+.metrics strong { display: block; font: 700 clamp(1.4rem, 6vw, 2.1rem)/1.4 var(--mono); letter-spacing: -.055em; }
+.metrics span { display: block; font-size: .72rem; color: #d5e3e5; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; border-top: 1px dashed #ffffff4d; padding-top: 12px; color: #c3d3d5; font-size: .75rem; }
+.meta span:first-child { flex-basis: 100%; }
+.flow, .panel, .inspection, .rule, aside { border: 1px solid var(--edge); background: white; border-radius: 15px; }
+.flow { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 14px; }
+.flow li { position: relative; }
+.flow li + li { border-left: 1px solid var(--edge); }
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: -5px;
+  top: 44%;
+  transform: rotate(45deg);
+  background: white;
+  border-top: 2px solid #97a7ac;
+  border-right: 2px solid #97a7ac;
+}
+.flow a { text-decoration: none; color: var(--ink); display: grid; min-height: 44px; justify-items: center; gap: 3px; font-size: .85rem; }
+.flow a:hover strong { text-decoration: underline; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 7px; font: 750 .77rem/1.25 Arial, sans-serif; color: var(--fg); background: var(--bg); flex-shrink: 0; }
+.badge b { font: bold 1rem/1 Arial, sans-serif; }
+.note { font-size: .8rem; color: var(--muted); margin-top: 10px; }
+nav + .note { text-align: center; }
+.section-head { margin: 38px 0 14px; align-items: end; flex-wrap: wrap; }
+.section-head small { color: var(--link); margin-bottom: 5px; }
+h2 { font-size: clamp(1.23rem, 5.6vw, 1.9rem); line-height: 1.35; letter-spacing: -.03em; }
+h3 { font-size: 1.03rem; line-height: 1.5; }
+.inspection, .panel, aside { padding: 16px; }
+.inspection, .pair { display: grid; gap: 20px; }
+table { font-size: .8rem; text-align: center; border-collapse: collapse; width: 100%; }
+th, td { padding: 12px 3px; border-bottom: 1px solid #e3e9e8; }
+th:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--muted); font-size: .77rem; }
+td { font: 650 .91rem var(--mono); }
+.steps li { padding-block: 6px; font-size: .83rem; }
+.steps li:first-child, .cases li:first-child { margin-top: 6px; }
+.steps code { color: #805116; }
+summary { font-size: .88rem; font-weight: 650; cursor: pointer; padding: 6px 0; }
+.cards { display: grid; gap: 12px; align-items: start; }
+.rule { padding: 17px; font-size: .91rem; }
+.rule header code { font-weight: 750; font-size: 1rem; letter-spacing: -.025em; }
+.rule.REJECT, .rule.ERROR { box-shadow: inset 4px 0 var(--signal); }
+.rule h3 { margin: 12px 0 6px; }
+.why { color: var(--muted); padding-top: 10px; margin: 10px 0; border-top: 1px solid #e3e9e8; font-size: .85rem; }
+.why b { color: var(--ink); margin-right: .6em; }
+.detail { color: var(--fg); font-size: .83rem; font-weight: 650; }
+.source { display: inline-block; margin-top: 8px; }
+.cases li { border-top: 1px solid var(--edge); padding: 7px 0; display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; }
+.cases li span:last-child { flex-basis: 100%; font: .76rem var(--mono); }
+.pair { font-size: .89rem; margin-bottom: 18px; }
+.pair div { padding-left: 13px; border-left: 4px solid #afc0c2; }
+.pair div + div { border-color: #288877; }
+.pair h3 { margin: 4px 0; }
+.compare td { font-size: .8rem; font-weight: 500; font-family: inherit; color: var(--muted); }
+.focus { background: #e9f6ee; }
+aside { margin-top: 12px; flex-wrap: wrap; }
+aside span { font-size: .85rem; color: var(--muted); }
+aside p { flex-basis: 100%; font-size: .86rem; }
+.divider { margin: 22px 0 10px; }
+.panel > p { font-size: .9rem; }
+pre { margin-top: 14px; background: #14282e; color: #e0f4f0; padding: 14px; border-radius: 8px; font-size: .86rem; overflow: auto; }
+.links { display: flex; gap: 12px 20px; flex-wrap: wrap; margin-top: 20px; }
+footer { padding: 30px 0; }
+@media (min-width: 620px) {
+  .wrap { width: min(100% - 64px, 1080px); }
+  .mast { padding-block: 23px; }
+  .brand { font-size: 1.26rem; gap: 12px; }
+  .ticket { padding: 24px 32px; }
+  h1 { font-size: 1.3rem; }
+  .context code { font-size: .92rem; }
+  .meta span:first-child { flex-basis: auto; margin-right: auto; }
+  .metrics span, .meta { font-size: .85rem; }
+  .flow a { font-size: .98rem; }
+  .flow { padding-block: 20px; }
+  .cards, .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel, .inspection, .rule, aside { padding: 22px; }
+  table, .compare td { font-size: .94rem; }
+  .section-head { margin-top: 48px; }
+}
+@media (min-width: 840px) {
+  .verdict { font-size: min(7.6vw, 5.6rem); }
+  .result { grid-template-columns: 1.1fr 1fr; gap: 32px; padding-block: 32px; }
+  .metrics { border: 1px solid #ffffff3b; background: #20383e; border-radius: 14px; padding: 26px 8px; }
+  .metrics strong { font-size: clamp(1.55rem, 2.8vw, 2.1rem); }
+  .flow a { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .inspection { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .inspection .steps { padding-left: 30px; border-left: 1px solid var(--edge); }
+  .panel, .inspection { padding: 28px; }
+  .cards { gap: 16px; }
+  .compare th, .compare td { padding: 13px 16px; }
+}
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards:has(.rule:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards .rule:only-child { grid-column: 1/-1; }
+}
+@media print {
+  * { print-color-adjust: exact; }
+  .rule, .ticket, table { break-inside: avoid; }
+  footer, .jump, .skip { display: none; }
+}
+</style>
+</head>
+<body class="ERROR">
+  <a href="#main" class="skip">判定へ移動</a>
+  <div class="wrap">
+    <header class="mast">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17292e"/>
+          <path d="M7 23V9h5v14m2 0V9h5v14m2 0V9h5v14" fill="#acfa80"/>
+          <path d="M4 20h10l4-5h10" stroke="#17292e" stroke-width="3" fill="none"/>
+        </svg>
+        AI Agent Gate Lab
+      </div>
+      <a class="jump" href="#comparison">比較実験 ↓</a>
+    </header>
+    <main id="main">
+      <section class="ticket" aria-labelledby="title">
+        <div class="context">
+          <h1 id="title">修正依頼の登録API</h1>
+          <code>実装候補　FixRequestApi</code>
+        </div>
+        <div class="result">
+          <div>
+            <div class="kicker">GATE 1　/　機械チェックの総合判定</div>
+            <div class="verdict"><span aria-hidden="true">!</span>ERROR</div>
+            <strong class="reason">G1-03　NU1301</strong>
+            <p>依存パッケージを復元できず、テスト開始前に停止しました。</p>
+          </div>
+          <div class="metrics"><div><strong>—</strong><span>テスト合格</span></div><div><strong>—/29</strong><span>必須ケース</span></div><div><strong>—/5</strong><span>受け入れ条件</span></div></div>
+        </div>
+        <div class="meta">
+          <span>ローカル実行　2026-12-29 10:41 UTC</span>
+          <span>対象 <code>c1811ee7c0</code></span>
+          <span>基準 <code>a583be1848</code></span>
+        </div>
+      </section>
+      <nav aria-label="検収の進捗"><ol class="flow"><li><a href="#gate-1"><small>Gate 1</small><strong>機械チェック</strong><span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span></a></li><li><a href="#gate-2"><small>Gate 2</small><strong>独立AI検収</strong><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></a></li><li><a href="#gate-3"><small>Gate 3</small><strong>本人の判断</strong><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></a></li></ol></nav>
+      <p class="note">判定はGate 1の範囲です。マージには独立検収と本人の判断が必要です。</p>
+
+      <section id="gate-1">
+        <header class="section-head">
+          <div><small>01　/　TEST RUN</small><h2>どこまで確認したか</h2></div>
+          <span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span>
+        </header>
+        <div class="inspection">
+          <div>
+            <table aria-label="テスト別の実測値">
+              <thead><tr><th scope="col">検査</th><th>合計</th><th>合格</th><th>失敗</th><th>Skip</th></tr></thead>
+              <tbody><tr><th scope="row">単体テスト</th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">HTTP 結合テスト</th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">DB 状態検査</th><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+            </table>
+            <p class="note">— は未計測。分母は検査対象数　／　.NET SDK 10.0.405</p>
+          </div>
+          <details class="steps" open>
+            <summary>検査の実行順と結果</summary>
+            <ol><li><span>発注と基準の事前記録 <code></code></span><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></li><li><span>変更範囲 <code></code></span><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></li><li><span>ルールカタログ <code></code></span><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></li><li><span>NuGet 依存関係の復元 <code>NU1301</code></span><span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span></li><li><span>Release ビルド・静的解析 <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li><li><span>フォーマット <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li><li><span>単体テスト <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li><li><span>HTTP 結合テスト <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li><li><span>DB 状態検査 <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li><li><span>必須ケース照合 <code></code></span><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></li></ol>
+          </details>
+        </div>
+      </section>
+
+      <section id="acceptance">
+        <header class="section-head">
+          <div><small>02　/　ACCEPTANCE</small><h2>守るべき5つの条件</h2></div>
+        </header>
+        <div class="cards"><article class="rule NOT_RUN" id="R-01"><header><code>R-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>新規登録</h3><p>201を返し、指定内容が1件保存される</p><p class="why"><b>理由</b>正常な修正依頼を確実に登録するため</p><details><summary>必須ケース 1 件</summary><ul class="cases"><li><code>R01-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>CreateAndPersistAllFields</span></li></ul></details><a class="source" href="../../acceptance/AcceptanceTests/RegistrationTests.cs">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="R-02"><header><code>R-02</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>同一依頼の再送</h3><p>200を返し、既存のIDと内容を維持し、件数が増えない</p><p class="why"><b>理由</b>通信失敗後の再送で作業が二重登録されるのを防ぐため</p><details><summary>必須ケース 3 件</summary><ul class="cases"><li><code>R02-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>SameRequestReturnsExistingRow</span></li><li><code>R02-02</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>ReorderedPropertiesReturnExistingRow</span></li><li><code>R02-03</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>SqliteRejectsDuplicateRequestId</span></li></ul></details><a class="source" href="../../acceptance/AcceptanceTests/ReplayTests.cs">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="R-03"><header><code>R-03</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>競合時の既存データ保護</h3><p>409を返し、既存の全保存項目が変化しない</p><p class="why"><b>理由</b>過去の修正依頼が別の内容に書き換わるのを防ぐため</p><details><summary>必須ケース 4 件</summary><ul class="cases"><li><code>R03-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>ChangedTargetCommit</span></li><li><code>R03-02</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>ChangedRuleId</span></li><li><code>R03-03</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>ChangedInstruction</span></li><li><code>R03-04</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>ChangedAllContent</span></li></ul></details><a class="source" href="../../acceptance/AcceptanceTests/ConflictTests.cs">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="R-04"><header><code>R-04</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>正当な別依頼</h3><p>201を返し、別のIDで2件目が保存される</p><p class="why"><b>理由</b>正当な別依頼まで重複扱いするのを防ぐため</p><details><summary>必須ケース 1 件</summary><ul class="cases"><li><code>R04-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>DifferentRequestIdCreatesSecondRow</span></li></ul></details><a class="source" href="../../acceptance/AcceptanceTests/SeparateRequestTests.cs">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="R-05"><header><code>R-05</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>入力不備</h3><p>400を返し、既存データも登録件数も変化しない</p><p class="why"><b>理由</b>実行できない不完全な修正依頼の登録を防ぐため</p><details><summary>必須ケース 20 件</summary><ul class="cases"><li><code>R05-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RequestId_Missing</span></li><li><code>R05-02</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RequestId_Null</span></li><li><code>R05-03</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RequestId_Empty</span></li><li><code>R05-04</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RequestId_Whitespace</span></li><li><code>R05-05</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RequestId_NonString</span></li><li><code>R05-06</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>TargetCommit_Missing</span></li><li><code>R05-07</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>TargetCommit_Null</span></li><li><code>R05-08</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>TargetCommit_Empty</span></li><li><code>R05-09</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>TargetCommit_Whitespace</span></li><li><code>R05-10</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>TargetCommit_NonString</span></li><li><code>R05-11</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RuleId_Missing</span></li><li><code>R05-12</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RuleId_Null</span></li><li><code>R05-13</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RuleId_Empty</span></li><li><code>R05-14</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RuleId_Whitespace</span></li><li><code>R05-15</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>RuleId_NonString</span></li><li><code>R05-16</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>Instruction_Missing</span></li><li><code>R05-17</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>Instruction_Null</span></li><li><code>R05-18</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>Instruction_Empty</span></li><li><code>R05-19</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>Instruction_Whitespace</span></li><li><code>R05-20</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span><span>Instruction_NonString</span></li></ul></details><a class="source" href="../../acceptance/AcceptanceTests/ValidationTests.cs">検査・根拠を見る ↗</a></article></div>
+      </section>
+
+      <section id="comparison">
+        <header class="section-head">
+          <div><small>03　/　BEFORE &amp; AFTER</small><h2>409でも、元の依頼は無事か？</h2></div>
+        </header>
+        <div class="panel">
+          <div class="pair">
+            <div><small>BEFORE　改善前</small><h3>応答と件数を確認</h3><p>同じ依頼番号で修正対象を変えたら、409が返り、登録は1件のままか。</p></div>
+            <div><small>AFTER　改善後</small><h3>保存内容まで比較</h3><p>SQLiteに接続し直し、元の修正対象と指示を含む全行・全列が変わっていないか。</p></div>
+          </div>
+          <table class="compare" aria-label="教材用の比較実験">
+            <thead><tr><th>検体</th><th>改善前</th><th>改善後</th></tr></thead>
+            <tbody>
+              <tr><th>正常実装</th><td>計測待ち</td><td>計測待ち</td></tr>
+              <tr><th><a href="../../experiments/duplicate-registration/README.md">二重登録</a></th><td>計測待ち</td><td>計測待ち</td></tr>
+              <tr class="focus"><th><a href="../../experiments/silent-overwrite/README.md">既存内容の上書き</a></th><td>計測待ち</td><td>計測待ち</td></tr>
+              <tr><th><a href="../../experiments/excessive-rejection/README.md">別依頼の過剰拒否</a></th><td>計測待ち</td><td>計測待ち</td></tr>
+            </tbody>
+          </table>
+          <p class="note">第2弾の教材用比較です。<a href="../../docs/experiment-protocol.md">実験手順 ↗</a></p>
+        </div>
+        <aside><strong>正式ゲートの初回成績</strong><span>計測待ち</span><p>検出・見逃し・誤拒否を記録し、改善後も初回の値を残します。</p></aside>
+      </section>
+
+      <section>
+        <header class="section-head">
+          <div><small>04　/　REVIEW</small><h2>検収と判断の記録</h2></div>
+        </header>
+        <p>全ルールの採用は本人の確認待ちです。ゲート自身の試験は第2弾で実施します。</p>
+        <h3 class="divider">Gate 1　検査の運用</h3>
+        <div class="cards"><article class="rule PASS" id="G1-01"><header><code>G1-01</code><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></header><h3>発注内容の事前確定</h3><p>実装前に発注書・受け入れ条件・台帳を記録する</p><p class="why"><b>理由</b>完成した実装に合わせて合格条件を作ることを防ぐため</p><p class="detail">発注と基準の事前記録</p><a class="source" href="../../evidence/task-briefs/phase1.md">検査・根拠を見る ↗</a></article><article class="rule PASS" id="G1-02"><header><code>G1-02</code><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></header><h3>変更範囲の制限</h3><p>通常の実装では許可されたC#ファイルだけを変更する</p><p class="why"><b>理由</b>自分で採点基準を書き換えて合格することを防ぐため</p><p class="detail">変更範囲</p><a class="source" href="../../rules/change-scope.json">検査・根拠を見る ↗</a></article><article class="rule ERROR" id="G1-03"><header><code>G1-03</code><span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span></header><h3>基本品質の確認</h3><p>固定依存の復元・ビルド・静的解析・整形・単体テストが成功する</p><p class="why"><b>理由</b>実行できないコードや基本的な不具合を早い段階で止めるため</p><p class="detail">NuGet 依存関係の復元</p><a class="source" href="../../Directory.Build.props">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G1-04"><header><code>G1-04</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>必須テストの完全性</h3><p>全必須ケースが実行され、スキップも失敗もない</p><p class="why"><b>理由</b>テストを減らして合格することを防ぐため</p><a class="source" href="../../acceptance/required-cases.json">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G1-05"><header><code>G1-05</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>ゲート自身の有効性確認</h3><p>正常実装が通り、既知の誤実装を意図した理由で検出する</p><p class="why"><b>理由</b>検査が実際に不具合を止められるか確認するため</p><a class="source" href="../../docs/experiment-protocol.md">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G1-06"><header><code>G1-06</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>比較実験の独立性と記録</h3><p>テストを開示せずに出題し、検体の由来と初回結果を保存する</p><p class="why"><b>理由</b>都合のよい実験結果だけを見せることを防ぐため</p><a class="source" href="../../agents/challenge-author.md">検査・根拠を見る ↗</a></article></div>
+        <h3 class="divider" id="gate-2">Gate 2　独立AI検収</h3>
+        <div class="cards"><article class="rule NOT_RUN" id="G2-01"><header><code>G2-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>独立した検収</h3><p>実装担当と履歴を共有しない独立検収が対象コミットに対応する</p><p class="why"><b>理由</b>実装担当の思い込みや古い検収結果の流用を防ぐため</p><a class="source" href="../../agents/independent-reviewer.md">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G2-02"><header><code>G2-02</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>指摘の根拠と解決</h3><p>全指摘に根拠があり、重大指摘と受け入れを左右する質問が解決している</p><p class="why"><b>理由</b>AIの主張を検証せずに合否判断へ使うことを防ぐため</p><a class="source" href="../../agents/reproduction-checker.md">検査・根拠を見る ↗</a></article></div>
+        <h3 class="divider" id="gate-3">Gate 3　本人の判断</h3>
+        <div class="cards"><article class="rule NOT_RUN" id="G3-01"><header><code>G3-01</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>本人の最終承認</h3><p>対象コミットと検収結果を特定した本人の承認がある</p><p class="why"><b>理由</b>技術判断と受け入れ責任の所在を明確にするため</p><a class="source" href="../../evidence/decisions/README.md">検査・根拠を見る ↗</a></article></div>
+      </section>
+
+      <section>
+        <header class="section-head">
+          <div><small>05　/　EVIDENCE</small><h2>手元で確認する</h2></div>
+        </header>
+        <div class="panel">
+          <p>単一プロセスのSQLiteを使います。高負荷や同時実行、他のDBでの挙動は保証範囲外です。</p>
+          <pre><code>bash tools/run_gate1.sh</code></pre>
+          <p class="note">履歴付きのリポジトリ、.NET 10 SDK、Python 3、Bashが必要です。</p>
+          <div class="links">
+            <a href="../../evidence/task-briefs/phase1.md">発注記録 ↗</a>
+            <a href="../../rules/catalog.md">ルールと採用理由 ↗</a>
+            <a href="../../docs/limitations.md">既知の限界 ↗</a>
+            <a href="gate-summary.json">結果 JSON ↗</a>
+            <a href="gate-summary.md">結果 Markdown ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>AI Agent Gate Lab</span><a href="#main">判定に戻る ↑</a></footer>
+  </div>
+</body>
+</html>
