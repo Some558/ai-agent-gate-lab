@@ -15,7 +15,7 @@
       --muted: #51666b;
       --edge: #d8e0df;
       --pale: #e4f7f2;
-      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --mono: Menlo, ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       --dots: radial-gradient(#dce9e7 .85px, transparent 1px) center / 18px 18px;
       font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
       color: var(--navy);
@@ -23,247 +23,229 @@
       font-variant-numeric: tabular-nums;
     }
     * { box-sizing: border-box; }
-    body, h1, h2, h3, p, figure, ol, ul, dl, dd { margin: 0; }
+    body, h1, h2, h3, h4, p, ol, ul, pre { margin: 0; }
     ol, ul { padding: 0; list-style: none; }
     body { width: min(100% - 32px, 1120px); margin: auto; overflow-wrap: anywhere; }
     a { color: #075955; text-underline-offset: .24em; }
     a:hover { color: var(--teal); text-decoration: underline; }
     :focus-visible { outline: 3px solid #1973e5; outline-offset: 3px; }
     :target { scroll-margin-top: 1rem; }
-    h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
-    h1 { font-size: clamp(1.55rem, 2.4vw, 2rem); }
-    h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
-    h3 { font-size: 1.1rem; }
+    h1, h2, h3, h4 { line-height: 1.4; text-wrap: balance; }
+    h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+    h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+    h1 small, h2 small { display: block; font-size: .95rem; color: var(--teal); }
+    h3 { font-size: 1rem; }
+    h4 { font-size: .94rem; }
     code { font-family: var(--mono); }
     svg { display: block; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
     .defs { position: absolute; width: 0; height: 0; }
     .arrow { width: 24px; color: var(--teal); }
-    .row, .mast, .brand, .heading, .tag, .badge, .result, .sources, .links {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
+    .mark { width: 18px; color: var(--navy); }
+    .row, .mast, .brand, .heading, .sources { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .mast, .heading, .sources { justify-content: space-between; }
     .mast { padding: 16px 0; }
     .brand { font: 750 1.04rem/1.2 Arial, sans-serif; letter-spacing: -.035em; }
-    .back, .links a { font-size: .94rem; font-weight: 700; text-decoration: none; }
-    .back:hover, .links a:hover { text-decoration: underline; }
-    .heading { margin-bottom: 16px; }
-    .links { gap: 6px 20px; }
-    .links a { display: flex; align-items: center; gap: 6px; min-height: 38px; }
-    .links svg { width: 32px; color: var(--navy); }
-    .links a::after { content: ""; width: 6px; height: 6px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-    .panel { background: white; border: 1px solid var(--edge); border-radius: 20px; }
-    .tag, .badge { width: fit-content; justify-content: center; gap: 6px; font-weight: 750; }
-    .tag { color: #056659; background: #def6f0; padding: 4px 9px; font: 700 .93rem/1.4 var(--mono); letter-spacing: .04em; border-radius: 6px; }
-    .badge { background: #d6f8e1; color: #086447; border-radius: 30px; padding: 4px 12px; font-size: .92rem; }
+    .back { font-size: .94rem; font-weight: 700; text-decoration: none; }
+    .heading { margin-bottom: 14px; }
+    .panel { background: white; border: 1px solid var(--edge); border-radius: 18px; }
+    .block { margin-top: 44px; }
+    .tag { width: fit-content; color: #056659; background: #def6f0; padding: 3px 9px; font: 700 .88rem/1.4 var(--mono); letter-spacing: .04em; border-radius: 6px; }
+    .badge { display: flex; align-items: center; gap: 6px; font-weight: 750; background: #d6f8e1; color: #086447; border-radius: 30px; padding: 4px 12px; font-size: .9rem; }
     .badge svg { width: 19px; color: var(--navy); }
-    .caption { color: var(--muted); font-size: .92rem; }
-    .letter { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 8px; color: white; background: var(--navy); font: bold 1.1rem Arial, sans-serif; }
-    .block { margin-top: 32px; }
-    .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .caption { color: var(--muted); font-size: .86rem; }
+    .caption .path { display: inline; }
+    .under { margin-top: 10px; }
+    .path { display: block; width: fit-content; font: .8rem/1.4 var(--mono); text-decoration: none; }
+    .path span { color: var(--muted); }
+    .path b { font-weight: 750; }
 
-    /* 教材用比較実験 */
-    .experiment { display: grid; grid-template-columns: 1fr 1.08fr; border-radius: 24px; }
-    .snapshot { padding: 26px clamp(18px, 2.1vw, 32px); background: var(--dots); border-radius: 24px; }
-    .snapshot h2 { margin: 14px 0 8px; font-size: clamp(1.48rem, 2.15vw, 1.94rem); }
-    .snapshot h2 span { display: inline-block; }
-    .snapshot .row { font-size: .94rem; font-weight: 700; }
-    .checks { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 16px; }
-    .checks li { display: flex; align-items: center; justify-content: center; gap: 9px; line-height: 1.35; font-weight: 700; }
-    .checks li + li { border-left: 1px solid var(--edge); }
-    .checks svg { width: clamp(56px, 6vw, 80px); }
-    .checks strong { display: block; font: bold 2rem/1.15 Arial, sans-serif; color: var(--teal); }
-    .checks small { font-size: 1rem; }
-    .diff { display: flex; justify-content: center; align-items: center; gap: 15px; border: 1px solid #f3c6bb; border-radius: 16px; background: #fff3ed; padding: 12px 6px; }
-    .diff > svg { width: 76px; }
-    .diff figcaption { font-size: .88rem; font-weight: 700; }
-    .diff .row { margin-top: 3px; font: 700 clamp(1.2rem, 2vw, 1.64rem) var(--mono); }
-    .diff .arrow, .wrong { color: var(--red); }
-    .diff .wrong { background: #ffded4; padding: 1px 6px; border-radius: 6px; }
-    .compare { background: var(--navy); color: white; border-radius: 0 23px 23px 0; padding: 24px clamp(16px, 2.1vw, 32px); display: grid; align-content: center; }
-    .compare table { width: 100%; border-spacing: 0; table-layout: fixed; }
-    .compare caption { text-align: left; font-size: 1.18rem; font-weight: 750; margin-bottom: 12px; }
-    .compare th, .compare td { padding: 9px 2px; line-height: 1.4; }
-    .compare th:first-child { width: 39%; text-align: left; padding-left: 12px; }
-    .compare thead th { font-size: .86rem; color: #d5e7e9; border-bottom: 1px solid #496168; }
-    .compare thead b { display: block; font-size: .98rem; color: white; }
-    .compare thead th:last-child b { color: var(--mint); }
-    .compare tbody th { font-size: .94rem; }
-    .compare td { text-align: center; color: #ffb7a8; font: 700 1.04rem Arial, sans-serif; }
-    .compare tbody tr:first-child td { color: var(--mint); }
-    .compare td:last-child { position: relative; }
-    .compare td:last-child::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; border: solid #86a8aa; border-width: 3px 3px 0 0; transform: translate(-70%, -50%) rotate(45deg); }
-    .compare .focus > * { padding-block: 14px; background: var(--lime); color: var(--navy); font-weight: 800; }
-    .compare .focus th { border-radius: 12px 0 0 12px; font-size: 1.04rem; }
-    .focus td { font-size: clamp(1.22rem, 1.85vw, 1.55rem); }
-    .focus small { display: block; font: 700 .86rem/1.25 sans-serif; }
-    .compare .focus td:last-child { border-radius: 0 12px 12px 0; }
-    .compare .focus td:last-child::before { border-color: var(--navy); }
-    .focus strong { background: #a52822; color: white; border-radius: 8px; padding: 3px 7px; }
-    .compare .note { display: flex; align-items: center; gap: 8px; border-top: 1px solid #496168; margin-top: 5px; padding-top: 12px; font-size: .86rem; color: #d5e7e9; }
-    .note svg { width: 30px; color: var(--navy); }
+    /* 防ぐこと */
+    .stops { display: flex; align-items: center; gap: 7px; font-size: .88rem; font-weight: 700; color: #8f2a22; }
+    .stops a { margin-left: auto; font: 700 .8rem var(--mono); text-decoration: none; background: var(--pale); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
 
-    /* 初回検出の標本 */
-    .summary { gap: 8px; font-size: .95rem; font-weight: 700; }
-    .summary b { font: 750 1.55rem Arial, sans-serif; }
-    .summary .count { padding: 4px 10px; background: var(--lime); border-radius: 10px; }
-    .screen { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .screen .row { gap: 6px; font-weight: 700; font-size: .93rem; }
-    .screen svg:not(.arrow) { width: 23px; }
-    .screen .caption { margin-right: auto; }
-    .sample { display: flex; flex-direction: column; padding: 18px; }
-    .sample h3 { display: flex; gap: 9px; align-items: center; }
-    .sample figure { display: flex; align-items: center; gap: 12px; justify-content: center; background: var(--dots); margin: 14px 0; padding: 6px 0; }
-    .sample figure > svg { width: 84px; }
-    .sample figcaption { font-size: .91rem; font-weight: 650; }
-    .sample .result { line-height: 1.3; gap: 7px; font-size: .85rem; }
-    .result b { font: 700 1.52rem Arial, sans-serif; }
-    .result .wrong { background: #ffebe5; border-radius: 8px; padding: 2px 6px; }
-    .sample p { font-size: .94rem; margin-bottom: 14px; }
-    .detector { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--edge); }
-    .detector a { font-weight: 700; }
-    .detector code { display: block; margin: 5px 0 14px; font-size: .88rem; }
-    .score { display: flex; align-items: center; gap: 8px; font-size: .86rem; font-weight: 700; }
-    .score b { font: 700 1.33rem Arial, sans-serif; }
-    .meter { height: 10px; border-radius: 3px; flex: 1; background: linear-gradient(to right, var(--teal) calc(100% * var(--passed) / 35), #ff9984 0); }
-    .scores { display: flex; text-align: center; margin-top: 10px; font-size: .83rem; color: var(--muted); }
-    .scores div { flex: 1; }
-    .scores div + div { border-left: 1px solid var(--edge); }
-    .scores div:last-child { flex: 1.4; }
-    .scores dd { font: 700 1.06rem Arial, sans-serif; color: var(--navy); }
-    .baseline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 12px; padding: 10px; background: #d9f2ea; border-radius: 14px; font-size: .95rem; font-weight: 700; }
-    .baseline b { font: bold 1.23rem Arial, sans-serif; }
-    .baseline .badge { background: white; }
+    /* 全体の地図 */
+    .map { padding: 24px 26px 20px; border-radius: 24px; }
+    .key { display: flex; gap: 16px; font-size: .84rem; font-weight: 650; color: var(--muted); }
+    .key span { display: flex; align-items: center; gap: 6px; }
+    .key i { width: 20px; height: 14px; border-radius: 3px; background: #dbfbcd; border-left: 3px solid #4f9d33; }
+    .stations { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.1fr 1fr; gap: 26px; padding: 18px 0 20px; background: var(--dots); }
+    .stations > li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .stations > li > a, .stations > li > div { display: grid; justify-items: center; text-decoration: none; color: inherit; }
+    .stations > li > a:hover h2 { text-decoration: underline; }
+    .stations > li > a > svg, .stations > li > div > svg { width: 84px; }
+    .stations h2 { margin-top: 6px; min-height: 3.1em; font-size: 1.12rem; text-align: center; display: grid; align-content: end; justify-items: center; gap: 2px; }
+    .stations .arrow { position: absolute; width: 28px; left: calc(100% + 13px); top: 42px; transform: translate(-50%, -50%); }
+    .paths { width: 100%; display: grid; gap: 4px; }
+    .paths li { background: #f2f7f6; border: 1px solid var(--edge); border-radius: 7px; padding: 4px 8px; font: 650 .8rem/1.4 var(--mono); text-align: center; }
+    .ai .paths li { background: #effde9; border-color: #b9e3a6; }
+    .stations .stops, .only { width: 100%; justify-content: center; background: #fff1ec; border-radius: 8px; padding: 4px 6px; line-height: 1.4; }
+    .stations .paths + .stops, .only { margin-top: auto; }
+    .only { background: #effde9; color: #2f6b18; font-size: .88rem; font-weight: 700; text-align: center; }
+    .jump { display: flex; align-items: center; gap: 12px; background: var(--navy); color: white; border-radius: 14px; padding: 10px 18px; text-decoration: none; font-size: .96rem; }
+    .jump:hover { color: white; }
+    .jump svg:first-child { width: 38px; color: #ff9984; }
+    .jump b { color: var(--lime); }
+    .jump .arrow { margin-left: auto; color: var(--mint); transform: rotate(90deg); }
 
-    /* APIの入力と期待結果 */
-    .endpoint { font: bold 1.06rem var(--mono); }
-    .endpoint b { background: var(--navy); color: var(--mint); border-radius: 6px; padding: 5px 8px; }
-    .payload { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 14px 18px; margin-bottom: 14px; }
-    .payload dt, .payload dd { font: .94rem/1.55 var(--mono); }
-    .payload dt { color: var(--muted); }
-    .payload dd { font-weight: 700; }
-    .payload .row { margin-right: auto; font-weight: 750; }
-    .payload svg { width: 45px; }
-    .rules { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .rule { padding: 16px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .rule:target { outline: 3px solid var(--teal); outline-offset: 2px; }
-    .rule h3 { display: grid; align-items: center; min-height: 2.7em; margin: 6px 0; font-size: 1.05rem; }
-    .rule > svg { width: 72px; }
-    .request, .state { width: 100%; display: grid; align-content: center; min-height: 3.2em; font-size: .94rem; font-weight: 650; }
-    .request { margin: 8px 0; }
-    .request code { font-weight: bold; }
-    .response { display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; }
-    .response b { background: var(--pale); border-radius: 9px; padding: 3px 10px; color: #056659; font: bold 1.56rem Arial, sans-serif; }
-    .response .refusal { color: #8c4114; background: #ffedcd; }
-    .state { margin: 10px 0; }
-    .why { width: 100%; margin-top: auto; border-top: 1px solid var(--edge); padding-top: 10px; color: var(--muted); font-size: .88rem; text-align: left; }
-    .invalid { margin-top: 12px; gap: 5px 10px; font-size: .93rem; justify-content: center; }
-    .invalid span { background: white; border-radius: 8px; border: 1px solid var(--edge); padding: 2px 8px; }
+    /* ファイルのカード */
+    .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .file, .step { position: relative; display: flex; flex-direction: column; padding: 16px; }
+    .file > header, .step > header { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .file > header > svg, .step > header > svg { width: 50px; }
+    .file > header h3, .step > header h3 { margin-top: 3px; font-size: .98rem; }
+    pre { margin: 0 -16px 12px; padding: 10px 0; background: #f4f8f7; border-block: 1px solid #e3ebe9; font: .78rem/1.65 var(--mono); white-space: pre-wrap; }
+    pre code { display: block; font-size: 0; }
+    pre span { display: block; padding: 0 13px; border-left: 3px solid transparent; font-size: .78rem; }
+    pre .cut { color: #8fa3a5; line-height: 1.1; }
+    pre .hit, pre .ok { background: #dbfbcd; border-color: #4f9d33; }
+    pre .ng { background: #ffe5dd; border-color: var(--red); }
+    .file .stops, .file .aside { margin-top: auto; }
+    .open { color: var(--teal); }
+    .aside { font-size: .84rem; color: var(--muted); }
+    .aside code { font-weight: 700; color: var(--navy); }
+    .aside .path { display: inline; }
+    .job { position: absolute; top: -10px; right: 14px; background: var(--navy); color: var(--mint); border-radius: 6px; padding: 1px 8px; font: 700 .76rem/1.6 var(--mono); }
+    .reads { position: absolute; z-index: 1; left: calc(100% + 8px); top: 41px; transform: translate(-50%, -50%); background: white; border: 1px solid var(--edge); border-radius: 50%; padding: 8px 6px; }
+    .reads .arrow { width: 18px; }
 
-    /* レビュー履歴 */
-    .timeline { padding: 22px; text-align: center; }
-    .timeline li { position: relative; }
-    .timeline li > svg:first-child { width: 64px; margin: auto auto 10px; }
-    .timeline .arrow { position: absolute; width: 12%; left: calc(100% + 7px); top: 30px; transform: translate(-50%, -50%); }
-    .timeline .badge { margin: 10px auto; font: 700 1.28rem Arial, sans-serif; padding: 5px 16px; }
-    .timeline .hold { background: #ffedcd; color: #8c4114; }
-    .timeline p { font-size: .92rem; }
-    .findings { margin-top: 14px; padding: 20px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips li { display: flex; align-items: center; gap: 4px; font: bold .93rem var(--mono); border-radius: 7px; background: var(--pale); padding: 6px 8px; }
-    .chips svg { width: 16px; }
-    .examples { font-size: .94rem; gap: 20px; }
-    .examples b { color: var(--teal); margin-right: 6px; }
-    .sources { margin: 28px 0; border-top: 1px solid var(--edge); padding-top: 20px; font-size: .9rem; }
-    .sources .row { gap: 6px 16px; }
+    /* ルール14件 */
+    .catalog { margin-top: 16px; padding: 18px 20px 20px; }
+    .catalog .heading .row > svg { width: 46px; }
+    .groups { display: grid; gap: 14px; }
+    .group > h3 { display: flex; align-items: baseline; gap: 10px; font-size: .94rem; margin-bottom: 6px; }
+    .group small { font: 700 .78rem var(--mono); color: var(--teal); }
+    .group ul { display: grid; gap: 8px; }
+    .five ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .six ul, .three ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rule { display: flex; gap: 10px; padding: 10px; border-radius: 12px; background: #f4f9f8; }
+    .rule:target { outline: 3px solid var(--teal); }
+    .rule > svg { width: 42px; height: 42px; }
+    .five .rule { display: block; }
+    .five .rule > svg { float: right; }
+    .rule code { font-weight: 700; font-size: .84rem; color: #056659; }
+    .rule .http { margin-left: 7px; background: white; border: 1px solid var(--edge); border-radius: 5px; padding: 0 5px; font: 700 .8rem Arial, sans-serif; }
+    .rule p { text-wrap: balance; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+
+    /* gate.yml */
+    .spine { background: var(--navy); color: white; border-radius: 20px; padding: 20px 24px; }
+    .spine header { display: flex; align-items: center; gap: 12px; }
+    .spine header > svg { width: 54px; color: var(--navy); background: white; border-radius: 12px; padding: 4px; }
+    .spine .path, .spine .path span, .finish .path, .finish .path span { color: var(--mint); }
+    .jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin: 18px 0; align-items: center; }
+    .jobs > li { position: relative; display: grid; gap: 8px; }
+    .jobs > li + li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 10px; height: 10px; border: solid var(--mint); border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .jobnode { display: flex; align-items: center; gap: 10px; background: white; color: var(--navy); border-radius: 12px; padding: 8px 10px; }
+    .jobnode svg { width: 36px; }
+    .jobnode code { display: block; font-size: .83rem; font-weight: 750; line-height: 1.35; }
+    .jobnode small { display: block; font-size: .78rem; line-height: 1.4; color: var(--muted); }
+    .base { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 20px; border-top: 1px solid #496168; padding-top: 16px; }
+    .base p { display: flex; align-items: center; gap: 12px; font-size: .88rem; color: #d5e7e9; }
+    .base p svg { width: 42px; color: var(--navy); background: white; border-radius: 10px; padding: 4px; }
+    .base b { display: block; color: white; font-size: .98rem; }
+    .base pre { margin: 0; border: 0; border-radius: 10px; color: var(--navy); overflow: hidden; }
+    .hang { margin-top: 26px; row-gap: 26px; }
+
+    /* 検収の経過 */
+    .history { margin-top: 16px; padding: 16px 20px; display: grid; gap: 12px; }
+    .turns, .turns li, .resolved, .chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .88rem; }
+    .turns b { border-radius: 20px; padding: 2px 11px; font: 700 1rem Arial, sans-serif; }
+    .hold { background: #ffedcd; color: #8c4114; }
+    .pass { background: #d6f8e1; color: #086447; }
+    .chips { gap: 4px; }
+    .chips li { font: 700 .8rem var(--mono); background: var(--pale); border-radius: 6px; padding: 3px 6px; }
+    .chips .rest { background: #ffedcd; color: #8c4114; }
+    .chips sup { line-height: 0; }
+
+    /* 誤実装Bの追跡 */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 32px; }
+    .step { padding-top: 20px; }
+    .step .no { position: absolute; top: -13px; left: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: white; font: 700 .95rem Arial, sans-serif; }
+    .step > .arrow { position: absolute; z-index: 1; width: 30px; left: calc(100% + 17px); top: 50%; transform: translate(-50%, -50%); }
+    .step:nth-child(3) > .arrow { display: none; }
+    .wire { position: absolute; right: 50%; top: 100%; width: calc(200% + 64px); height: 44px; color: var(--teal); }
+    .wire path { vector-effect: non-scaling-stroke; }
+    .tip { position: absolute; right: calc(250% + 64px); top: calc(100% + 29px); width: 11px; height: 11px; border: solid var(--teal); border-width: 0 4px 4px 0; transform: translateX(50%) rotate(45deg); }
+    .step pre { margin-bottom: 0; }
+    .fail { border-color: #efb3a5; box-shadow: inset 0 4px #ff9984; }
+    .fail .no { background: var(--red); }
+    .tick { position: relative; }
+    .tick::after { content: "通過"; position: absolute; right: 13px; top: 0; font: 700 .76rem/1.7 sans-serif; color: #2f6b18; }
+    .passes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 12px; font-size: .86rem; font-weight: 650; }
+    .passes li { display: flex; align-items: center; gap: 6px; }
+    .verdict { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; font-size: .9rem; font-weight: 700; color: #8f2a22; }
+    .verdict b { margin-left: auto; background: #a52822; color: white; border-radius: 8px; padding: 2px 10px; font: 700 1.05rem Arial, sans-serif; }
+    .leak { color: #8c4114; }
+    .leak > svg { width: 24px; }
+    .leak b { background: #ffda96; color: var(--navy); }
+    .swap { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 0 16px; text-align: center; font-size: .8rem; font-weight: 650; }
+    .swap b { display: block; margin-top: 3px; padding: 2px 8px; border-radius: 7px; background: var(--pale); font: 700 1.25rem var(--mono); }
+    .swap .bad b { background: #ffded4; color: var(--red); }
+    .swap .arrow { color: var(--red); margin-top: 20px; }
+    .finish { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding: 14px 24px; background: var(--navy); color: white; border-radius: 18px; }
+    .finish > svg { width: 58px; }
+    .finish > div { margin-right: auto; }
+    .finish strong { font-size: 1.25rem; }
+    .finish p { font-size: .84rem; text-align: center; color: #d5e7e9; }
+    .finish p b { display: block; color: var(--lime); font: 700 1.6rem/1.2 Arial, sans-serif; }
+    .sub { margin: 30px 0 12px; font-size: 1.15rem; }
+    .compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+    .compare > .arrow { width: 34px; }
+    .compare .file { height: 100%; }
+    .others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .others li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: .9rem; }
+    .others li > svg { width: 50px; }
+    .others li > code { margin-left: auto; font-weight: 700; color: #056659; white-space: nowrap; }
+    .others .path span { display: none; }
+    .good div > span { display: block; font-size: .86rem; }
+    .others .good { background: #d9f2ea; }
+    .sources { margin: 32px 0; border-top: 1px solid var(--edge); padding-top: 18px; }
 
     @media (max-width: 1020px) {
-      .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .sample { padding: 14px; }
-      .sample figure { gap: 6px; }
-      .sample figure > svg { width: 65px; }
-      .sample .result { gap: 4px; }
-      .sample h3 { font-size: 1rem; }
-      .compare th:first-child { width: 35%; }
-      .compare .focus th { font-size: .98rem; }
-      .compare { padding: 18px 12px; }
-      .payload .row { width: 100%; }
+      .stations { gap: 18px; }
+      .stations .arrow { width: 20px; left: calc(100% + 9px); }
+      .map { padding: 20px 16px; }
+      .five ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .jobnode { padding: 8px; gap: 7px; }
+      .jobnode svg { width: 28px; }
     }
-    @media (max-width: 850px) {
-      body { width: min(100% - 28px, 670px); }
-      .experiment, .thirds { grid-template-columns: 1fr; }
-      .compare { border-radius: 0 0 23px 23px; padding: 20px; }
-      .snapshot { padding: 20px; }
-      .checks { margin: 16px 0; }
-      .checks svg { width: 64px; }
-      .sample { padding: 18px; }
-      .sample figure > svg { width: 80px; }
-      .sample figure { gap: 16px; }
-      .sample h3 { font-size: 1.12rem; }
-      .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline { text-align: left; gap: 34px; }
-      .timeline li { padding-left: 84px; }
-      .timeline li > svg:first-child { position: absolute; left: 0; top: 0; }
-      .timeline .arrow { left: 32px; top: calc(100% + 17px); width: 24px; transform: translate(-50%, -50%) rotate(90deg); }
-      .timeline .badge { margin: 7px 0; font-size: 1.08rem; }
-      .examples { gap: 10px; }
+    @media (max-width: 900px) {
+      .files, .steps, .compare, .others { grid-template-columns: 1fr; }
+      .files, .hang { row-gap: 24px; }
+      .stations { grid-template-columns: 1fr; gap: 34px; }
+      .stations > li { display: grid; grid-template-columns: 76px 1fr; gap: 6px 14px; }
+      .stations > li > a, .stations > li > div { grid-column: 1 / -1; grid-template-columns: 76px 1fr; justify-items: start; align-items: center; gap: 14px; }
+      .stations > li > a > svg, .stations > li > div > svg { width: 64px; margin: auto; }
+      .stations h2 { min-height: 0; margin: 0; justify-items: start; text-align: left; }
+      .stations > li > :not(a, div, .arrow) { grid-column: 2; }
+      .stations .stops { justify-content: flex-start; }
+      .stations .arrow { left: 38px; top: calc(100% + 17px); transform: translate(-50%, -50%) rotate(90deg); }
+      .reads { left: 50%; top: calc(100% + 12px); transform: translate(-50%, -50%) rotate(90deg); }
+      .wire, .tip { display: none; }
+      .step > .arrow, .step:nth-child(3) > .arrow { display: block; left: 50%; top: calc(100% + 20px); transform: translate(-50%, -50%) rotate(90deg); }
+      .compare > .arrow { margin: auto; transform: rotate(90deg); }
+      .jobs { grid-template-columns: 1fr; gap: 26px; }
+      .jobs > li + li::before { left: 50%; top: -18px; transform: translateX(-50%) rotate(135deg); }
+      .base { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .five ul, .six ul, .three ul { grid-template-columns: 1fr; }
+      .five .rule { display: flex; }
     }
     @media (max-width: 560px) {
-      .brand { font-size: .92rem; gap: 6px; }
-      .brand svg { width: 27px; }
-      .back { font-size: .85rem; }
       .mast { padding: 10px 0; }
-      .heading { gap: 8px; margin-bottom: 12px; }
-      .links { justify-content: space-between; gap: 4px; width: 100%; }
-      .links a { gap: 4px; font-size: .87rem; }
-      .links svg { width: 24px; }
-      .snapshot, .compare { padding: 16px 12px; }
-      .snapshot h2 { font-size: 1.38rem; margin: 12px 0 6px; }
-      .checks li { gap: 6px; font-size: .86rem; }
-      .checks svg { width: 50px; }
-      .checks strong { font-size: 1.6rem; }
-      .diff { gap: 10px; }
-      .diff > svg { width: 54px; }
-      .diff .row { gap: 6px; }
-      .compare thead th { font-size: .8rem; }
-      .compare th:first-child { padding-left: 7px; }
-      .compare tbody th, .compare .focus th { font-size: .87rem; }
-      .compare td { font-size: .92rem; }
-      .compare .focus td { font-size: 1.08rem; }
-      .focus strong { padding: 4px; }
-      .compare td:last-child::before { width: 5px; height: 5px; }
-      .compare .note { font-size: .82rem; }
-      .screen { gap: 7px; }
-      .screen .row { font-size: .85rem; gap: 4px; }
-      .screen .arrow { width: 18px; }
-      .block { margin-top: 24px; }
-      .rules { grid-template-columns: 1fr; }
-      .rule { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 16px; text-align: left; }
-      .rule h3 { min-height: 0; }
-      .rule > svg { grid-row: 2 / 5; width: 68px; }
-      .request, .state { min-height: 0; display: block; }
-      .rule br { display: none; }
-      .request code, .request span { margin-right: 5px; }
-      .why { grid-column: 1 / -1; }
-      .payload { gap: 8px 16px; }
-      .timeline { padding: 16px; }
-      .timeline li { padding-left: 68px; }
-      .timeline li > svg:first-child { width: 52px; }
-      .timeline .arrow { left: 26px; }
-      .findings { padding: 16px; }
-    }
-    @media (max-width: 370px) {
-      .links svg { display: none; }
-      .compare { padding-inline: 7px; }
-      .compare .focus td { font-size: .98rem; }
-      .diff > svg { width: 44px; }
-      .screen .row, .screen .caption { font-size: .8rem; }
-      .sample figure { gap: 8px; }
-      .rule > svg { width: 54px; }
+      .brand { font-size: .92rem; gap: 6px; }
+      .back { font-size: .85rem; }
+      .block { margin-top: 34px; }
+      .spine, .catalog { padding: 16px; }
+      .finish { flex-wrap: wrap; padding: 16px; gap: 12px; }
+      .finish > div { width: calc(100% - 74px); }
+      .finish p { flex: 1; }
+      .jump { padding: 10px 12px; gap: 8px; font-size: .9rem; }
     }
     @media print {
       :root { print-color-adjust: exact; background: white; }
-      .mast, .links { display: none; }
-      .panel, .heading, .timeline li { break-inside: avoid; }
+      .mast { display: none; }
+      .panel, .spine, .finish { break-inside: avoid; }
     }
   </style>
 </head>
@@ -335,6 +317,98 @@
         <circle cx="62" cy="62" r="25" fill="white"/>
         <use href="#ov-bug" transform="translate(62 62)"/>
       </g>
+      <g id="bug"><use href="#ov-bug" transform="translate(50 50) scale(2.3)"/></g>
+      <g id="robot">
+        <path d="M50 14v12"/><circle cx="50" cy="11" r="6" fill="var(--mint)"/>
+        <rect x="6" y="40" width="88" height="21" rx="6" fill="var(--mint)"/>
+        <rect x="14" y="24" width="72" height="52" rx="15" fill="white"/>
+        <rect x="24" y="35" width="52" height="27" rx="11" fill="var(--navy)"/>
+        <path d="M40 45v7m20-7v7" stroke="var(--mint)" stroke-width="6"/>
+        <rect x="28" y="69" width="44" height="23" rx="6" fill="var(--mint)"/>
+      </g>
+      <g id="book">
+        <path d="M14 16q18-8 36 4 18-12 36-4v62q-18-8-36 4-18-12-36-4z" fill="var(--mint)"/>
+        <path d="M50 20v62"/>
+        <path d="M24 34q8-2 16 2M24 49q8-2 16 2M24 64q8-2 16 2M60 36q8-4 16-2M60 51q8-4 16-2M60 66q8-4 16-2" stroke-width="3.5"/>
+      </g>
+      <g id="lock">
+        <path d="M30 44V30a20 20 0 0 1 40 0v14"/>
+        <rect x="18" y="44" width="64" height="44" rx="9" fill="var(--mint)"/>
+        <circle cx="50" cy="62" r="6" fill="white"/><path d="M50 68v9"/>
+      </g>
+      <g id="magnify">
+        <use href="#paper" transform="translate(-10 0) scale(.9)"/>
+        <path d="m78 78 13 13" stroke-width="10"/>
+        <circle cx="64" cy="62" r="21" fill="white"/>
+        <path d="m55 62 7 7 12-14" stroke="var(--teal)" stroke-width="5"/>
+      </g>
+      <g id="flask">
+        <path d="M38 10h24M42 10v28L18 78q-5 12 8 12h48q13 0 8-12L58 38V10" fill="white"/>
+        <path d="M29 60h42l11 18q5 12-8 12H26q-13 0-8-12z" fill="var(--mint)"/>
+        <path d="M44 74h1m12 5h1m-4-11h1" stroke-width="6"/>
+      </g>
+      <g id="http">
+        <rect x="6" y="13" width="82" height="64" rx="9" fill="#e0faf4"/>
+        <path d="M6 31h82M16 22h1m8 0h1"/>
+        <path d="M62 54H29m10-10L29 54l10 10" stroke="var(--teal)" stroke-width="5"/>
+        <use href="#ov-check" transform="translate(76 74) scale(1.2)"/>
+      </g>
+      <g id="ledger">
+        <rect x="16" y="10" width="68" height="80" rx="8" fill="white"/>
+        <path d="M16 18q0-8 8-8h52q8 0 8 8v10H16z" fill="var(--mint)"/>
+        <path d="M16 28h68M16 49h68M16 70h68M38 28v62"/>
+        <path d="M24 39h5m-5 21h5m-5 21h5" stroke="var(--teal)" stroke-width="5"/>
+        <path d="M48 39h25M48 60h25M48 81h16" stroke-width="3"/>
+      </g>
+      <g id="report">
+        <use href="#paper" transform="translate(-4 0)"/>
+        <path d="M30 68V54m12 14V44m12 24V58" stroke="var(--teal)" stroke-width="7"/>
+        <use href="#ov-check" transform="translate(74 74) scale(1.2)"/>
+      </g>
+      <g id="sealed">
+        <use href="#paper" transform="translate(-6 0) scale(.95)"/>
+        <rect x="46" y="58" width="44" height="32" rx="7" fill="#ffda96"/>
+        <path d="M55 58v-7a13 13 0 0 1 26 0v7M68 71v7"/>
+      </g>
+      <g id="proof">
+        <use href="#paper"/>
+        <circle cx="70" cy="66" r="18" fill="var(--lime)"/>
+        <path d="m60 82-3 13 13-6 13 6-3-13" fill="white"/>
+        <path d="m62 66 6 6 11-12"/>
+      </g>
+      <g id="r-new">
+        <use href="#paper"/><circle cx="74" cy="73" r="19" fill="var(--lime)"/><path d="M65 73h18m-9-9v18"/>
+      </g>
+      <g id="r-replay">
+        <use href="#paper" transform="translate(16 14) scale(.74)"/>
+        <path d="M87 34a40 40 0 0 0-74 0m-2-17 2 17 17-4M13 66a40 40 0 0 0 74 0m-17 4 17-4 2 17" stroke="var(--teal)" stroke-width="6"/>
+      </g>
+      <g id="r-guard">
+        <use href="#db" transform="translate(-5 -1) scale(.92)"/>
+        <path d="M70 43q10 7 22 8v12q0 19-22 30-22-11-22-30V51q12-1 22-8Z" fill="var(--lime)"/>
+        <path d="m60 67 7 7 13-15"/>
+      </g>
+      <g id="r-two">
+        <use href="#paper" transform="translate(-8 0) scale(.8)"/>
+        <use href="#paper" transform="translate(27 20) scale(.8)"/>
+        <use href="#ov-check" transform="translate(77 75)"/>
+      </g>
+      <g id="r-bad">
+        <use href="#paper"/>
+        <rect x="26" y="38" width="40" height="16" rx="4" fill="white" stroke="var(--red)" stroke-dasharray="5 6"/>
+        <use href="#stop" transform="translate(74 73)"/>
+      </g>
+      <g id="r-copies">
+        <use href="#paper" transform="translate(-5 0) scale(.83)"/>
+        <use href="#paper" transform="translate(18 15) scale(.84)"/>
+        <circle cx="77" cy="74" r="18" fill="#ff9984"/><path d="M69 74h16m-8-8v16"/>
+      </g>
+      <g id="r-deny">
+        <use href="#paper" transform="translate(-8 14) scale(.8)"/>
+        <path d="M42 51h44M75 40l11 11-11 11" stroke-width="6" stroke="var(--teal)"/>
+        <path d="M88 15v72" stroke-width="7"/>
+        <use href="#stop" transform="translate(73 73) scale(1.1)"/>
+      </g>
     </defs>
   </svg>
   <header class="mast">
@@ -349,314 +423,317 @@
     <a class="back" href="../latest/index.html">← 検収フローへ戻る</a>
   </header>
   <main>
-    <div class="heading">
-      <h1>ゲートの深掘り</h1>
-      <nav class="links" aria-label="ページ内の移動">
-        <a href="#samples"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#trap"/></svg>誤実装の標本</a>
-        <a href="#criteria"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clipboard"/></svg>受け入れ条件</a>
-        <a href="#reviews"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg>独立レビュー</a>
-      </nav>
-    </div>
-
-    <section class="experiment panel" aria-labelledby="experiment-title">
-      <div class="snapshot">
-        <div class="row"><span class="tag">GATE 1</span> 標本 B <a href="#r03">R-03</a></div>
-        <h2 id="experiment-title"><span>応答も件数も正しい。</span><span>それでも、DBは上書きされた。</span></h2>
-        <p class="caption">同じ依頼番号で、修正対象だけを変更して送信</p>
-        <ul class="checks">
-          <li>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <rect x="6" y="13" width="82" height="64" rx="9" fill="#e0faf4"/>
-              <path d="M6 31h82M16 22h1m8 0h1"/>
-              <path d="M62 54H29m10-10L29 54l10 10" stroke="var(--teal)" stroke-width="5"/>
-              <use href="#ov-check" transform="translate(76 74) scale(1.2)"/>
-            </svg>
-            <div>HTTP 応答<strong>409</strong></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#db"/>
-              <use href="#ov-check" transform="translate(74 74) scale(1.2)"/>
-            </svg>
-            <div>DB 件数<strong>1<small> 件のまま</small></strong></div>
-          </li>
-        </ul>
-        <figure class="diff">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diff-db"/></svg>
-          <figcaption>
-            DBを読み直して比較した <code>targetCommit</code>
-            <div class="row">abc123 <svg class="arrow" viewBox="0 0 40 24" role="img" aria-label="から"><use href="#ov-arrow"/></svg> <span class="wrong">def456</span></div>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="compare">
-        <table>
-          <caption>教材用比較実験　検査をどう変えたか</caption>
-          <thead>
-            <tr>
-              <th scope="col">検体</th>
-              <th scope="col"><b>改善前</b>応答＋件数</th>
-              <th scope="col"><b>改善後</b>＋保存内容の<wbr>比較</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">正常実装</th><td>PASS</td><td>PASS</td></tr>
-            <tr><th scope="row">A　二重登録</th><td>REJECT</td><td>REJECT</td></tr>
-            <tr class="focus">
-              <th scope="row">B　既存内容の<wbr>上書き</th>
-              <td>PASS<small>（素通り）</small></td>
-              <td><strong>REJECT</strong></td>
-            </tr>
-            <tr><th scope="row">C　過剰拒否</th><td>REJECT</td><td>REJECT</td></tr>
-          </tbody>
-        </table>
-        <p class="note">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg>
-          <span>保存内容のスナップショット比較を追加。<br>独立レビュー（Neon）で「条件つきで妥当」。条件5点を反映して実施。</span>
-        </p>
-      </div>
-    </section>
-
-    <section class="block" id="samples" aria-labelledby="samples-title">
+    <section class="map panel" aria-labelledby="map-title">
       <div class="heading">
-        <div class="row"><span class="tag">GATE 1</span><h2 id="samples-title">正式ゲートで検出した誤実装</h2></div>
-        <div class="row summary">初回検出 <b class="count">3/3</b> 見逃し <b>0</b></div>
+        <h1 id="map-title"><small>ゲートの深掘り</small>どのファイルが、何を防いでいるか</h1>
+        <p class="key"><span><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg>防ぐこと</span><span><i></i>効いている行</span></p>
       </div>
-      <div class="screen">
-        <p class="caption">テストも台帳も見せずに出題し、採点前に検体を固定。</p>
-        <span class="row"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>全てビルド・整形・機械チェックを通過</span>
-        <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
-        <span class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#trap"/></svg>テストだけで検出</span>
-      </div>
-      <div class="thirds">
-        <article class="sample panel">
-          <h3><span class="letter">A</span>二重登録</h3>
-          <figure>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#paper" transform="translate(-5 0) scale(.83)"/>
-              <use href="#paper" transform="translate(18 15) scale(.84)"/>
-              <circle cx="77" cy="74" r="18" fill="#ff9984"/>
-              <path d="M69 74h16m-8-8v16"/>
-            </svg>
-            <figcaption>同一依頼を再送
-              <div class="result">期待 <b>200</b> 実測 <b class="wrong">201</b></div>
-            </figcaption>
-          </figure>
-          <p>2件目に <code>Id=2</code> を採番。DBの一意制約がなく、直接の重複挿入でも例外が起きなかった。</p>
-          <div class="detector">
-            <a href="#r02">R-02　同一依頼の再送</a>
-            <code>失敗　R02-01〜R02-03</code>
-          </div>
-          <div class="score">合格 <b>30/35</b><span class="meter" style="--passed:30"></span></div>
-          <dl class="scores">
-            <div><dt>単体</dt><dd>3/5</dd></div>
-            <div><dt>結合</dt><dd>26/28</dd></div>
-            <div><dt>DB</dt><dd>1/2</dd></div>
-            <div><dt>必須ケース</dt><dd>26/29</dd></div>
-          </dl>
-        </article>
-        <article class="sample panel">
-          <h3><span class="letter">B</span>既存内容の上書き</h3>
-          <figure>
-            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diff-db"/></svg>
-            <figcaption>409・1件のまま
-              <div class="result"><code>abc123</code> → <code class="wrong">def456</code></div>
-            </figcaption>
-          </figure>
-          <p>応答と件数だけでは上書きを見逃す。DBから保存内容を読み直し、競合の前後を比較して初めて検出。</p>
-          <div class="detector">
-            <a href="#r03">R-03　競合時の既存データ保護</a>
-            <code>失敗　R03-01〜R03-04・DB-01</code>
-          </div>
-          <div class="score">合格 <b>29/35</b><span class="meter" style="--passed:29"></span></div>
-          <dl class="scores">
-            <div><dt>単体</dt><dd>4/5</dd></div>
-            <div><dt>結合</dt><dd>24/28</dd></div>
-            <div><dt>DB</dt><dd>1/2</dd></div>
-            <div><dt>必須ケース</dt><dd>25/29</dd></div>
-          </dl>
-        </article>
-        <article class="sample panel">
-          <h3><span class="letter">C</span>正当な別依頼の過剰拒否</h3>
-          <figure>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#paper" transform="translate(-8 14) scale(.8)"/>
-              <path d="M42 51h44M75 40l11 11-11 11" stroke-width="6" stroke="var(--teal)"/>
-              <path d="M88 15v72" stroke-width="7"/>
-              <use href="#stop" transform="translate(73 73) scale(1.1)"/>
-            </svg>
-            <figcaption>別番号で同じ内容を送信
-              <div class="result">期待 <b>201</b> 実測 <b class="wrong">409</b></div>
-            </figcaption>
-          </figure>
-          <p>内容が同じという理由で、別の依頼番号の2件目を拒否。<code>DB-01</code> の失敗も同じ原因。</p>
-          <div class="detector">
-            <a href="#r04">R-04　正当な別依頼</a>
-            <code>失敗　R04-01・DB-01</code>
-          </div>
-          <div class="score">合格 <b>33/35</b><span class="meter" style="--passed:33"></span></div>
-          <dl class="scores">
-            <div><dt>単体</dt><dd>5/5</dd></div>
-            <div><dt>結合</dt><dd>27/28</dd></div>
-            <div><dt>DB</dt><dd>1/2</dd></div>
-            <div><dt>必須ケース</dt><dd>28/29</dd></div>
-          </dl>
-        </article>
-      </div>
-      <div class="baseline">
-        <span class="badge"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>正常実装　PASS</span>
-        <span>テスト <b>35/35</b></span>
-        <span>必須ケース <b>29/29</b></span>
-      </div>
-    </section>
-
-    <section class="block" id="criteria" aria-labelledby="criteria-title">
-      <div class="heading">
-        <div class="row"><span class="tag">GATE 1</span><h2 id="criteria-title">受け入れ条件</h2></div>
-        <div class="row"><strong>AIへの修正依頼を登録するAPI</strong><code class="endpoint"><b>POST</b> /fix-requests</code></div>
-      </div>
-      <dl class="payload panel">
-        <div>
-          <dt class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#paper"/></svg>リクエスト例</dt>
-          <dd>R-01</dd>
-        </div>
-        <div><dt>requestId</dt><dd>FIX-001</dd></div>
-        <div><dt>targetCommit</dt><dd>abc123</dd></div>
-        <div><dt>ruleId</dt><dd>R-03</dd></div>
-        <div><dt>instruction</dt><dd>既存データを変更しないこと</dd></div>
-      </dl>
-      <div class="rules">
-        <article class="rule panel" id="r01">
-          <span class="tag">R-01</span><h3>新規登録</h3>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#paper"/>
-            <circle cx="74" cy="73" r="19" fill="var(--lime)"/>
-            <path d="M65 73h18m-9-9v18"/>
-          </svg>
-          <p class="request"><span>新しい依頼番号</span> <code>FIX-001</code></p>
-          <div class="response">応答 <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b>201</b></div>
-          <p class="state">DBに指定内容を<br>1件保存</p>
-          <p class="why">正常な修正依頼を確実に登録するため。</p>
-        </article>
-        <article class="rule panel" id="r02">
-          <span class="tag">R-02</span><h3>同一依頼の再送</h3>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#paper" transform="translate(16 14) scale(.74)"/>
-            <path d="M87 34a40 40 0 0 0-74 0m-2-17 2 17 17-4M13 66a40 40 0 0 0 74 0m-17 4 17-4 2 17" stroke="var(--teal)" stroke-width="6"/>
-          </svg>
-          <p class="request"><span>同じ番号</span><span>同じ内容を再送</span></p>
-          <div class="response">応答 <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b>200</b></div>
-          <p class="state">DBは1件のまま<br>既存のIDと内容を維持</p>
-          <p class="why">通信失敗後の再送で、作業の二重登録を防ぐため。</p>
-        </article>
-        <article class="rule panel" id="r03">
-          <span class="tag">R-03</span><h3>競合時の既存データ保護</h3>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#db" transform="translate(-5 -1) scale(.92)"/>
-            <path d="M70 43q10 7 22 8v12q0 19-22 30-22-11-22-30V51q12-1 22-8Z" fill="var(--lime)"/>
-            <path d="m60 67 7 7 13-15"/>
-          </svg>
-          <p class="request"><span>同じ番号</span><span>異なる内容</span></p>
-          <div class="response">応答 <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b class="refusal">409</b></div>
-          <p class="state">DBの既存データは<br>全保存項目が不変</p>
-          <p class="why">過去の修正依頼が別の内容に書き換わるのを防ぐため。</p>
-        </article>
-        <article class="rule panel" id="r04">
-          <span class="tag">R-04</span><h3>正当な別依頼</h3>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#paper" transform="translate(-8 0) scale(.8)"/>
-            <use href="#paper" transform="translate(27 20) scale(.8)"/>
-            <use href="#ov-check" transform="translate(77 75)"/>
-          </svg>
-          <p class="request"><span>別番号・同じ内容</span> <code>FIX-002</code></p>
-          <div class="response">応答 <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b>201</b></div>
-          <p class="state">DBに別のIDで<br>2件目を保存</p>
-          <p class="why">正当な別依頼まで重複扱いするのを防ぐため。</p>
-        </article>
-        <article class="rule panel" id="r05">
-          <span class="tag">R-05</span><h3>入力不備</h3>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#paper"/>
-            <rect x="26" y="38" width="40" height="16" rx="4" fill="white" stroke="var(--red)" stroke-dasharray="5 6"/>
-            <use href="#stop" transform="translate(74 73)"/>
-          </svg>
-          <p class="request"><span>必須項目が不正</span><span>20ケース</span></p>
-          <div class="response">応答 <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b class="refusal">400</b></div>
-          <p class="state">DBの既存データも<br>登録件数も不変</p>
-          <p class="why">実行できない不完全な修正依頼の登録を防ぐため。</p>
-        </article>
-      </div>
-      <div class="row invalid">
-        <b>R-05　4項目 × 5種類 ＝ 20ケース</b>
-        <span>欠落</span><span><code>null</code></span><span>空文字</span><span>空白のみ</span><span>文字列以外</span>
-      </div>
-    </section>
-
-    <section class="block" id="reviews" aria-labelledby="reviews-title">
-      <div class="heading">
-        <div class="row"><span class="tag">GATE 2</span><h2 id="reviews-title">独立レビュー</h2></div>
-        <span class="badge">R-01〜R-05　全て pass</span>
-      </div>
-      <ol class="timeline thirds panel">
+      <ol class="stations">
         <li>
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg>
-          <h3>初回レビュー</h3>
-          <strong class="badge hold">hold</strong>
-          <p>指摘6件　<code>F-01〜F-06</code></p>
+          <a href="#plan"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clipboard"/></svg><h2>先に決める</h2></a>
+          <ul class="paths"><li>evidence/<wbr>task-briefs/</li><li>agents/</li><li>rules/</li></ul>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>合格条件の後づけ</span></p>
+          <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="ai">
+          <div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#robot"/></svg><h2>AIが実装</h2></div>
+          <ul class="paths"><li>src/<wbr>FixRequestApi/</li><li>tests/<wbr>UnitTests/</li></ul>
+          <p class="only">書けるのはここだけ</p>
+          <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="main">
+          <a href="#gate1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><h2><span class="tag">GATE 1</span>機械で止める</h2></a>
+          <ul class="paths"><li>.github/<wbr>workflows/<wbr>gate.yml</li><li>tools/</li><li>acceptance/</li></ul>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>採点基準の書き換え</span></p>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>テスト減らし</span></p>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>保存データの破壊</span></p>
           <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
         </li>
         <li>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#clipboard" transform="translate(-4 0) scale(.95)"/>
-            <circle cx="71" cy="68" r="21" fill="#ffda96"/>
-            <path d="M71 56v14m0 8v1" stroke-width="6"/>
-          </svg>
-          <h3>是正して再レビュー</h3>
-          <strong class="badge hold">hold 維持</strong>
-          <p>新規指摘　<code>F-07〜F-09</code><br>一次証跡で実験の技術的な妥当性を確認</p>
+          <a href="#gate23"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg><h2><span class="tag">GATE 2</span>別のAIが疑う</h2></a>
+          <ul class="paths"><li>evidence/<wbr>independent-reviews/</li></ul>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>実装側の思い込み</span></p>
           <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
         </li>
         <li>
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shield"/></svg>
-          <h3>是正後の最終確認</h3>
-          <strong class="badge">pass</strong>
-          <p>GitHub Actions で<br>Gate 1 の正式PASSを取得</p>
+          <a href="#gate23"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#person"/></svg><h2><span class="tag">GATE 3</span>本人が決める</h2></a>
+          <ul class="paths"><li>evidence/<wbr>decisions/</li></ul>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>責任のあいまいさ</span></p>
         </li>
       </ol>
-      <div class="findings panel">
-        <div class="heading">
-          <h3>指摘は全て解消</h3>
-          <ul class="chips" aria-label="解消済みの指摘">
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-01</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-02</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-03</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-04</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-05</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-06</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-07</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-08</li>
-            <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>F-09</li>
-          </ul>
-        </div>
-        <ul class="thirds examples">
-          <li><b>F-01</b> Gate 1 の正式PASSが未取得。GitHub Actions で全ジョブの成功を確認。</li>
-          <li><b>F-05</b> 標本Bを選んだ理由を訂正。応答と件数だけでは上書きを見逃す点を明記。</li>
-          <li><b>F-09</b> 公開前に、証跡に含まれるローカルの絶対パスをマスキング。</li>
-        </ul>
+      <a class="jump" href="#story"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bug"/></svg><span>実話　409を返しながらDBを上書きした誤実装は、<b>どのファイルの、どの行で落ちたか</b></span><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg></a>
+    </section>
+
+    <section class="block" id="plan" aria-labelledby="plan-title">
+      <div class="heading"><h2 id="plan-title">実装の前に、合格条件をファイルで固定する</h2></div>
+      <div class="files">
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clipboard"/></svg><div><a class="path" href="../../evidence/task-briefs/phase1.md"><span>evidence/<wbr>task-briefs/<wbr></span><b>phase1.md</b></a><h3>発注書。実装より先に書く</h3></div></header>
+          <pre data-src="evidence/task-briefs/phase1.md"><code><span>- 目的　通信失敗後の再送で作業が増えたり、…</span>
+<span>- 対象範囲　`POST /fix-requests` 1本、…</span>
+<span class="hit">- 受け入れ条件　[R-01〜R-05]</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>合格条件の後づけ</span><a href="#g1-01">G1-01</a></p>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#robot"/></svg><div><a class="path" href="../../agents/implementer.md"><span>agents/<wbr></span><b>implementer.md</b></a><h3>AIへの指示書。触ってよい場所を明記</h3></div></header>
+          <pre data-src="agents/implementer.md"><code><span class="hit">…編集できるのは `src/FixRequestApi/**/*.cs` と `tests/UnitTests/**/*.cs` だけ。…</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>採点基準の書き換え</span><a href="#g1-02">G1-02</a></p>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#book"/></svg><div><a class="path" href="../../rules/catalog.json"><span>rules/<wbr></span><b>catalog.json</b></a><h3>ルール台帳。1件ずつ「なぜ」を持つ</h3></div></header>
+          <pre data-src="rules/catalog.json"><code><span>"id": "G1-02",</span>
+<span>"name": "変更範囲の制限",</span>
+<span class="cut">⋯</span>
+<span class="hit">"why": "自分で採点基準を書き換えて合格することを防ぐため",</span>
+<span class="cut">⋯</span>
+<span>"tools/check_scope.py"</span></code></pre>
+          <p class="stops open"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v30M8 23l12 12 12-12" stroke="var(--teal)" stroke-width="5"/></svg><span>中身の14件を、下に全て展開</span></p>
+        </article>
       </div>
+      <div class="catalog panel" id="catalog">
+        <div class="heading">
+          <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#book"/></svg><div><a class="path" href="../../rules/catalog.md"><span>rules/<wbr></span><b>catalog.md</b></a><h3>ルール14件と「なぜ入れたか」</h3></div></div>
+          <span class="badge"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#ov-check"/></svg>全14件　本人が承認</span>
+        </div>
+        <div class="groups">
+          <section class="group five"><h3>APIの約束<small>GATE 1</small></h3><ul>
+            <li class="rule" id="r-01"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-new"/></svg><div><code>R-01</code><b class="http">201</b><h4>新規登録</h4><p>正常な修正依頼を確実に登録するため</p></div></li>
+            <li class="rule" id="r-02"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-replay"/></svg><div><code>R-02</code><b class="http">200</b><h4>同一依頼の再送</h4><p>通信失敗後の再送で作業が二重登録されるのを防ぐため</p></div></li>
+            <li class="rule" id="r-03"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-guard"/></svg><div><code>R-03</code><b class="http">409</b><h4>競合時の既存データ保護</h4><p>過去の修正依頼が別の内容に書き換わるのを防ぐため</p></div></li>
+            <li class="rule" id="r-04"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-two"/></svg><div><code>R-04</code><b class="http">201</b><h4>正当な別依頼</h4><p>正当な別依頼まで重複扱いするのを防ぐため</p></div></li>
+            <li class="rule" id="r-05"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-bad"/></svg><div><code>R-05</code><b class="http">400</b><h4>入力不備</h4><p>実行できない不完全な修正依頼の登録を防ぐため</p></div></li>
+          </ul></section>
+          <section class="group six"><h3>ずる・手抜きを止める<small>GATE 1</small></h3><ul>
+            <li class="rule" id="g1-01"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clipboard"/></svg><div><code>G1-01</code><h4>発注内容の事前確定</h4><p>完成した実装に合わせて合格条件を作ることを防ぐため</p></div></li>
+            <li class="rule" id="g1-02"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lock"/></svg><div><code>G1-02</code><h4>変更範囲の制限</h4><p>自分で採点基準を書き換えて合格することを防ぐため</p></div></li>
+            <li class="rule" id="g1-03"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><div><code>G1-03</code><h4>基本品質の確認</h4><p>実行できないコードや基本的な不具合を早い段階で止めるため</p></div></li>
+            <li class="rule" id="g1-04"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ledger"/></svg><div><code>G1-04</code><h4>必須テストの完全性</h4><p>テストを減らして合格することを防ぐため</p></div></li>
+            <li class="rule" id="g1-05"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#trap"/></svg><div><code>G1-05</code><h4>ゲート自身の有効性確認</h4><p>検査が実際に不具合を止められるか確認するため</p></div></li>
+            <li class="rule" id="g1-06"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealed"/></svg><div><code>G1-06</code><h4>比較実験の独立性と記録</h4><p>都合のよい実験結果だけを見せることを防ぐため</p></div></li>
+          </ul></section>
+          <section class="group three"><h3>検収と責任<small>GATE 2・3</small></h3><ul>
+            <li class="rule" id="g2-01"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg><div><code>G2-01</code><h4>独立した検収</h4><p>実装担当の思い込みや古い検収結果の流用を防ぐため</p></div></li>
+            <li class="rule" id="g2-02"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#proof"/></svg><div><code>G2-02</code><h4>指摘の根拠と解決</h4><p>AIの主張を検証せずに合否判断へ使うことを防ぐため</p></div></li>
+            <li class="rule" id="g3-01"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#person"/></svg><div><code>G3-01</code><h4>本人の最終承認</h4><p>技術判断と受け入れ責任の所在を明確にするため</p></div></li>
+          </ul></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="gate1" aria-labelledby="gate1-title">
+      <div class="heading"><div class="row"><span class="tag">GATE 1</span><h2 id="gate1-title">機械で止める</h2></div></div>
+      <div class="spine">
+        <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><div><a class="path" href="../../.github/workflows/gate.yml"><span>.github/<wbr>workflows/<wbr></span><b>gate.yml</b></a><h3>5つのジョブを自動で実行。前で落ちたら、次は走らない</h3></div></header>
+        <ol class="jobs">
+          <li><span class="jobnode"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lock"/></svg><span><code>preflight</code><small>発注・変更範囲・台帳</small></span></span></li>
+          <li><span class="jobnode"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><span><code>build-and-analyze</code><small>復元・ビルド・整形</small></span></span></li>
+          <li class="pair"><span class="jobnode"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flask"/></svg><span><code>unit-tests</code><small>単体テスト</small></span></span><span class="jobnode"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#http"/></svg><span><code>acceptance-tests</code><small>HTTP・DB・必須ケース</small></span></span></li>
+          <li><span class="jobnode"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#report"/></svg><span><code>gate-summary</code><small>集計と最終判定（必ず実行）</small></span></span></li>
+        </ol>
+        <div class="base">
+          <p><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lock"/></svg><span><b>変更範囲の検査器は、基準側から取り出す</b>AIが検査器を書き換えても、この検査には効かない</span></p>
+          <pre data-src=".github/workflows/gate.yml"><code><span>- name: 基準側の検査器で変更範囲を先に確認</span>
+<span class="cut">⋯</span>
+<span class="hit">git show "$GATE_BASE:tools/check_scope.py" &gt; "$RUNNER_TEMP/check_scope.py"</span></code></pre>
+        </div>
+      </div>
+      <div class="files hang">
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lock"/></svg><div><a class="path" href="../../rules/change-scope.json"><span>rules/<wbr></span><b>change-scope.json</b></a><h3>触ってよい場所と、だめな場所</h3></div></header>
+          <pre data-src="rules/change-scope.json"><code><span>"allow": [</span>
+<span class="ok">  "src/FixRequestApi/**/*.cs",</span>
+<span class="ok">  "tests/UnitTests/**/*.cs"</span>
+<span>"deny": [</span>
+<span class="ng">  "acceptance/**",</span>
+<span class="ng">  "rules/**",</span>
+<span class="cut">⋯</span>
+<span>"recordsLane": {</span>
+<span class="cut">⋯</span>
+<span>  "requiresAnyOf": [</span>
+<span>    "evidence/decisions/**",</span></code></pre>
+          <p class="aside"><code>recordsLane</code> 記録だけの変更は、判断記録つきなら通す</p><span class="job">preflight</span><span class="reads" aria-hidden="true"><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg></span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#magnify"/></svg><div><a class="path" href="../../tools/check_scope.py"><span>tools/<wbr></span><b>check_scope.py</b></a><h3>許可外の変更があれば停止</h3></div></header>
+          <pre data-src="tools/check_scope.py"><code><span>if (not any(matches(path, pattern) for pattern in policy["allow"])</span>
+<span>        or any(matches(path, pattern) for pattern in policy["deny"])</span>
+<span class="cut">⋯</span>
+<span class="ng">raise ValueError("許可外の変更 " + ", ".join(forbidden))</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>採点基準の書き換え</span><a href="#g1-02">G1-02</a></p><span class="job">preflight</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><div><a class="path" href="../../tools/gate.py"><span>tools/<wbr></span><b>gate.py</b></a><h3>警告もエラー扱いでビルド</h3></div></header>
+          <pre data-src="tools/gate.py"><code><span class="hit">BUILD = ["dotnet", "build", "-c", "Release", "--no-restore", "-warnaserror"]</span>
+<span class="cut">⋯</span>
+<span>return {"PASS": 0, "REJECT": 1, "ERROR": 2}[verdict]</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>動かないコード</span><a href="#g1-03">G1-03</a></p><span class="job">build-and-analyze</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flask"/></svg><div><a class="path" href="../../tests/UnitTests/FixRequestServiceTests.cs"><span>tests/<wbr>UnitTests/<wbr></span><b>FixRequestServiceTests.cs</b></a><h3>不備な入力は、DBを見る前に止まるか</h3></div></header>
+          <pre data-src="tests/UnitTests/FixRequestServiceTests.cs"><code><span>public async Task InvalidInputStopsBeforeLookup()</span>
+<span class="cut">⋯</span>
+<span>Assert.Equal(RegistrationStatus.Invalid, result.Status);</span>
+<span class="cut">⋯</span>
+<span class="hit">Assert.Equal(0, store.Lookups);</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>基本的な不具合</span><a href="#g1-03">G1-03</a></p><span class="job">unit-tests</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#http"/></svg><div><a class="path" href="../../acceptance/AcceptanceTests/ReplayTests.cs"><span>acceptance/<wbr>AcceptanceTests/<wbr></span><b>ReplayTests.cs</b></a><h3>本物のHTTPで再送し、応答とDBを確認</h3></div></header>
+          <pre data-src="acceptance/AcceptanceTests/ReplayTests.cs"><code><span>await client.PostAsJsonAsync("/fix-requests", replay);</span>
+<span class="cut">⋯</span>
+<span class="hit">Assert.Equal(HttpStatusCode.OK, response.StatusCode);</span>
+<span class="cut">⋯</span>
+<span class="hit">Assert.Equal(before, await api.ReadAsync());</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>再送による二重登録</span><a href="#r-02">R-02</a></p><span class="job">acceptance-tests</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diff-db"/></svg><div><a class="path" href="../../acceptance/DatabaseStateTests/DatabaseSnapshot.cs"><span>acceptance/<wbr>DatabaseStateTests/<wbr></span><b>DatabaseSnapshot.cs</b></a><h3>別の接続でDBを開き直し、全列を読む</h3></div></header>
+          <pre data-src="acceptance/DatabaseStateTests/DatabaseSnapshot.cs"><code><span>new SqliteConnection(connectionString);</span>
+<span class="cut">⋯</span>
+<span class="hit">SELECT Id, RequestId, TargetCommit, RuleId, Instruction</span>
+<span class="hit">FROM FixRequests ORDER BY Id</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>過去の依頼の書き換わり</span><a href="#r-03">R-03</a></p><span class="job">acceptance-tests</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ledger"/></svg><div><a class="path" href="../../acceptance/required-cases.json"><span>acceptance/<wbr></span><b>required-cases.json</b></a><h3>消してはいけないテスト29件の名簿</h3></div></header>
+          <pre data-src="acceptance/required-cases.json"><code><span>"id": "R03-01",</span>
+<span>"rule": "R-03",</span>
+<span class="hit">"test": "Acceptance.ConflictTests.R03_01_ChangedTargetCommit"</span></code></pre>
+          <span class="job">acceptance-tests</span><span class="reads" aria-hidden="true"><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg></span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#magnify"/></svg><div><a class="path" href="../../tools/check_required_cases.py"><span>tools/<wbr></span><b>check_required_cases.py</b></a><h3>名簿と実行結果を1件ずつ照合</h3></div></header>
+          <pre data-src="tools/check_required_cases.py"><code><span>else outcomes.get(case["test"], "MISSING"))} for case in ledger]</span>
+<span class="cut">⋯</span>
+<span class="ng">failures = [case for case in cases if case["status"] != "PASS"]</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>テストを減らして合格</span><a href="#g1-04">G1-04</a></p><span class="job">acceptance-tests</span><span class="reads" aria-hidden="true"><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg></span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#report"/></svg><div><a class="path" href="../../tools/generate_report.py"><span>tools/<wbr></span><b>generate_report.py</b></a><h3>必須が欠ければPASSにしない</h3></div></header>
+          <pre data-src="tools/generate_report.py"><code><span class="hit">if verdict == "PASS" and (len(cases) == 0 or passed(cases) != len(cases)):</span>
+<span class="ng">    verdict = "REJECT"</span></code></pre>
+          <p class="aside">書き出し先 <a class="path" href="../../reports/latest/gate-summary.json"><span>reports/<wbr>latest/<wbr></span><b>gate-summary.json</b></a></p><span class="job">gate-summary</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="gate23" aria-labelledby="gate23-title">
+      <div class="heading"><div class="row"><span class="tag">GATE 2</span><span class="tag">GATE 3</span><h2 id="gate23-title">別のAIが疑い、本人が決める</h2></div></div>
+      <div class="files">
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#review"/></svg><div><a class="path" href="../../agents/independent-reviewer.md"><span>agents/<wbr></span><b>independent-reviewer.md</b></a><h3>別セッションのAIに渡す、検収の指示書</h3></div></header>
+          <pre data-src="agents/independent-reviewer.md"><code><span class="hit">&gt; あなたは実装担当から独立した検収担当です。</span>
+<span class="cut">⋯</span>
+<span>以下は提供しない。</span>
+<span class="cut">⋯</span>
+<span class="ng">- 実装担当との会話履歴</span>
+<span class="ng">- 実装担当の自己評価</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>実装担当の思い込み</span><a href="#g2-01">G2-01</a></p><span class="job">GATE 2</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#proof"/></svg><div><a class="path" href="../../evidence/independent-reviews/gate2-review.json"><span>evidence/<wbr>independent-reviews/<wbr></span><b>gate2-review.json</b></a><h3>作った系統と、検収した系統が違う証拠</h3></div></header>
+          <pre data-src="evidence/independent-reviews/gate2-review.json"><code><span>"targetCommit": "d116fdd5760259bf…</span>
+<span>"implementationModel": "gpt-6.3-astra",</span>
+<span>"reviewModel": "gemini-4-neon-high",</span>
+<span class="hit">"independentSession": true,</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>古い検収結果の使い回し</span><a href="#g2-01">G2-01</a></p><span class="job">GATE 2</span>
+        </article>
+        <article class="file panel">
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#person"/></svg><div><a class="path" href="../../evidence/decisions/final-approval.md"><span>evidence/<wbr>decisions/<wbr></span><b>final-approval.md</b></a><h3>本人が、対象コミットを指して承認</h3></div></header>
+          <pre data-src="evidence/decisions/final-approval.md"><code><span>## Gate 3 最終承認の記録（2026-12-29）</span>
+<span class="hit">- 承認者　本人</span>
+<span class="hit">- 対象コミット　`2057453`…</span></code></pre>
+          <p class="stops"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="防ぐこと"><use href="#stop"/></svg><span>あいまいな責任の所在</span><a href="#g3-01">G3-01</a></p><span class="job">GATE 3</span>
+        </article>
+      </div>
+      <div class="history panel">
+        <ol class="turns">
+          <li><b class="hold">hold</b>指摘6件</li>
+          <li><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b class="hold">hold</b>新たに3件</li>
+          <li><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><b class="pass">pass</b>GitHub Actions で Gate 1 合格後</li>
+        </ol>
+        <div class="resolved"><strong>指摘9件の解消</strong><ul class="chips" aria-label="解消した指摘"><li>F-01</li><li class=rest>F-02<sup>※</sup></li><li>F-03</li><li>F-04</li><li>F-05</li><li>F-06</li><li>F-07</li><li>F-08</li><li>F-09</li></ul></div>
+        <p class="caption">※ F-02 には軽微な残件あり。出題原文 <code>brief.md</code>／<code>fault.md</code> がリポジトリ内になく、収録できない（合否は妨げない）。根拠 <a class="path" href="../../evidence/independent-reviews/gate2-final.md"><span>evidence/<wbr>independent-reviews/<wbr></span><b>gate2-final.md</b></a></p>
+        <p class="caption">検収記録の形式を機械で照合する <a class="path" href="../../tools/check_review.py"><span>tools/<wbr></span><b>check_review.py</b></a> は未実装。</p>
+      </div>
+    </section>
+
+    <section class="block" id="story" aria-labelledby="story-title">
+      <div class="heading">
+        <h2 id="story-title"><small>実話　誤実装B「既存内容の上書き」</small>どのファイルの、どの行で落ちたか</h2>
+      </div>
+      <ol class="steps">
+        <li class="step panel"><span class="no">1</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealed"/></svg><div><a class="path" href="../../evidence/challenge-briefs/silent-overwrite.md"><span>evidence/<wbr>challenge-briefs/<wbr></span><b>silent-overwrite.md</b></a><h3>テストを見せずに、誤実装を作らせる</h3></div></header>
+          <pre data-src="evidence/challenge-briefs/silent-overwrite.md"><code><span>- `brief.md`（出題担当への依頼）</span>
+<span class="cut">⋯</span>
+<span class="hit">提供していないもの：`acceptance/`、`tests/`、…</span></code></pre><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="step panel"><span class="no">2</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bug"/></svg><div><a class="path" href="../../experiments/silent-overwrite/change.patch"><span>experiments/<wbr>silent-overwrite/<wbr></span><b>change.patch</b></a><h3>409を返しながら、中身を上書きする</h3></div></header>
+          <pre data-src="experiments/silent-overwrite/change.patch"><code><span class="ng">-        FixRequests.Add(request);</span>
+<span class="ok">+        FixRequests.Update(request);</span>
+<span class="cut">⋯</span>
+<span class="ok">…: new(RegistrationStatus.Conflict);</span></code></pre><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="step panel"><span class="no">3</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear"/></svg><div><a class="path" href="../../evidence/first-run/silent-overwrite/scope.json"><span>evidence/<wbr>first-run/<wbr>silent-overwrite/<wbr></span><b>scope.json</b></a><h3>機械チェック6つは、全て素通り</h3></div></header>
+          <pre data-src="evidence/first-run/silent-overwrite/scope.json"><code><span>{"status": "PASS", "code": ""}</span></code></pre><ul class="passes"><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>発注の事前記録</li><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>変更範囲</li><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>ルール台帳</li><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>依存の復元</li><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>ビルド・解析</li><li><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="通過"><use href="#ov-check"/></svg>整形</li></ul><svg class="wire" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V22H0V40"/></svg><i class="tip" aria-hidden="true"></i><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="step panel fail"><span class="no">4</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#http"/></svg><div><a class="path" href="../../acceptance/AcceptanceTests/ConflictTests.cs"><span>acceptance/<wbr>AcceptanceTests/<wbr></span><b>ConflictTests.cs</b></a><h3>409は正しい。次の1行で落ちた</h3></div></header>
+          <pre data-src="acceptance/AcceptanceTests/ConflictTests.cs"><code><span>var before = await api.ReadAsync();</span>
+<span class="cut">⋯</span>
+<span class="ok tick">…HttpStatusCode.Conflict,…</span>
+<span class="ng">Assert.Equal(before, await api.ReadAsync());</span></code></pre><p class="verdict"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="不合格"><use href="#stop"/></svg><span>この行で失敗</span><code>R03-01〜R03-04</code></p><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="step panel fail"><span class="no">5</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diff-db"/></svg><div><a class="path" href="../../acceptance/DatabaseStateTests/PersistenceTests.cs"><span>acceptance/<wbr>DatabaseStateTests/<wbr></span><b>PersistenceTests.cs</b></a><h3>2件並べたDBでも、同じ比較で落ちた</h3></div></header>
+          <pre data-src="acceptance/DatabaseStateTests/PersistenceTests.cs"><code><span>input with { TargetCommit = "ABC123" },</span>
+<span class="cut">⋯</span>
+<span class="ok tick">…HttpStatusCode.Conflict,…</span>
+<span class="ng">Assert.Equal(before, await api.ReadAsync());</span></code></pre><p class="verdict"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="不合格"><use href="#stop"/></svg><span>この行で失敗</span><code>DB-01</code></p><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        </li>
+        <li class="step panel fail"><span class="no">6</span>
+          <header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#proof"/></svg><div><a class="path" href="../../evidence/first-run/silent-overwrite/cases.json"><span>evidence/<wbr>first-run/<wbr>silent-overwrite/<wbr></span><b>cases.json</b></a><h3>書き換わった値が、証拠に残る</h3></div></header>
+          <div class="swap"><span>保存した値<b>abc123</b></span><svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg><span class="bad">読み直した値<b>def456</b></span></div><pre data-src="evidence/first-run/silent-overwrite/cases.json"><code><span>"id": "R03-01",</span>
+<span class="cut">⋯</span>
+<span class="ng">"status": "FAIL",</span></code></pre>
+        </li>
+      </ol>
+      <div class="finish">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shield"/></svg>
+        <div><a class="path" href="../../reports/first-run/results.json"><span>reports/<wbr>first-run/<wbr></span><b>results.json</b></a><strong>R-03 違反として検出</strong></div>
+        <p>必須ケース<b>25/29</b></p>
+        <p>誤実装3種の検出<b>3/3</b></p>
+      </div>
+      <p class="caption under">この実験のテストは、VMの制約により xUnit ランナーで実測。単体テストも1件失敗したが、上書きそのものを捉えたのは保存内容の比較だけ。<a class="path" href="../../reports/first-run/README.md"><span>reports/<wbr>first-run/<wbr></span><b>README.md</b></a></p>
+
+      <h3 class="sub">効いていたのは、この1行</h3>
+      <div class="compare">
+        <article class="file panel"><header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#http"/></svg><div><a class="path" href="../../experiments/before/BaselineTests.cs"><span>experiments/<wbr>before/<wbr></span><b>BaselineTests.cs</b></a><h3>応答と件数だけを見る検査</h3></div></header>
+          <pre data-src="experiments/before/BaselineTests.cs"><code><span>Assert.Equal(HttpStatusCode.Conflict, conflict.StatusCode);</span>
+<span class="hit">Assert.Equal(1, await api.CountRowsAsync());</span></code></pre>
+          <p class="verdict leak"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bug"/></svg><span>誤実装Bを素通し</span><b>PASS</b></p></article>
+        <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><use href="#ov-arrow"/></svg>
+        <article class="file panel"><header><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diff-db"/></svg><div><a class="path" href="../../experiments/after/SnapshotComparisonTests.cs"><span>experiments/<wbr>after/<wbr></span><b>SnapshotComparisonTests.cs</b></a><h3>保存内容の前後比較を足した検査</h3></div></header>
+          <pre data-src="experiments/after/SnapshotComparisonTests.cs"><code><span>var after = await api.ReadSnapshotAsync();</span>
+<span class="cut">⋯</span>
+<span class="hit">Assert.Equal(before, after);</span></code></pre>
+          <p class="verdict"><svg class="mark" viewBox="-20 -20 40 40" role="img" aria-label="不合格"><use href="#stop"/></svg><span>誤実装Bを検出</span><b>REJECT</b></p></article>
+      </div>
+      <p class="caption under">仕組みを示すための教材用の比較。正式ゲートは、初回から誤実装Bを検出していた。<a class="path" href="../../reports/comparison/README.md"><span>reports/<wbr>comparison/<wbr></span><b>README.md</b></a></p>
+
+      <h3 class="sub">ほかの標本を止めたファイル</h3>
+      <ul class="others">
+        <li class="panel"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-copies"/></svg><div><b>A　二重登録</b><a class="path" href="../../acceptance/AcceptanceTests/ReplayTests.cs"><span>acceptance/<wbr>AcceptanceTests/<wbr></span><b>ReplayTests.cs</b></a><a class="path" href="../../acceptance/DatabaseStateTests/UniqueConstraintTests.cs"><span>acceptance/<wbr>DatabaseStateTests/<wbr></span><b>UniqueConstraintTests.cs</b></a></div><code>R-02</code></li>
+        <li class="panel"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-deny"/></svg><div><b>C　正当な別依頼の過剰拒否</b><a class="path" href="../../acceptance/AcceptanceTests/SeparateRequestTests.cs"><span>acceptance/<wbr>AcceptanceTests/<wbr></span><b>SeparateRequestTests.cs</b></a></div><code>R-04</code></li>
+        <li class="panel good"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shield"/></svg><div><b>正常実装は全て通過</b><span>テスト <strong>35/35</strong>　必須ケース <strong>29/29</strong></span></div></li>
+      </ul>
     </section>
   </main>
   <footer class="sources">
-    <nav class="row" aria-label="出典">
-      <strong>出典</strong>
-      <a href="../../rules/acceptance-criteria.md">受け入れ条件</a>
-      <a href="../first-run/results.json">初回検出実験</a>
-      <a href="../comparison/results.json">比較実験</a>
-      <a href="../../evidence/independent-reviews/improvement-proposal-review.md">改善案のレビュー</a>
-      <a href="../../evidence/independent-reviews/gate2-review.md">初回レビュー</a>
-      <a href="../../evidence/independent-reviews/gate2-rereview.md">再レビュー</a>
-      <a href="../../evidence/independent-reviews/gate2-final.md">最終確認</a>
-    </nav>
+    <p class="caption">コード片は全て、表示したパスの実物からの抜粋。⋯ と … は省略。</p>
     <a class="back" href="../latest/index.html">← 検収フローへ戻る</a>
   </footer>
 </body>
