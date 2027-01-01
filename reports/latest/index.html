@@ -190,26 +190,46 @@ footer { padding: 30px 0; }
   footer, .jump, .skip { display: none; }
 }
 
-.ov { background:#fff; border:1px solid var(--edge); border-radius:18px; padding:22px 18px; margin-top:18px; }
+.ov { background:#fff; border:1px solid var(--edge); border-radius:18px; padding:20px 22px; margin-top:18px; }
 .ov-kicker { font-size:.75rem; font-weight:700; letter-spacing:.07em; color:var(--link); }
-.ov-title { font-size:clamp(1.45rem,6vw,2.1rem); line-height:1.32; margin:8px 0 10px; }
-.ov-lead { color:var(--muted); font-size:.95rem; }
-.ov-flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:16px 0 4px; }
-.ov-flow li { flex:1 1 140px; background:var(--paper); border:1px solid var(--edge); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; }
-.ov-flow small { color:var(--muted); font-weight:700; font-size:.72rem; letter-spacing:.06em; }
-.ov-flow strong { font-size:1.02rem; }
-.ov-flow em { font-style:normal; font-size:.78rem; color:var(--muted); }
-.ov-flow .ov-arrow { flex:0 0 auto; background:none; border:none; align-self:center; font-size:1.2rem; color:var(--muted); padding:0; }
-.ov-badge { font-weight:800; color:#116044; }
-.ov-tiles { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
-.ov-tiles > div { border:1px solid var(--edge); border-radius:12px; padding:12px; background:#fbfcfb; }
-.ov-tiles strong { display:block; font-size:1.7rem; line-height:1.15; letter-spacing:-.02em; }
-.ov-tiles strong.wide { font-size:1.18rem; padding-top:.35em; }
-.ov-tiles span { font-weight:700; font-size:.9rem; }
-.ov-tiles small { display:block; color:var(--muted); font-size:.75rem; font-weight:400; letter-spacing:0; }
-.ov-strip { background:#d9f6e5; color:#116044; border-radius:10px; padding:10px 12px; font-weight:650; font-size:.9rem; }
-.ov-note { margin-top:12px; font-size:.8rem; color:var(--muted); }
-@media (min-width:720px){ .ov-tiles{ grid-template-columns:repeat(4,1fr);} }
+.fl-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.fl-title { font-size:clamp(1.35rem,3.4vw,1.8rem); line-height:1.3; margin-top:6px; }
+.fl-final { background:#14282e; color:#e8f4f1; border-radius:12px; padding:8px 16px; text-align:center; flex:0 0 auto; }
+.fl-final small { display:block; color:#9fb8bd; font-size:.68rem; font-weight:700; letter-spacing:.08em; }
+.fl-final strong { display:block; font-size:1.3rem; color:#b0f992; line-height:1.25; }
+.fl-final span { font-size:.72rem; color:#c4d6da; }
+.fl-lead { color:var(--muted); font-size:.92rem; margin-top:8px; }
+.fl-main { display:flex; align-items:stretch; gap:6px; margin-top:14px; }
+.fl-node { flex:1 1 0; min-width:0; background:var(--paper); border:1px solid var(--edge); border-radius:12px; padding:10px 11px; display:flex; flex-direction:column; gap:2px; }
+.fl-node small { color:var(--muted); font-weight:700; font-size:.68rem; letter-spacing:.06em; }
+.fl-node strong { font-size:.98rem; line-height:1.35; }
+.fl-node > span { font-size:.8rem; }
+.fl-node em { font-style:normal; font-size:.76rem; color:var(--muted); margin-top:auto; padding-top:5px; }
+.fl-node em b { color:var(--ink); }
+.fl-node .fl-badge { font-weight:800; color:#116044; font-size:.95rem; }
+.fl-node.done { background:#d9f6e5; border-color:#9fd8b4; }
+.fl-node.done strong { color:#116044; }
+.fl-arrow { flex:0 0 auto; align-self:center; font-size:1.15rem; color:var(--muted); }
+.fl-loop { margin-top:10px; border:1.5px dashed #c0564f; background:#fff7f6; border-radius:12px; padding:10px 14px; display:flex; gap:12px; align-items:flex-start; }
+.fl-loop-tag { flex:0 0 auto; font-weight:800; color:#90201f; font-size:.9rem; white-space:nowrap; padding-top:1px; }
+.fl-loop p { font-size:.86rem; }
+.fl-loop .fl-ex { color:var(--muted); font-size:.8rem; margin-top:3px; }
+.fl-panels { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.fl-panel { border:1px solid var(--edge); border-radius:12px; padding:12px 14px; background:#fbfcfb; }
+.fl-panel small { color:var(--link); font-weight:700; font-size:.72rem; letter-spacing:.06em; }
+.fl-panel h3 { font-size:.98rem; margin:4px 0; }
+.fl-panel p { font-size:.84rem; color:var(--muted); }
+.fl-panel .fl-big { color:var(--ink); margin-top:6px; font-size:.95rem; }
+.fl-panel .fl-big strong { font-size:1.45rem; letter-spacing:-.02em; }
+.fl-panel a { font-size:.8rem; font-weight:650; }
+.ov-strip { background:#d9f6e5; color:#116044; border-radius:10px; padding:10px 12px; font-weight:650; font-size:.9rem; margin-top:10px; }
+.ov-note { margin-top:10px; font-size:.78rem; color:var(--muted); }
+@media (max-width:719px){
+  .fl-main { flex-direction:column; }
+  .fl-arrow { transform:rotate(90deg); }
+  .fl-panels { grid-template-columns:1fr; }
+  .fl-loop { flex-direction:column; gap:4px; }
+}
 </style>
 </head>
 <body class="ERROR">
@@ -227,25 +247,53 @@ footer { padding: 30px 0; }
       <a class="jump" href="#comparison">比較実験 ↓</a>
     </header>
     <main id="main">
-      <section class="ov" aria-label="一目サマリー">
-        <p class="ov-kicker">AI AGENT GATE LAB｜一目サマリー</p>
-        <h2 class="ov-title">AIエージェントの実装を、3つのゲートで検収する仕組み</h2>
-        <p class="ov-lead">AIに「修正依頼の二重登録を防ぐAPI」の実装を任せ、機械チェック → 独立AI検収 → 本人の判断で受け入れる。その検収ゲート自体を、わざと壊した実装で試した実証記録です。</p>
-        <ol class="ov-flow">
-          <li><small>Gate 1</small><strong>機械チェック</strong><span class="ov-badge">✓ PASS</span><em>GitHub Actions で正式判定</em></li>
-          <li class="ov-arrow" aria-hidden="true">→</li>
-          <li><small>Gate 2</small><strong>独立AI検収</strong><span class="ov-badge">✓ pass</span><em>作った側と別のAIが検収</em></li>
-          <li class="ov-arrow" aria-hidden="true">→</li>
-          <li><small>Gate 3</small><strong>本人の判断</strong><span class="ov-badge">✓ 承認済み</span><em>最終承認を記録</em></li>
-        </ol>
-        <div class="ov-tiles">
-          <div><strong>3/3</strong><span>誤実装を検出</span><small>見逃し 0（初回検出実験）</small></div>
-          <div><strong>35/35</strong><span>テスト合格</span><small>必須ケース 29/29（正常実装の実測）</small></div>
-          <div><strong class="wide">PASS → REJECT</strong><span>検査の改善を実証</span><small>素通りしていた誤実装を、保存内容の比較で検出（比較実験）</small></div>
-          <div><strong>14件</strong><span>ルールを本人が承認</span><small>検収ルール全件（2026-12-29）</small></div>
+      <section class="ov" aria-label="全体フロー">
+        <div class="fl-head">
+          <div>
+            <p class="ov-kicker">AI AGENT GATE LAB｜全体フロー</p>
+            <h2 class="fl-title">AIの実装は、この流れを通って初めて「受け入れ」になる</h2>
+          </div>
+          <p class="fl-final"><small>最終結果</small><strong>正式PASS</strong><span>GitHub Actions で正式判定</span></p>
         </div>
-        <p class="ov-strip">このリポジトリ自身も、初回はゲートに落とされました（REJECT）→ ルールを直して正式PASS。その履歴も含めて、証跡はすべて下のセクションと evidence/ に残っています。</p>
-        <p class="ov-note">下の詳細セクションは Gate 1 の実行記録です。ローカル実行分は実行環境の制約でテストが ERROR 表示になりますが、正式な Gate 1 判定は GitHub Actions で PASS を取得しています。数字の出典：<a href="../../reports/first-run/results.json">初回検出実験</a>／<a href="../../reports/comparison/results.json">比較実験</a>／<a href="../../evidence/independent-reviews/gate2-final.md">Gate 2 最終記録</a></p>
+        <p class="fl-lead">AIに「修正依頼の二重登録を防ぐAPI」の実装を任せた実証記録です。成功の直線だけでなく、落とされて戻る流れと、ゲート自体を試して直した履歴まで残っています。</p>
+        <ol class="fl-main">
+          <li class="fl-node"><small>STEP 1</small><strong>発注・ルール定義</strong><span>守る条件を、実装の前に固定する</span><em>ルール <b>14件</b> を本人が承認（2026-12-29）</em></li>
+          <li class="fl-arrow" aria-hidden="true">→</li>
+          <li class="fl-node"><small>STEP 2</small><strong>AIが実装</strong><span>AIエージェントがAPIを実装する</span><em>被検体：FixRequestApi</em></li>
+          <li class="fl-arrow" aria-hidden="true">→</li>
+          <li class="fl-node"><small>GATE 1</small><strong>機械チェック</strong><span class="fl-badge">✓ PASS</span><em>テスト <b>35/35</b>・必須ケース <b>29/29</b></em></li>
+          <li class="fl-arrow" aria-hidden="true">→</li>
+          <li class="fl-node"><small>GATE 2</small><strong>独立AI検収</strong><span class="fl-badge">✓ pass</span><em>作った側と<b>別のAI</b>が検収する</em></li>
+          <li class="fl-arrow" aria-hidden="true">→</li>
+          <li class="fl-node"><small>GATE 3</small><strong>本人の判断</strong><span class="fl-badge">✓ 承認済み</span><em>対象コミットを特定して承認</em></li>
+          <li class="fl-arrow" aria-hidden="true">→</li>
+          <li class="fl-node done"><small>GOAL</small><strong>正式PASS</strong><span>受け入れ・公開</span><em>公開中の最新状態が PASS</em></li>
+        </ol>
+        <div class="fl-loop">
+          <span class="fl-loop-tag">↩ 落ちたら戻る</span>
+          <div>
+            <p>どこかのゲートで <strong>REJECT・指摘</strong>が出たら、理由つきで差し戻し → 修正 → もう一度ゲートへ。<strong>通過するまで受け入れない。</strong></p>
+            <p class="fl-ex">実例：このリポジトリ自身も初回は REJECT（変更範囲チェック）→ ルールを直して再実行 → 正式PASS。Gate 2 も初回は hold（指摘6件）→ 是正 → 再レビューで pass になりました。</p>
+          </div>
+        </div>
+        <div class="fl-panels">
+          <div class="fl-panel">
+            <small>実験｜ゲート自体を試す</small>
+            <h3>わざと壊した実装を3種、混ぜて試した</h3>
+            <p>二重登録／既存内容の上書き／正当な別依頼の過剰拒否（テストは見せずに出題）</p>
+            <p class="fl-big">検出 <strong>3/3</strong> ・ 見逃し <strong>0</strong></p>
+            <a href="../../reports/first-run/results.json">初回検出実験の記録 ↗</a>
+          </div>
+          <div class="fl-panel">
+            <small>改善｜素通りを見つけて直す</small>
+            <h3>素通りした誤実装を見つけ、ゲート自体を強化した</h3>
+            <p>「既存内容の上書き」が一度は素通り → 保存内容の比較を追加</p>
+            <p class="fl-big"><strong>PASS → REJECT</strong> に変化</p>
+            <a href="../../reports/comparison/results.json">比較実験の記録 ↗</a>
+          </div>
+        </div>
+        <p class="ov-strip">「通す仕組み」と「落として直す仕組み」の両方が動いた記録が、この下の詳細セクションと evidence/ にすべて残っています。</p>
+        <p class="ov-note">下の詳細セクションは Gate 1 のローカル実行記録です。ローカル分は実行環境の制約でテストが ERROR 表示になりますが、正式な Gate 1 判定は GitHub Actions で PASS を取得しています。数字の出典：<a href="../../reports/first-run/results.json">初回検出実験</a>／<a href="../../reports/comparison/results.json">比較実験</a>／<a href="../../evidence/independent-reviews/gate2-final.md">Gate 2 最終記録</a>／<a href="../../rules/catalog.md">ルールカタログ</a></p>
       </section>
 
       <section class="ticket" aria-labelledby="title">
