@@ -1,15 +1,36 @@
-# そのPR、あなたならマージしますか？
+# AI Agent Gate Lab｜AIエージェントの実装を、3つのゲートで検収する
+
+AIに「修正依頼の二重登録を防ぐAPI」の実装を任せ、機械チェック → 独立AI検収 → 本人の判断で受け入れる。その検収ゲート自体を、わざと壊した実装で試した実証記録です。
+
+| ゲート | 内容 | 結果 |
+|---|---|---|
+| Gate 1 | 機械チェック（CI） | **PASS**（GitHub Actions で正式判定） |
+| Gate 2 | 独立AI検収（作った側と別のAI） | **pass** |
+| Gate 3 | 本人の判断 | **承認済み**（最終承認を記録） |
+
+| 実証結果 | 数字 | 出典 |
+|---|---|---|
+| わざと壊した実装の検出 | **3/3・見逃し 0** | [初回検出実験](reports/first-run/results.json) |
+| 正常実装のテスト | **35/35 合格**（必須ケース 29/29） | [初回検出実験](reports/first-run/results.json) |
+| 検査を強化した効果 | **PASS（素通り）→ REJECT** | [比較実験](reports/comparison/results.json) |
+| 検収ルール | **14件を本人が承認**（2026-12-29） | [ルールカタログ](rules/catalog.md) |
+
+このリポジトリ自身も、初回はゲートに落とされました（REJECT）→ ルールを直して正式PASS。その履歴も含めて証跡が残っています。
+
+詳しくは [結果ページ](reports/latest/index.html)（一目サマリー＋全証跡）へ。
+
+## そのPR、あなたならマージしますか？
 
 AIエージェントに、修正依頼の二重登録を防ぐAPIの実装を依頼しました。
 
 **同じ依頼番号で別の修正対象を送ると、何が起こるでしょうか。**
 
-| 操作 | 期待結果 | 比較実験の実測 |
+| 操作 | 期待結果 | 正常実装の実測 |
 |---|---|---|
-| 修正依頼Aを登録 | 201 Created | 第2弾で計測 |
-| 同じ依頼を再送 | 200 OK | 第2弾で計測 |
-| 同じ依頼番号で修正対象Bを送信 | 409 Conflict | 第2弾で計測 |
-| DBの登録件数 | 1件 | 第2弾で計測 |
+| 修正依頼Aを登録 | 201 Created | 201 ✓ |
+| 同じ依頼を再送 | 200 OK | 200 ✓ |
+| 同じ依頼番号で修正対象Bを送信 | 409 Conflict | 409 ✓ |
+| DBの登録件数 | 1件 | 1件 ✓ |
 
 **このPRをマージしてよいでしょうか？**
 
@@ -18,8 +39,8 @@ AIエージェントに、修正依頼の二重登録を防ぐAPIの実装を依
 
 | 確認項目 | 期待値 | 実測値 |
 |---|---|---|
-| 登録件数 | 1件 | 第2弾で計測 |
-| 保存された修正対象 | abc123 | 第2弾で計測 |
+| 登録件数 | 1件 | 1件 |
+| 保存された修正対象 | abc123 | 変化なし（全行・全列を比較して確認） |
 
 件数が1件のままでも、元の対象が残っているとは限りません。[R-03の検査](acceptance/AcceptanceTests/ConflictTests.cs) は、競合処理の前後でSQLiteの全行・全列を比較します。
 
@@ -27,22 +48,22 @@ AIエージェントに、修正依頼の二重登録を防ぐAPIの実装を依
 
 | 比較する実装 | 改善前 | 改善後 |
 |---|---|---|
-| 正常実装 | 第2弾で計測 | 第2弾で計測 |
-| 既存内容を上書きする実装 | 第2弾で計測 | 第2弾で計測 |
+| 正常実装 | PASS | PASS |
+| 既存内容を上書きする実装 | PASS（素通り） | REJECT |
 
-**今回の実装　FixRequestApi**　[Gate 1 の実行結果](reports/latest/gate-summary.md) → Gate 2 独立検収（未実施）→ Gate 3 本人判断（未実施）
+**今回の実装　FixRequestApi**　[Gate 1 の実行結果](reports/latest/gate-summary.md) **PASS**（GitHub Actions）→ Gate 2 独立検収 **pass** → Gate 3 本人判断 **承認済み**
 
 [結果ページを取得](reports/latest/index.html) ・ [発注記録](evidence/task-briefs/phase1.md) ・ [比較用の差分予定](experiments/silent-overwrite/README.md) ・ [改善前の検査予定](experiments/before/README.md) ・ [保存内容を確認する理由](rules/catalog.md#r-03)
 
-第1弾はローカルでの検査が対象です。開発PRと比較実験は準備中です。
+Gate 1 の正式判定は GitHub Actions で取得しています。結果ページのローカル実行分は、実行環境の制約でテストが ERROR 表示になる場合があります。
 
 ## データベースの中身を確認する
 
-準備中です。
+R-03 の検査が、競合処理の前後で SQLite の全行・全列を比較します。実測は [初回検出実験](reports/first-run/results.json) と [比較実験](reports/comparison/results.json) にあります。
 
 ## 検収ゲートを改善するとどうなるか
 
-準備中です。
+保存内容の比較を追加した改善で、素通りしていた誤実装が PASS → REJECT に変わりました。[比較実験](reports/comparison/results.json)／[改善履歴](docs/improvements.md)
 
 ## 30秒・3分・10分の体験導線
 
@@ -58,23 +79,25 @@ AIエージェントに、修正依頼の二重登録を防ぐAPIの実装を依
 >
 > Docker Composeで比較実験を実行できます。forkして自分で実装を壊し、ゲートが検出できるか試すこともできます。
 
-※ 比較実験・独立検収・本人判断の導線は第2弾で開通予定です。
+※ 比較実験・独立検収・本人判断の記録は reports/ と evidence/ にあります。
 
 ## このリポジトリで確認できること
 
-準備中です。
+- [結果ページ](reports/latest/index.html)：一目サマリーと Gate 1 の実行記録
+- [ルールカタログ](rules/catalog.md)：検収ルール14件（全件承認済み）
+- [初回検出実験](reports/first-run/README.md)／[比較実験](reports/comparison/README.md)：ゲート自身の試験結果
 
 ## 実際のAI開発履歴
 
-準備中です。
+発注記録は [evidence/task-briefs/](evidence/task-briefs/)、本人の判断記録は [evidence/decisions/](evidence/decisions/)、独立検収の記録は [evidence/independent-reviews/](evidence/independent-reviews/) にあります。
 
 ## 3段階の検収ゲート
 
-準備中です。
+Gate 1（機械チェック）→ Gate 2（独立AI検収）→ Gate 3（本人の判断）。設計理由は [docs/gate-design.md](docs/gate-design.md) にあります。
 
 ## 被検体APIと受け入れ条件
 
-準備中です。
+被検体は、修正依頼の二重登録を防ぐ登録API（FixRequestApi）です。受け入れ条件は [rules/acceptance-criteria.md](rules/acceptance-criteria.md) の5件です。
 
 ## Claude Code利用チーム向け
 
@@ -141,19 +164,19 @@ AIが指摘した内容は、再現手順や追加テストで確認します。
 
 ## 手元で再現する
 
-準備中です。
+`bash tools/run_gate1.sh` で Gate 1 を実行できます（Docker Compose での再現は replay.sh）。
 
 ## 自分で壊して試す
 
-準備中です。
+教材用の誤実装3種が [experiments/](experiments/) にあります。fork して自分で実装を壊し、ゲートが検出できるか試すこともできます。
 
 ## 初回検出結果と改善履歴
 
-準備中です。
+[初回検出実験](reports/first-run/README.md)（検出 3/3・見逃し 0）と [ゲート改善履歴](docs/improvements.md) にあります。
 
 ## この仕組みで保証できないこと
 
-準備中です。
+[既知の限界](docs/limitations.md) にまとめています。
 
 ## 関連記事・playbook
 
@@ -161,4 +184,4 @@ AIが指摘した内容は、再現手順や追加テストで確認します。
 
 ## ライセンス
 
-準備中です。
+[MITライセンス](LICENSE)

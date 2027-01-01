@@ -189,6 +189,27 @@ footer { padding: 30px 0; }
   .rule, .ticket, table { break-inside: avoid; }
   footer, .jump, .skip { display: none; }
 }
+
+.ov { background:#fff; border:1px solid var(--edge); border-radius:18px; padding:22px 18px; margin-top:18px; }
+.ov-kicker { font-size:.75rem; font-weight:700; letter-spacing:.07em; color:var(--link); }
+.ov-title { font-size:clamp(1.45rem,6vw,2.1rem); line-height:1.32; margin:8px 0 10px; }
+.ov-lead { color:var(--muted); font-size:.95rem; }
+.ov-flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:16px 0 4px; }
+.ov-flow li { flex:1 1 140px; background:var(--paper); border:1px solid var(--edge); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; }
+.ov-flow small { color:var(--muted); font-weight:700; font-size:.72rem; letter-spacing:.06em; }
+.ov-flow strong { font-size:1.02rem; }
+.ov-flow em { font-style:normal; font-size:.78rem; color:var(--muted); }
+.ov-flow .ov-arrow { flex:0 0 auto; background:none; border:none; align-self:center; font-size:1.2rem; color:var(--muted); padding:0; }
+.ov-badge { font-weight:800; color:#116044; }
+.ov-tiles { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
+.ov-tiles > div { border:1px solid var(--edge); border-radius:12px; padding:12px; background:#fbfcfb; }
+.ov-tiles strong { display:block; font-size:1.7rem; line-height:1.15; letter-spacing:-.02em; }
+.ov-tiles strong.wide { font-size:1.18rem; padding-top:.35em; }
+.ov-tiles span { font-weight:700; font-size:.9rem; }
+.ov-tiles small { display:block; color:var(--muted); font-size:.75rem; font-weight:400; letter-spacing:0; }
+.ov-strip { background:#d9f6e5; color:#116044; border-radius:10px; padding:10px 12px; font-weight:650; font-size:.9rem; }
+.ov-note { margin-top:12px; font-size:.8rem; color:var(--muted); }
+@media (min-width:720px){ .ov-tiles{ grid-template-columns:repeat(4,1fr);} }
 </style>
 </head>
 <body class="ERROR">
@@ -206,6 +227,27 @@ footer { padding: 30px 0; }
       <a class="jump" href="#comparison">比較実験 ↓</a>
     </header>
     <main id="main">
+      <section class="ov" aria-label="一目サマリー">
+        <p class="ov-kicker">AI AGENT GATE LAB｜一目サマリー</p>
+        <h2 class="ov-title">AIエージェントの実装を、3つのゲートで検収する仕組み</h2>
+        <p class="ov-lead">AIに「修正依頼の二重登録を防ぐAPI」の実装を任せ、機械チェック → 独立AI検収 → 本人の判断で受け入れる。その検収ゲート自体を、わざと壊した実装で試した実証記録です。</p>
+        <ol class="ov-flow">
+          <li><small>Gate 1</small><strong>機械チェック</strong><span class="ov-badge">✓ PASS</span><em>GitHub Actions で正式判定</em></li>
+          <li class="ov-arrow" aria-hidden="true">→</li>
+          <li><small>Gate 2</small><strong>独立AI検収</strong><span class="ov-badge">✓ pass</span><em>作った側と別のAIが検収</em></li>
+          <li class="ov-arrow" aria-hidden="true">→</li>
+          <li><small>Gate 3</small><strong>本人の判断</strong><span class="ov-badge">✓ 承認済み</span><em>最終承認を記録</em></li>
+        </ol>
+        <div class="ov-tiles">
+          <div><strong>3/3</strong><span>誤実装を検出</span><small>見逃し 0（初回検出実験）</small></div>
+          <div><strong>35/35</strong><span>テスト合格</span><small>必須ケース 29/29（正常実装の実測）</small></div>
+          <div><strong class="wide">PASS → REJECT</strong><span>検査の改善を実証</span><small>素通りしていた誤実装を、保存内容の比較で検出（比較実験）</small></div>
+          <div><strong>14件</strong><span>ルールを本人が承認</span><small>検収ルール全件（2026-12-29）</small></div>
+        </div>
+        <p class="ov-strip">このリポジトリ自身も、初回はゲートに落とされました（REJECT）→ ルールを直して正式PASS。その履歴も含めて、証跡はすべて下のセクションと evidence/ に残っています。</p>
+        <p class="ov-note">下の詳細セクションは Gate 1 の実行記録です。ローカル実行分は実行環境の制約でテストが ERROR 表示になりますが、正式な Gate 1 判定は GitHub Actions で PASS を取得しています。数字の出典：<a href="../../reports/first-run/results.json">初回検出実験</a>／<a href="../../reports/comparison/results.json">比較実験</a>／<a href="../../evidence/independent-reviews/gate2-final.md">Gate 2 最終記録</a></p>
+      </section>
+
       <section class="ticket" aria-labelledby="title">
         <div class="context">
           <h1 id="title">修正依頼の登録API</h1>
@@ -283,7 +325,7 @@ footer { padding: 30px 0; }
         <header class="section-head">
           <div><small>04　/　REVIEW</small><h2>検収と判断の記録</h2></div>
         </header>
-        <p>全ルールの採用は本人の確認待ちです。第2弾で誤実装3種によるゲート自身の試験と教材用比較実験を実施しました。</p>
+        <p>ルール14件は全件、本人が承認済みです（2026-12-29）。第2弾で誤実装3種によるゲート自身の試験と教材用比較実験を実施しました。</p>
         <h3 class="divider">Gate 1　検査の運用</h3>
         <div class="cards"><article class="rule PASS" id="G1-01"><header><code>G1-01</code><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></header><h3>発注内容の事前確定</h3><p>実装前に発注書・受け入れ条件・台帳を記録する</p><p class="why"><b>理由</b>完成した実装に合わせて合格条件を作ることを防ぐため</p><p class="detail">発注と基準の事前記録</p><a class="source" href="../../evidence/task-briefs/phase1.md">検査・根拠を見る ↗</a></article><article class="rule PASS" id="G1-02"><header><code>G1-02</code><span class="badge PASS"><b aria-hidden="true">✓</b>PASS</span></header><h3>変更範囲の制限</h3><p>通常の実装では許可されたC#ファイルだけを変更する</p><p class="why"><b>理由</b>自分で採点基準を書き換えて合格することを防ぐため</p><p class="detail">変更範囲</p><a class="source" href="../../rules/change-scope.json">検査・根拠を見る ↗</a></article><article class="rule ERROR" id="G1-03"><header><code>G1-03</code><span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span></header><h3>基本品質の確認</h3><p>固定依存の復元・ビルド・静的解析・整形・単体テストが成功する</p><p class="why"><b>理由</b>実行できないコードや基本的な不具合を早い段階で止めるため</p><p class="detail">単体テスト</p><a class="source" href="../../Directory.Build.props">検査・根拠を見る ↗</a></article><article class="rule ERROR" id="G1-04"><header><code>G1-04</code><span class="badge ERROR"><b aria-hidden="true">!</b>ERROR</span></header><h3>必須テストの完全性</h3><p>全必須ケースが実行され、スキップも失敗もない</p><p class="why"><b>理由</b>テストを減らして合格することを防ぐため</p><p class="detail">HTTP 結合テスト、DB 状態検査、必須ケース照合</p><a class="source" href="../../acceptance/required-cases.json">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G1-05"><header><code>G1-05</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>ゲート自身の有効性確認</h3><p>正常実装が通り、既知の誤実装を意図した理由で検出する</p><p class="why"><b>理由</b>検査が実際に不具合を止められるか確認するため</p><p class="detail">本実行の対象外（記録は evidence/ を参照）</p><a class="source" href="../../docs/experiment-protocol.md">検査・根拠を見る ↗</a></article><article class="rule NOT_RUN" id="G1-06"><header><code>G1-06</code><span class="badge NOT_RUN"><b aria-hidden="true">–</b>未実施</span></header><h3>比較実験の独立性と記録</h3><p>テストを開示せずに出題し、検体の由来と初回結果を保存する</p><p class="why"><b>理由</b>都合のよい実験結果だけを見せることを防ぐため</p><p class="detail">本実行の対象外（記録は evidence/ を参照）</p><a class="source" href="../../agents/challenge-author.md">検査・根拠を見る ↗</a></article></div>
         <h3 class="divider" id="gate-2">Gate 2　独立AI検収</h3>
